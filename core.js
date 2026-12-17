@@ -1,0 +1,62 @@
+import { createEmptyCard, fsrs, Rating } from 'ts-fsrs';
+import Papa from 'papaparse';
+export const GRADES = [Rating.Again, Rating.Hard, Rating.Good, Rating.Easy];
+const engine = fsrs({enable_fuzz:false});
+const record = (v) => v && typeof v === 'object' && !Array.isArray(v);
+const validDate = (v) => typeof v === 'string' && Number.isFinite(Date.parse(v));
+const key = (c) => JSON.stringify([c.deck,c.type,c.front.trim(),c.back.trim()]);
+export const blank = () => ({schema:1,cards:[],reviews:[],decks:['Default']});
+export function dueCards(s, now=new Date(), deck=null) {
+ return s.cards.filter(c => (!deck || c.deck===deck || c.deck.startsWith(deck+'::')) && !c.suspended &&
+ (!c.buriedUntil || c.buriedUntil<=now.toISOString()) && (!c.schedule || (+new Date(c.schedule.due)<=+now)))
+ .sort((a,b) => (a.schedule?.due || '').localeCompare(b.schedule?.due || ''));
+}
+export function choices(card, now=new Date()) {
+ const x=card.schedule;
+ return engine.repeat(x ? {...x,due:new Date(x.due),last_review:x.last_review?new Date(x.last_review):undefined} : createEmptyCard(now),now);
+}
+export function applyReview(s,id,grade,now=new Date()) {
+ if(!GRADES.includes(grade)) throw Error('Invalid rating');
+ const i=s.cards.findIndex(c=>c.id===id);
+ if(i<0) throw Error('Unknown card');
+ const c=s.cards[i], schedule=JSON.parse(JSON.stringify(choices(c,now)[grade].card));
+ const cards=s.cards.slice(); cards[i]={...c,schedule};
+ return {...s,cards,reviews:[...s.reviews,{cardId:id,at:now.toISOString(),grade,previous:c.schedule ?? null}]};
+}
+export function undoReview(s) {
+ const r=s.reviews.at(-1); if(!r) return s;
+ return {...s,cards:s.cards.map(c=>c.id===r.cardId?{...c,schedule:r.previous}:c),reviews:s.reviews.slice(0,-1)};
+}
+export function importText(s, text, clean, newId=()=>crypto.randomUUID()) {
+ const parsed=Papa.parse(text.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n'),{header:true,skipEmptyLines:'greedy',transformHeader:h=>h.trim().toLowerCase()});
+ if(!parsed.meta.fields?.includes('front') || !parsed.meta.fields?.includes('back') || parsed.errors.some(e=>e.code!=='UndetectableDelimiter')) throw Error('Use a valid CSV or TSV with Front and Back columns.');
+ const cards=s.cards.slice(),decks=new Set(s.decks),seen=new Set(cards.map(key));
+ let added=0, skipped=0;
+ for(const row of parsed.data) {
+  const type=(row.type||'basic').trim().toLowerCase();
+  if(type!=='basic') {skipped++; continue;}
+  const c={deck:(row.deck||'Default').trim()||'Default',front:clean(row.front||''),back:clean(row.back||''),type,tags:[...new Set((row.tags||'').split(/\s+/).filter(Boolean))],schedule:null};
+  if(!c.front.trim() || !c.back.trim() || seen.has(key(c))) {skipped++; continue;}
+  seen.add(key(c)); decks.add(c.deck); cards.push({...c,id:newId()}); added++;
+ }
+ return {state:{...s,cards,decks:[...decks]},added,skipped};
+}
+export function parseBackup(raw,clean) {
+ const b=JSON.parse(raw); if(!record(b)||b.format!=='recall-rebuild' || b.version!==1) throw Error('Not a supported full backup. For the original Recall Grove, try its CSV export.');
+ const s=b.state;
+ if(!record(s)||s.schema!==1||!Array.isArray(s.cards)||!Array.isArray(s.decks)||!s.decks.length||!Array.isArray(s.reviews)||s.decks.some(d=>typeof d!=='string'||!d.trim())) throw Error('Invalid backup structure.');
+ const scheduleOK = (v) => v===null || (record(v)&&validDate(v.due)&&(!v.last_review||validDate(v.last_review))&&['stability','difficulty','learning_steps','scheduled_days','reps','lapses','state'].every(k=>Number.isFinite(v[k])));
+ const ids=new Set();
+ const cards=s.cards.map(c=>{
+  if(!record(c)||typeof c.id!=='string'||!c.id||ids.has(c.id)||typeof c.front!=='string'||typeof c.back!=='string'||!s.decks.includes(c.deck)||c.type!=='basic'||!Array.isArray(c.tags)||c.tags.some(t=>typeof t!=='string')||!scheduleOK(c.schedule)) throw Error('Invalid card in backup.');
+  ids.add(c.id);
+  return {id:c.id,front:clean(c.front),back:clean(c.back),deck:c.deck,type:'basic',tags:c.tags,schedule:c.schedule,...(c.suspended===true?{suspended:true}:{}),...(validDate(c.buriedUntil)?{buriedUntil:c.buriedUntil}:{})};
+ });
+ const reviews=s.reviews.map(r=>{
+  if(!record(r)||typeof r.cardId!=='string'||!validDate(r.at)||!GRADES.includes(r.grade)||!scheduleOK(r.previous)) throw Error('Invalid review history.');
+  return {cardId:r.cardId,at:r.at,grade:r.grade,previous:r.previous};
+ });
+ return {schema:1,cards,decks:[...new Set(s.decks)],reviews};
+}
+export const backup = (s) => JSON.stringify({format:'recall-rebuild',version:1,state:{schema:s.schema,cards:s.cards,decks:s.decks,reviews:s.reviews}},null,2);
+export const exportCSV = (s) => Papa.unparse(s.cards.map(c=>[c.front,c.back,c.tags.join(' '),c.deck,c.type]),{quotes:true,header:false,escapeFormulae:true}).replace(/^/,'"Front","Back","Tags","Deck","Type"\r\n');
