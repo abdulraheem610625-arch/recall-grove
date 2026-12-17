@@ -1,0 +1,28 @@
+name: Build native Recall Grove (iPhone)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - NativeRecallGrove.swift
+      - build-ios.sh
+      - known-vocabulary.csv
+      - icon-512.png
+      - .github/workflows/ios.yml
+permissions:
+  contents: read
+jobs:
+  ipa:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - name: Install XcodeGen
+        run: command -v xcodegen || brew install xcodegen
+      - name: Build and verify the iPhone IPA
+        run: bash build-ios.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RecallGrove-iPhone-IPA
+          path: build-ios/RecallGrove.ipa
+          if-no-files-found: error
