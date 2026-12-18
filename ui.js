@@ -2,8 +2,9 @@ import DOMPurify from 'dompurify';
 import { blank,dueCards,choices,applyReview,undoReview,GRADES,importText,parseBackup,backup,exportCSV,readRepoCards,mergeRepoCards } from './core.js';
 import { load,save } from './storage.js';
 import {COUNTRIES} from './map-data.js';
-import {countryMap} from './country-map.js';
-import {photoProgress,nextCountry,nextCountryReview,saveCountryReview,undoCountryReview} from './country-study.js';
+import {BRAIN_CARDS} from './brain-data.js';
+import {studyImage} from './study-image.js';
+import {emptyGeography,photoProgress,nextCountry,nextCountryReview,saveCountryReview,undoCountryReview} from './country-study.js';
 import './app.css';
 import { enqueueNewCards, pushPublicCard } from './public-sync.js';
 const el=(tag,value)=>{const e=document.createElement(tag);if(value!=null)e.textContent=value;return e;};
@@ -14,7 +15,7 @@ function rich(content, node=el('div')){node.innerHTML=clean(content);return node
 function textHTML(raw){const d=el('div',raw.trim());return d.innerHTML.replace(/\r?\n/g,'<br>');}
 const plain=(html)=>rich(html).textContent;
 let state, route='study', selected='', showing=false, busy=false, filter='', editing=null;
-let syncKey='', syncRunning=false, syncTimer=0, mapShowing=false;
+let syncKey='', syncRunning=false, syncTimer=0, imageShowing=false;
 function scheduleSync(ms=500){clearTimeout(syncTimer);syncTimer=setTimeout(drain,ms);}
 async function transaction(build,message,{queue=false,quiet=false}={}){
  if(busy)return false;busy=true;
@@ -68,34 +69,51 @@ function group(...nodes){const d=el('div');d.className='row';d.append(...nodes);
 function label(t,input){const n=el('label',t);n.append(input);return n;}
 function heading(t){view.append(el('h1',t));}
 function menu(values,current,onchange,all=false){const s=el('select');if(all){const o=el('option','All decks');o.value='';s.append(o);} for(const v of values){const o=el('option',v.replaceAll('::',' / '));o.value=v;s.append(o);}s.value=current;s.onchange=()=>onchange(s.value);return s;}
-const WORLD_MAP=Symbol('World Map deck');
+const WORLD_MAP={label:'World Map',field:'geographyPhotos',cards:COUNTRIES};
+const BRAIN={label:'Brain Anatomy',field:'brainAnatomy',cards:BRAIN_CARDS};
 function studyDeckPicker(){
- const picker=menu(state.decks,selected===WORLD_MAP?'':selected,()=>{},true);
- const option=el('option','World Map');option.dataset.worldMap='';
- const vocab=Array.from(picker.options).find(o=>o.value==='English Vocabulary');
- if(vocab)vocab.after(option);else picker.append(option);
- if(selected===WORLD_MAP)option.selected=true;
+ const picker=menu(state.decks,typeof selected==='string'?selected:'',()=>{},true);
+ const options=new Map();
+ let previous=Array.from(picker.options).find(o=>o.value==='English Vocabulary');
+ for(const deck of [WORLD_MAP,BRAIN]){
+  const option=el('option',deck.label);
+  option.value='builtin:'+deck.field;
+  options.set(option,deck);
+  if(previous)previous.after(option);else picker.append(option);
+  previous=option;
+  if(selected===deck)option.selected=true;
+ }
  picker.onchange=()=>{
-  selected=picker.selectedOptions[0]===option?WORLD_MAP:picker.value;
-  showing=false;mapShowing=false;draw();
+  selected=options.get(picker.selectedOptions[0])??picker.value;
+  showing=false;imageShowing=false;draw();
  };
  const field=label('Deck',picker);field.className='study-deck-picker';
  return field;
 }
-function drawWorldMap(){
- const progress=photoProgress(state,COUNTRIES);
- heading('World Countries');
- const total=COUNTRIES.filter(c=>progress.entries[c.id]?.learned).length;
- view.append(el('p',total+' of '+COUNTRIES.length+' countries learned'));
- const c=nextCountry(progress,COUNTRIES);
+function drawImageDeck(deck){
+ const brain=deck===BRAIN;
+ const {cards,field}=deck;
+ const readProgress=s=>brain?s.brainAnatomy??emptyGeography():photoProgress(s,COUNTRIES);
+ const progress=readProgress(state);
+ const undoLabel=brain?'Undo last Brain Anatomy review':'Undo last map review';
+ heading(brain?deck.label:'World Countries');
+ const total=cards.filter(c=>progress.entries[c.id]?.learned).length;
+ view.append(el('p',total+' of '+cards.length+(brain?' structures learned':' countries learned')));
+ const c=imageShowing||nextCountry(progress,cards);
  if(!c){
-  const next=nextCountryReview(progress,COUNTRIES);
-  view.append(el('p',next?'No country cards due yet. Next review: '+next.toLocaleString()+'.':'No country cards available.'));
+  const next=nextCountryReview(progress,cards);
+  view.append(el('p',next?'No cards due yet. Next review: '+next.toLocaleString()+'.':'No cards available.'));
  }else{
   const card=el('article');card.className='country-card';
-  const map=countryMap(c);
-  card.append(el('h2',mapShowing?c.name:'Which country is highlighted?'),map);
-  const zoom=button('Zoom map',()=>{
+  const side=imageShowing?'back':'front';
+  const map=brain
+   ?studyImage('brain-anatomy/'+c.id+'/'+side+'.webp',imageShowing?c.name:'Brain diagram with one structure highlighted.')
+   :studyImage('world-maps/'+c.id+'.webp','World map with one country highlighted in blue.');
+  if(brain)view.append(el('p','Stage '+c.stage+' of 5'));
+  if(!brain||!imageShowing)card.append(el('h2',imageShowing?c.name:brain?'Which structure is highlighted?':'Which country is highlighted?'));
+  card.append(map);
+  const zoomLabel=brain?'Zoom image':'Zoom map';
+  const zoom=button(zoomLabel,()=>{
    const image=map.querySelector('img');
    if(!image.naturalWidth){image.src=image.src;updateImage();return;}
    const enlarged=map.classList.toggle('zoomed');
@@ -110,24 +128,24 @@ function drawWorldMap(){
   const actions=group();
   actions.classList.add('country-actions');
   view.append(card,actions);
-  card.classList.toggle('country-answer',mapShowing);
-  if(!mapShowing){const controls=group(button('Show answer',()=>{mapShowing=true;draw();view.querySelector('.country-grade button')?.focus({preventScroll:true});},true));actions.append(controls,zoom);}
+  card.classList.toggle('country-answer',imageShowing&&!brain);
+  if(!imageShowing){const controls=group(button('Show answer',()=>{imageShowing=c;draw();view.querySelector('.country-grade button')?.focus({preventScroll:true});},true));actions.append(controls,zoom);}
   else{
    const gradeRow=group(...['again','hard','good','easy'].map((grade,i)=>button(['Again','Hard','Good','Easy'][i],async()=>{
     await transaction(s=>{
-     const current=photoProgress(s,COUNTRIES);
-     if(c.tier>current.unlocked){mapShowing=false;return null;}
+     const current=readProgress(s);
+     if(c.tier>current.unlocked){imageShowing=false;return null;}
      const now=new Date(), schedule=JSON.parse(JSON.stringify(choices({schedule:current.entries[c.id]?.schedule??null},now)[GRADES[i]].card));
-     const geographyPhotos=saveCountryReview(current,COUNTRIES,c,grade,schedule,now);
-     mapShowing=false;
-     return {...s,geographyPhotos};
-    },'Map review saved.');
-    if(!mapShowing)draw();
+     const updated=saveCountryReview(current,cards,c,grade,schedule,now);
+     imageShowing=false;
+     return {...s,[field]:updated};
+    },'Review saved.');
+    if(!imageShowing)draw();
    })));
    gradeRow.classList.add('country-grade');actions.append(gradeRow,zoom);
   }
   const image=map.querySelector('img');
-  const imageStatus=el('p','Map unavailable. Reconnect and try again.');
+  const imageStatus=el('p','Image unavailable. Reconnect and try again.');
   imageStatus.hidden=true;
   map.append(imageStatus);
   function updateImage(){
@@ -138,18 +156,18 @@ function drawWorldMap(){
    for(const control of actions.querySelectorAll('button'))control.disabled=!ready;
    if(failed){
     zoom.disabled=false;
-    zoom.textContent='Retry map';
-   }else zoom.textContent='Zoom map';
+    zoom.textContent='Retry image';
+   }else zoom.textContent=zoomLabel;
   }
   image.addEventListener('load',updateImage);
   image.addEventListener('error',updateImage);
   updateImage();
  }
- if(progress.undo)view.append(group(button('Undo last map review',()=>{mapShowing=false;return transaction(s=>({...s,geographyPhotos:undoCountryReview(s.geographyPhotos)}),'Last map review undone.');})));
+ if(progress.undo)view.append(group(button(undoLabel,()=>{imageShowing=false;return transaction(s=>({...s,[field]:undoCountryReview(readProgress(s))}),'Last review undone.');})));
 }
-function draw(){view.replaceChildren();view.classList.toggle('world-map-study',route==='study'&&selected===WORLD_MAP); for(const b of document.querySelectorAll('[data-view]')){if(b.dataset.view===route)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');}if(!state)return;
+function draw(){view.replaceChildren();view.classList.toggle('world-map-study',route==='study'&&(selected===WORLD_MAP||selected===BRAIN)); for(const b of document.querySelectorAll('[data-view]')){if(b.dataset.view===route)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');}if(!state)return;
  if(route==='study'){
-  if(selected===WORLD_MAP){view.append(studyDeckPicker());drawWorldMap();return;}
+  if(selected===WORLD_MAP||selected===BRAIN){view.append(studyDeckPicker());drawImageDeck(selected);return;}
   heading('Study');view.append(studyDeckPicker());
   const due=dueCards(state,new Date(),selected||null), c=due[0];
   view.append(el('p',due.length+' due'));
@@ -183,6 +201,6 @@ function draw(){view.replaceChildren();view.classList.toggle('world-map-study',r
  }),button('Disable sync',()=>{if(state.publicSync&&confirm('Disable sync and clear its pending queue? Cards already published stay on GitHub.')){syncKey='';transaction(s=>{const {publicSync,...rest}=s;return rest;},'Public GitHub sync disabled.');}})),el('p',(state.publicSync?.pending?.length??0)+' cards waiting to sync'));view.append(panel);
  }}
 function download(name,value,type){const url=URL.createObjectURL(new Blob([value],{type}));const a=el('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
-for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>{route=b.dataset.view;showing=false;mapShowing=false;editing=null;draw();};
+for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>{route=b.dataset.view;showing=false;imageShowing=false;editing=null;draw();};
 try{state=await load()??blank();draw();refreshRepo();}catch(e){announce('Local storage could not be opened: '+e.message);}
 if(import.meta.env.PROD&&'serviceWorker' in navigator)navigator.serviceWorker.register(new URL('./sw.js',location.href)).catch(()=>announce('Offline setup failed. Keep a backup.'));
