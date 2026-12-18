@@ -117,6 +117,7 @@ function studyDeckPicker(){
 }
 const imageProgress=(s,deck)=>deck===WORLD_MAP?photoProgress(s,COUNTRIES):s[deck.field]??emptyGeography();
 function drawImageDeck(deck,mixed=null){
+ view.classList.toggle('world-map-study',deck===WORLD_MAP||deck===BRAIN);
  const brain=deck===BRAIN, biology=deck===BIOLOGY;
  const {cards,field}=deck;
  const readProgress=s=>imageProgress(s,deck);
@@ -339,7 +340,7 @@ function drawDailyControls(){
  }
  return plan;
 }
-function draw(){view.replaceChildren();view.classList.toggle('world-map-study',route==='study'&&(selected===WORLD_MAP||selected===BRAIN)); for(const b of document.querySelectorAll('[data-view]')){if(b.dataset.view===route)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');}if(!state)return;
+function draw(){view.replaceChildren();view.classList.remove('world-map-study'); for(const b of document.querySelectorAll('[data-view]')){if(b.dataset.view===route)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');}if(!state)return;
  if(route==='study'){
   if(IMAGE_DECKS.includes(selected)){view.append(studyDeckPicker());drawImageDeck(selected);return;}
   heading('Study');view.append(studyDeckPicker());
