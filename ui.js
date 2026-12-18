@@ -1,5 +1,5 @@
 import DOMPurify from 'dompurify';
-import { blank,dueCards,choices,applyReview,undoReview,GRADES,importText,parseBackup,backup,exportCSV } from './core.js';
+import { blank,dueCards,choices,applyReview,undoReview,GRADES,importText,parseBackup,backup,exportCSV,readRepoCards,mergeRepoCards } from './core.js';
 import { load,save } from './storage.js';
 import './app.css';
 import { enqueueNewCards, pushPublicCard } from './public-sync.js';
@@ -33,7 +33,33 @@ async function drain(){
  }catch(e){announce(e.message||'GitHub sync paused. Local cards are safe.');scheduleSync(60000);}
  finally{syncRunning=false;}
 }
-window.addEventListener('online',()=>scheduleSync());
+let repoLoading=false, lastRepoCheck=0;
+async function refreshRepo(force=false){
+ if(!state||repoLoading||!navigator.onLine||(!force&&Date.now()-lastRepoCheck<60000))return;
+ repoLoading=true;
+ try{
+   const url=new URL('./known-vocabulary.csv',location.href);
+   const response=await fetch(url,{cache:'no-cache',signal:AbortSignal.timeout(8000)});
+   if(!response.ok)throw Error('Cards are temporarily unavailable.');
+   const incoming=await readRepoCards(await response.text(),clean);
+   if(busy){if(force)announce('Another change is saving. Try again in a moment.');return;}
+   let added=0,changed=false;
+   const saved=await transaction(s=>{
+     const result=mergeRepoCards(s,incoming);added=result.added;changed=result.state!==s;
+     return changed?result.state:null;
+   },null,{quiet:true});
+   if(changed&&!saved)return;
+   lastRepoCheck=Date.now();
+   if(added){
+     announce(added+' '+(added===1?'new card':'new cards')+' added from GitHub.');
+     if(route==='study'&&!showing)draw();
+   }else if(force)announce('You already have the latest GitHub cards.');
+ }catch{if(force)announce('Could not check GitHub cards. Your local cards are safe.');}
+ finally{repoLoading=false;}
+}
+window.addEventListener('online',()=>{scheduleSync();refreshRepo();});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refreshRepo();});
+
 function button(name,action,primary=false){const b=el('button',name);b.type='button';b.className=primary?'primary':'';b.addEventListener('click',action);return b;}
 function group(...nodes){const d=el('div');d.className='row';d.append(...nodes);return d;}
 function label(t,input){const n=el('label',t);n.append(input);return n;}
@@ -62,7 +88,7 @@ function draw(){view.replaceChildren(); for(const b of document.querySelectorAll
   view.append(form);const deckForm=el('form'), name=el('input');name.required=true;deckForm.append(label('New deck (use :: for a subdeck)',name),group(el('button','Create deck')));deckForm.onsubmit=ev=>{ev.preventDefault();const n=name.value.split('::').map(x=>x.trim()).join('::');if(!n||n.split('::').some(x=>!x))return announce('Enter a name for every deck level.');if(state.decks.includes(n))return announce('That deck already exists.');return transaction(s=>({...s,decks:[...s.decks,n]}),'Deck created.');};view.append(deckForm);
   const q=el('input');q.type='search';q.value=filter;const list=el('section');function drawList(){list.replaceChildren();let count=0;for(const c of state.cards){if(![plain(c.front),plain(c.back),c.deck,...c.tags].join(' ').toLowerCase().includes(filter.toLowerCase()))continue;if(++count>200)break;const card=el('article');card.append(el('h2',plain(c.front).slice(0,150)),el('small',c.deck+(c.suspended?' · Suspended':'')),group(button('Edit',()=>{editing=c;draw();view.querySelector('textarea')?.focus();}),...(c.suspended?[button('Resume',()=>transaction(s=>({...s,cards:s.cards.map(x=>x.id===c.id?{...x,suspended:false}:x)}),'Card resumed.'))]:[]),button('Delete',()=>{if(confirm('Delete this card?'))transaction(s=>({...s,cards:s.cards.filter(x=>x.id!==c.id)}),'Card deleted.');})));list.append(card);}if(!count)list.append(el('p','No matching cards.'));else if(count>200)list.append(el('p','Showing the first 200. Refine your search for more.'));}
   q.oninput=()=>{filter=q.value;drawList();};view.append(label('Find cards',q),list);drawList();
- }else{heading('Import / export');const i=el('input');i.type='file';i.accept='.csv,.tsv';let summary='';view.append(el('p','Import basic cards with Front and Back columns. Original Recall Grove CSV exports are supported for basic text cards.'),label('CSV or TSV',i),button('Import cards',async()=>{if(!i.files[0])return announce('Choose a CSV or TSV file.');return transaction(async s=>{const r=importText(s,await i.files[0].text(),clean);summary=r.added+' added, '+r.skipped+' skipped.';return r.state;},()=>summary,{queue:true});},true));
+ }else{heading('Import / export');view.append(el('p','Cards from the public GitHub deck are added automatically when you open Recall Grove online.'),button('Check for new GitHub cards',()=>refreshRepo(true)));const i=el('input');i.type='file';i.accept='.csv,.tsv';let summary='';view.append(el('p','Import basic cards with Front and Back columns. Original Recall Grove CSV exports are supported for basic text cards.'),label('CSV or TSV',i),button('Import cards',async()=>{if(!i.files[0])return announce('Choose a CSV or TSV file.');return transaction(async s=>{const r=importText(s,await i.files[0].text(),clean);summary=r.added+' added, '+r.skipped+' skipped.';return r.state;},()=>summary,{queue:true});},true));
  const j=el('input');j.type='file';j.accept='.json';view.append(el('h2','Backups'),el('p','Full JSON backups preserve schedules and reviews for this rebuild. Restore replaces the current collection.'),group(button('Download full backup',()=>download('recall-grove-backup.json',backup(state),'application/json')),button('Download cards CSV',()=>download('recall-grove-cards.csv',exportCSV(state),'text/csv'))),label('Restore a backup from this rebuild',j),button('Restore backup',async()=>{if(!j.files[0])return announce('Choose a backup file.');return transaction(async()=>{const s=parseBackup(await j.files[0].text(),clean);return confirm('Replace the current local collection with this backup?')?s:null;},'Backup restored.');}));
  const panel=el('section');panel.className='panel';const endpoint=el('input'),key=el('input');endpoint.type='url';endpoint.autocomplete='off';endpoint.placeholder='https://your-sync-worker.example';endpoint.value=state.publicSync?.endpoint??'';key.type='password';key.autocomplete='off';panel.append(el('h2','Public GitHub sync'),el('p','When enabled, new cards and CSV imports are published to your public repo. Reviews and backup files are excluded. Cards wait on this device when offline. Enter your sync key after reopening the app to resume publishing.'),label('Sync service URL',endpoint),label('Sync key (this session only)',key),group(button('Enable or unlock sync',async()=>{
   try{const u=new URL(endpoint.value);if(u.protocol!=='https:'||u.username||u.password||u.search||u.hash)throw Error();if(!key.value) return announce('Enter the sync key.');
@@ -75,5 +101,5 @@ function draw(){view.replaceChildren(); for(const b of document.querySelectorAll
  }}
 function download(name,value,type){const url=URL.createObjectURL(new Blob([value],{type}));const a=el('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>{route=b.dataset.view;showing=false;editing=null;draw();};
-try{state=await load()??blank();draw();}catch(e){announce('Local storage could not be opened: '+e.message);}
+try{state=await load()??blank();draw();refreshRepo();}catch(e){announce('Local storage could not be opened: '+e.message);}
 if(import.meta.env.PROD&&'serviceWorker' in navigator)navigator.serviceWorker.register(new URL('./sw.js',location.href)).catch(()=>announce('Offline setup failed. Keep a backup.'));

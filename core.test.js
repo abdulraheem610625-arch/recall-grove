@@ -17,3 +17,26 @@ test('imports all 94 known cards without duplication',async()=>{
  assert.equal(a.added,94);assert.equal(a.skipped,0);
  assert.equal(importText(a.state,csv,clean).skipped,94);
 });
+
+test('repo cards merge add-only, protecting reviews, edits and deletions',async()=>{
+ const {readRepoCards,mergeRepoCards}=await import('./core.js');
+ const {readFile}=await import('node:fs/promises');
+ const csv=await readFile(new URL('./known-vocabulary.csv',import.meta.url),'utf8');
+ const incoming=await readRepoCards(csv,clean);
+ const start=importText(blank(),csv.split('\r\n').slice(0,2).join('\r\n'),clean,id).state;
+ const reviewed=applyReview(start,'demo',GRADES[2],now);
+ const first=mergeRepoCards(reviewed,incoming);
+ assert.equal(first.added,93);
+ assert.equal(first.state.cards.length,94);
+ assert.deepEqual(first.state.cards[0],reviewed.cards[0]);
+ assert.deepEqual(first.state.reviews,reviewed.reviews);
+ const edited={...first.state,cards:first.state.cards.slice(0,-1).map(c=>c.id==='demo'?{...c,front:'Edited locally'}:c)};
+ const restored=parseBackup(backup(edited),clean);
+ assert.equal(mergeRepoCards(restored,incoming).state,restored);
+ const additional=await readRepoCards(csv+'Fresh term,A fresh meaning,,English Vocabulary,basic\r\n',clean);
+ const next=mergeRepoCards(restored,additional);
+ assert.equal(next.added,1);
+ assert.equal(next.state.cards.at(-1).front,'Fresh term');
+ assert.equal(next.state.cards[0].front,'Edited locally');
+ await assert.rejects(readRepoCards('<html>error</html>',clean));
+});

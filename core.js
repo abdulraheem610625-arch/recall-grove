@@ -41,6 +41,28 @@ export function importText(s, text, clean, newId=()=>crypto.randomUUID()) {
  }
  return {state:{...s,cards,decks:[...decks]},added,skipped};
 }
+// Repo imports are add-only. Track seen content separately from editable local cards.
+export async function readRepoCards(text, clean) {
+ const {state} = importText(blank(), text, clean, () => '');
+ return Promise.all(state.cards.map(async card => {
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(key(card)));
+  const hash = Array.from(new Uint8Array(digest), octet=>octet.toString(16).padStart(2,'0')).join('');
+  return {card,hash};
+ }));
+}
+export function mergeRepoCards(state, incoming, newId=()=>crypto.randomUUID()) {
+ const seen = new Set(state.repoSeen??[]), existing = new Set(state.cards.map(key));
+ const cards = state.cards.slice(), decks = new Set(state.decks);
+ for (const {card,hash} of incoming) {
+  if(seen.has(hash)) continue;
+  seen.add(hash);
+  const signature = key(card);
+  if(existing.has(signature)) continue;
+  existing.add(signature); decks.add(card.deck);
+  cards.push({...card,id:newId()});
+ }
+ return {state:seen.size===(state.repoSeen?.length??0)?state:{...state,cards,decks:[...decks],repoSeen:[...seen]},added:cards.length-state.cards.length};
+}
 export function parseBackup(raw,clean) {
  const b=JSON.parse(raw); if(!record(b)||b.format!=='recall-rebuild' || b.version!==1) throw Error('Not a supported full backup. For the original Recall Grove, try its CSV export.');
  const s=b.state;
@@ -56,7 +78,8 @@ export function parseBackup(raw,clean) {
   if(!record(r)||typeof r.cardId!=='string'||!validDate(r.at)||!GRADES.includes(r.grade)||!scheduleOK(r.previous)) throw Error('Invalid review history.');
   return {cardId:r.cardId,at:r.at,grade:r.grade,previous:r.previous};
  });
- return {schema:1,cards,decks:[...new Set(s.decks)],reviews};
+ const repoSeen=Array.isArray(s.repoSeen)?[...new Set(s.repoSeen.filter(x=>typeof x==='string' && /^[0-9a-f]{64}$/.test(x)))]:[];
+  return {schema:1,cards,decks:[...new Set(s.decks)],reviews,...(repoSeen.length?{repoSeen}:{})};
 }
-export const backup = (s) => JSON.stringify({format:'recall-rebuild',version:1,state:{schema:s.schema,cards:s.cards,decks:s.decks,reviews:s.reviews}},null,2);
+export const backup = (s) => JSON.stringify({format:'recall-rebuild',version:1,state:{schema:s.schema,cards:s.cards,decks:s.decks,reviews:s.reviews,...(s.repoSeen?.length?{repoSeen:s.repoSeen}:{})}},null,2);
 export const exportCSV = (s) => Papa.unparse(s.cards.map(c=>[c.front,c.back,c.tags.join(' '),c.deck,c.type]),{quotes:true,header:false,escapeFormulae:true}).replace(/^/,'"Front","Back","Tags","Deck","Type"\r\n');
