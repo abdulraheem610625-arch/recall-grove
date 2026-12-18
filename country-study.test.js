@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {emptyGeography,nextCountry,learnedInTier,saveCountryReview,undoCountryReview} from './country-study.js';
+import {emptyGeography,nextCountry,learnedInTier,photoProgress,saveCountryReview,undoCountryReview} from './country-study.js';
 import {blank,backup,parseBackup,choices,GRADES} from './core.js';
 const day=86400000,t0=Date.parse('2026-12-01T00:00:00Z');
 const t1=new Date(t0+day);
@@ -76,28 +76,38 @@ test('every deck entry has a map highlight and tiny states have a visible locato
  for(const id of ['VAT','MCO','NRU','TUV','SGP'])assert.equal(GEOMETRY[id][1]?.length,2,id);
 });
 
-test('image trial uses only the ten supplied countries with no later tiers',async()=>{
- const {TRIAL_COUNTRIES}=await import('./map-trial.js');
- const {stat}=await import('node:fs/promises');
- const ids=['PAK','USA','AUS','JPN','FRA','NZL','ZAF','EGY','BRA','MDV'];
- assert.deepEqual(TRIAL_COUNTRIES.map(c=>c.id),ids);
- let trial=emptyGeography();
- for(const card of TRIAL_COUNTRIES){
-  assert.equal(card.tier,1);
-  assert.ok((await stat(new URL(card.image))).size>25000);
-  assert.equal(nextCountry(trial,TRIAL_COUNTRIES,new Date(t0)),card);
-  const schedule=JSON.parse(JSON.stringify(choices({schedule:null},new Date(t0))[GRADES[2]].card));
-  trial=saveCountryReview(trial,TRIAL_COUNTRIES,card,'good',schedule,new Date(t0));
+test('all supplied map images match the ranked roster by ID',async()=>{
+ const {COUNTRIES}=await import('./map-data.js');
+ const {readdir,readFile}=await import('node:fs/promises');
+ const directory=new URL('./public/world-maps/',import.meta.url);
+ assert.deepEqual((await readdir(directory)).sort(),COUNTRIES.map(({id})=>id+'.webp').sort());
+ for(const {id} of COUNTRIES){
+  const bytes=await readFile(new URL(id+'.webp',directory));
+  assert.equal(bytes.toString('ascii',0,4),'RIFF',id);
+  assert.equal(bytes.toString('ascii',8,16),'WEBPVP8L',id);
+  assert.equal(bytes.readUInt32LE(4)+8,bytes.length,id);
  }
- assert.equal(nextCountry(trial,TRIAL_COUNTRIES,new Date(t0)),null);
- for(const card of TRIAL_COUNTRIES){
-  const schedule=JSON.parse(JSON.stringify(choices({schedule:trial.entries[card.id].schedule},t1)[GRADES[2]].card));
-  trial=saveCountryReview(trial,TRIAL_COUNTRIES,card,'good',schedule,t1);
- }
- assert.equal(trial.unlocked,1);
- assert.equal(learnedInTier(trial,TRIAL_COUNTRIES,1),10);
- const archived=record(emptyGeography(),a[0],'good',new Date(t0));
- const restored=parseBackup(backup({...blank(),geography:archived,geographyTrial:trial}),x=>x);
- assert.deepEqual(restored.geography.entries,archived.entries);
- assert.deepEqual(restored.geographyTrial.entries,trial.entries);
+});
+
+test('photo progress carries trial reviews into the real tiers and preserves conflicts in backups',async()=>{
+ const {COUNTRIES}=await import('./map-data.js');
+ const pakistan=COUNTRIES[0], maldives=COUNTRIES.find(c=>c.id==='MDV');
+ const earlier=choices({schedule:null},new Date(t0))[GRADES[1]].card;
+ const later=choices({schedule:null},t1)[GRADES[2]].card;
+ const entry=(schedule,firstSuccess=null)=>({schedule:JSON.parse(JSON.stringify(schedule)),firstSuccess,learned:false});
+ const geography={unlocked:1,entries:{PAK:entry(earlier)}};
+ const geographyTrial={unlocked:1,entries:{PAK:entry(later,t1.toISOString()),MDV:entry(later,t1.toISOString())}};
+ const state={...blank(),geography,geographyTrial};
+ const migrated=photoProgress(state,COUNTRIES);
+ assert.equal(migrated.unlocked,1);
+ assert.deepEqual(migrated.entries.PAK,geographyTrial.entries.PAK);
+ assert.deepEqual(migrated.entries.MDV,geographyTrial.entries.MDV);
+ assert.equal(nextCountry(migrated,COUNTRIES,t1).id,'IND');
+ assert.throws(()=>saveCountryReview(migrated,COUNTRIES,maldives,'good',later,t1));
+ const reviewed=saveCountryReview(migrated,COUNTRIES,pakistan,'again',entry(earlier).schedule,t2);
+ const restored=parseBackup(backup({...state,geographyPhotos:reviewed}),x=>x);
+ assert.deepEqual(restored.geography,geography);
+ assert.deepEqual(restored.geographyTrial,geographyTrial);
+ assert.deepEqual(photoProgress(restored,COUNTRIES),{unlocked:1,entries:reviewed.entries});
+ assert.deepEqual(undoCountryReview(reviewed),migrated);
 });

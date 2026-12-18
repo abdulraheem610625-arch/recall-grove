@@ -79,7 +79,7 @@ export function parseBackup(raw,clean) {
   return {unlocked:raw.unlocked,entries};
  }
  }
- const geography=restoreGeography(s.geography),geographyTrial=restoreGeography(s.geographyTrial);
+ const geography=restoreGeography(s.geography),geographyTrial=restoreGeography(s.geographyTrial),geographyPhotos=restoreGeography(s.geographyPhotos);
  const ids=new Set();
  const cards=s.cards.map(c=>{
   if(!record(c)||typeof c.id!=='string'||!c.id||ids.has(c.id)||typeof c.front!=='string'||typeof c.back!=='string'||!s.decks.includes(c.deck)||c.type!=='basic'||!Array.isArray(c.tags)||c.tags.some(t=>typeof t!=='string')||!scheduleOK(c.schedule)) throw Error('Invalid card in backup.');
@@ -91,7 +91,7 @@ export function parseBackup(raw,clean) {
   return {cardId:r.cardId,at:r.at,grade:r.grade,previous:r.previous};
  });
  const repoSeen=Array.isArray(s.repoSeen)?[...new Set(s.repoSeen.filter(x=>typeof x==='string' && /^[0-9a-f]{64}$/.test(x)))]:[];
-  return {schema:1,cards,decks:[...new Set(s.decks)],reviews,...(geography?{geography}:{}),...(geographyTrial?{geographyTrial}:{}),...(repoSeen.length?{repoSeen}:{})};
+  return {schema:1,cards,decks:[...new Set(s.decks)],reviews,...(geography?{geography}:{}),...(geographyTrial?{geographyTrial}:{}),...(geographyPhotos?{geographyPhotos}:{}),...(repoSeen.length?{repoSeen}:{})};
 }
-export const backup = (s) => JSON.stringify({format:'recall-rebuild',version:1,state:{schema:s.schema,cards:s.cards,decks:s.decks,reviews:s.reviews,...(s.geography?{geography:{unlocked:s.geography.unlocked,entries:s.geography.entries}}:{}),...(s.geographyTrial?{geographyTrial:{unlocked:s.geographyTrial.unlocked,entries:s.geographyTrial.entries}}:{}),...(s.repoSeen?.length?{repoSeen:s.repoSeen}:{})}},null,2);
+export const backup = (s) => JSON.stringify({format:'recall-rebuild',version:1,state:{schema:s.schema,cards:s.cards,decks:s.decks,reviews:s.reviews,...(s.geography?{geography:{unlocked:s.geography.unlocked,entries:s.geography.entries}}:{}),...(s.geographyTrial?{geographyTrial:{unlocked:s.geographyTrial.unlocked,entries:s.geographyTrial.entries}}:{}),...(s.geographyPhotos?{geographyPhotos:{unlocked:s.geographyPhotos.unlocked,entries:s.geographyPhotos.entries}}:{}),...(s.repoSeen?.length?{repoSeen:s.repoSeen}:{})}},null,2);
 export const exportCSV = (s) => Papa.unparse(s.cards.map(c=>[c.front,c.back,c.tags.join(' '),c.deck,c.type]),{quotes:true,header:false,escapeFormulae:true}).replace(/^/,'"Front","Back","Tags","Deck","Type"\r\n');
