@@ -58,6 +58,7 @@ async function refreshRepo(force=false){
    if(added){
      announce(added+' '+(added===1?'new card':'new cards')+' added from GitHub.');
      if(route==='study'&&!showing)draw();
+     if(route==='cards')view.oncardsupdated?.();
    }else if(force)announce('You already have the latest GitHub cards.');
  }catch{if(force)announce('Could not check GitHub cards. Your local cards are safe.');}
  finally{repoLoading=false;}
@@ -79,15 +80,15 @@ const BIOLOGY={
 };
 const IMAGE_DECKS=[WORLD_MAP,BRAIN,BIOLOGY];
 
-function biologyImages(card,answer){
+function biologyImages(card,answer,lazy=false){
  const images=[];
  if(card.anatomy){
   const id=card.id==='amygdala'?'14':'13';
   const side=answer?'back':'front';
   const alt=answer?card.term+' highlighted in the Brain Anatomy diagram.':'Brain diagram with one region highlighted.';
-  images.push(studyImage('brain-anatomy/'+id+'/'+side+'.webp',alt));
+  images.push(studyImage('brain-anatomy/'+id+'/'+side+'.webp',alt,lazy));
  }
- if(answer)images.push(studyImage('biology-society/'+card.id+'.svg',card.alt));
+ if(answer)images.push(studyImage('biology-society/'+card.id+'.svg',card.alt,lazy));
  return images;
 }
 function studyDeckPicker(){
@@ -195,6 +196,97 @@ function drawImageDeck(deck){
  }
  if(progress.undo)view.append(group(button(undoLabel,()=>{imageShowing=false;return transaction(s=>({...s,[field]:undoCountryReview(readProgress(s))}),'Last review undone.');})));
 }
+let browseDeck=null;
+function cardPictures(deck,card,back,lazy=false){
+ if(deck===BIOLOGY)return biologyImages(card,back,lazy);
+ if(deck===BRAIN)return [studyImage('brain-anatomy/'+card.id+'/'+(back?'back':'front')+'.webp',back?card.name:'Brain anatomy question',lazy)];
+ return [studyImage('world-maps/'+card.id+'.webp','World map with one country highlighted in blue.',lazy)];
+}
+function openCardPreview(deck,card,title,answer){
+ const dialog=el('dialog');
+ dialog.className='card-preview';
+ dialog.setAttribute('aria-label',title);
+ const content=el('div');
+ const flip=button('',()=>{answer=!answer;render();});
+ function render(){
+  flip.textContent=answer?'Show front':'Show answer';
+  content.replaceChildren();
+  if(!IMAGE_DECKS.includes(deck)){
+   content.append(rich(answer?card.back:card.front));
+  }else{
+   content.append(el('h2',answer||deck===BIOLOGY?title:deck===BRAIN?'Which structure is highlighted?':'Which country is highlighted?'));
+   content.append(...cardPictures(deck,card,answer));
+   if(answer&&deck===BIOLOGY){
+    const examples=el('ol');
+    for(const example of card.examples)examples.append(el('li',example));
+    content.append(el('p',card.definition),examples);
+   }
+  }
+  dialog.scrollTop=0;
+ }
+ const close=button('Close',()=>dialog.close());
+ close.autofocus=true;
+ const actions=group(flip,close);
+ if(!IMAGE_DECKS.includes(deck)){
+  actions.append(button('Edit',()=>{dialog.close();editing=card;draw();view.querySelector('textarea')?.focus();}));
+  if(card.suspended)actions.append(button('Resume',()=>{dialog.close();return transaction(s=>({...s,cards:s.cards.map(c=>c.id===card.id?{...c,suspended:false}:c)}),'Card resumed.');}));
+  actions.append(button('Delete',()=>{
+   if(confirm('Delete this card?')){
+    dialog.close();
+    return transaction(s=>({...s,cards:s.cards.filter(c=>c.id!==card.id)}),'Card deleted.');
+   }
+  }));
+ }
+ dialog.append(actions,content);
+ dialog.addEventListener('close',()=>dialog.remove(),{once:true});
+ view.append(dialog);
+ render();
+ dialog.showModal();
+}
+function drawCardBrowser(){
+ const section=el('section'), decks=group(), q=el('input'), list=el('div');
+ decks.className='card-decks row';
+ q.type='search';q.value=filter;
+ list.className='browse-grid';
+ section.append(decks,label('Find cards in this deck',q),list);
+ view.append(section);
+ function render(){
+  const choices=state.decks.map(name=>({key:name,label:name,cards:state.cards.filter(c=>c.deck===name)}));
+  const vocab=choices.findIndex(d=>d.key==='English Vocabulary');
+  choices.splice(vocab<0?choices.length:vocab+1,0,...IMAGE_DECKS.map(deck=>({key:deck,label:deck.label,cards:deck.cards})));
+  if(!choices.some(d=>d.key===browseDeck))browseDeck=choices[vocab]?.key??choices.find(d=>d.cards.length)?.key??choices[0].key;
+  decks.replaceChildren(...choices.map(d=>{
+   const tab=button(d.label+' ('+d.cards.length+')',()=>{browseDeck=d.key;filter='';q.value='';render();},d.key===browseDeck);
+   tab.setAttribute('aria-pressed',String(d.key===browseDeck));return tab;
+  }));
+  const deck=choices.find(d=>d.key===browseDeck);
+  const builtIn=IMAGE_DECKS.includes(deck.key);
+  const query=filter.trim().toLowerCase();
+  const tiles=[];
+  for(const card of deck.cards){
+   const front=builtIn?null:rich(card.front);
+   const title=builtIn?card.term??card.name:front.querySelector('[title="RG Vocabulary Term"]')?.textContent??front.textContent;
+   const searchable=builtIn?[title,card.definition]:[title,query?plain(card.back):'',...card.tags];
+   if(!searchable.join(' ').toLowerCase().includes(query))continue;
+   const tile=el('article');
+   for(const answer of [false,true]){
+    const side=answer?'Back':'Front';
+    const part=button('',()=>openCardPreview(deck.key,card,title,answer));
+    part.setAttribute('aria-label',side+' of '+title);
+    part.append(el('small',side));
+    if(builtIn)part.append(...cardPictures(deck.key,card,answer,true).map(frame=>frame.firstElementChild));
+    if(!builtIn||deck.key===BIOLOGY||answer)part.append(el('span',!builtIn&&answer?'Show answer':title));
+    tile.append(part);
+   }
+   tiles.push(tile);
+  }
+  list.replaceChildren(...(tiles.length?tiles:[el('p','No matching cards.')]));
+ }
+ function refreshCards(){if(section.isConnected)render();}
+ view.oncardsupdated=refreshCards;
+ q.oninput=()=>{filter=q.value;render();};
+ render();
+}
 function draw(){view.replaceChildren();view.classList.toggle('world-map-study',route==='study'&&(selected===WORLD_MAP||selected===BRAIN)); for(const b of document.querySelectorAll('[data-view]')){if(b.dataset.view===route)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');}if(!state)return;
  if(route==='study'){
   if(IMAGE_DECKS.includes(selected)){view.append(studyDeckPicker());drawImageDeck(selected);return;}
@@ -212,13 +304,14 @@ function draw(){view.replaceChildren();view.classList.toggle('world-map-study',r
   const today=new Date().toDateString();view.append(el('p',state.reviews.filter(r=>new Date(r.at).toDateString()===today).length+' reviews today'));
  }else if(route==='cards'){
   heading('Cards');
+  drawCardBrowser();
+  const tools=el('details');tools.className='card-tools';
+  tools.open=Boolean(editing);tools.append(el('summary','Manage cards and decks'));view.append(tools);
   const form=el('form'), deck=menu(state.decks,editing?.deck??state.decks[0],()=>{}), front=el('textarea'), back=el('textarea'), tags=el('input');front.required=back.required=true;front.value=editing?plain(editing.front):'';back.value=editing?plain(editing.back):'';tags.value=editing?.tags?.join(' ')??'';form.className='panel';
   const submit=el('button',editing?'Save changes':'Add card');submit.className='primary';
   form.append(el('h2',editing?'Edit card':'New card'),label('Deck',deck),label('Front',front),label('Back',back),label('Tags (optional, separated by spaces)',tags),group(submit,...(editing?[button('Cancel',()=>{editing=null;draw();})]:[])));
   form.onsubmit=(ev)=>{ev.preventDefault();const old=editing; const f=front.value.trim(), b=back.value.trim();if(!f||!b)return announce('Enter both sides.');const card={...old,id:old?.id??crypto.randomUUID(),type:'basic',schedule:old?.schedule??null,front:f===plain(old?.front??'')?old.front:textHTML(f),back:b===plain(old?.back??'')?old.back:textHTML(b),deck:deck.value,tags:[...new Set(tags.value.trim().split(/\s+/).filter(Boolean))]};editing=null;return transaction(s=>({...s,cards:old?s.cards.map(c=>c.id===old.id?card:c):[...s.cards,card]}),'Card saved.',{queue:!old});};
-  view.append(form);const deckForm=el('form'), name=el('input');name.required=true;deckForm.append(label('New deck (use :: for a subdeck)',name),group(el('button','Create deck')));deckForm.onsubmit=ev=>{ev.preventDefault();const n=name.value.split('::').map(x=>x.trim()).join('::');if(!n||n.split('::').some(x=>!x))return announce('Enter a name for every deck level.');if(state.decks.includes(n))return announce('That deck already exists.');return transaction(s=>({...s,decks:[...s.decks,n]}),'Deck created.');};view.append(deckForm);
-  const q=el('input');q.type='search';q.value=filter;const list=el('section');function drawList(){list.replaceChildren();let count=0;for(const c of state.cards){if(![plain(c.front),plain(c.back),c.deck,...c.tags].join(' ').toLowerCase().includes(filter.toLowerCase()))continue;if(++count>200)break;const card=el('article');card.append(el('h2',plain(c.front).slice(0,150)),el('small',c.deck+(c.suspended?' · Suspended':'')),group(button('Edit',()=>{editing=c;draw();view.querySelector('textarea')?.focus();}),...(c.suspended?[button('Resume',()=>transaction(s=>({...s,cards:s.cards.map(x=>x.id===c.id?{...x,suspended:false}:x)}),'Card resumed.'))]:[]),button('Delete',()=>{if(confirm('Delete this card?'))transaction(s=>({...s,cards:s.cards.filter(x=>x.id!==c.id)}),'Card deleted.');})));list.append(card);}if(!count)list.append(el('p','No matching cards.'));else if(count>200)list.append(el('p','Showing the first 200. Refine your search for more.'));}
-  q.oninput=()=>{filter=q.value;drawList();};view.append(label('Find cards',q),list);drawList();
+  tools.append(form);const deckForm=el('form'), name=el('input');name.required=true;deckForm.append(label('New deck (use :: for a subdeck)',name),group(el('button','Create deck')));deckForm.onsubmit=ev=>{ev.preventDefault();const n=name.value.split('::').map(x=>x.trim()).join('::');if(!n||n.split('::').some(x=>!x))return announce('Enter a name for every deck level.');if(state.decks.includes(n))return announce('That deck already exists.');return transaction(s=>({...s,decks:[...s.decks,n]}),'Deck created.');};tools.append(deckForm);
  }else{heading('Import / export');view.append(el('p','Cards from the public GitHub deck are added automatically when you open Recall Grove online.'),button('Check for new GitHub cards',()=>refreshRepo(true)));const i=el('input');i.type='file';i.accept='.csv,.tsv';let summary='';view.append(el('p','Import basic cards with Front and Back columns. Original Recall Grove CSV exports are supported for basic text cards.'),label('CSV or TSV',i),button('Import cards',async()=>{if(!i.files[0])return announce('Choose a CSV or TSV file.');return transaction(async s=>{const r=importText(s,await i.files[0].text(),clean);summary=r.added+' added, '+r.skipped+' skipped.';return r.state;},()=>summary,{queue:true});},true));
  const j=el('input');j.type='file';j.accept='.json';view.append(el('h2','Backups'),el('p','Full JSON backups preserve schedules and reviews for this rebuild. Restore replaces the current collection.'),group(button('Download full backup',()=>download('recall-grove-backup.json',backup(state),'application/json')),button('Download cards CSV',()=>download('recall-grove-cards.csv',exportCSV(state),'text/csv'))),label('Restore a backup from this rebuild',j),button('Restore backup',async()=>{if(!j.files[0])return announce('Choose a backup file.');return transaction(async()=>{const s=parseBackup(await j.files[0].text(),clean);return confirm('Replace the current local collection with this backup?')?s:null;},'Backup restored.');}));
  const panel=el('section');panel.className='panel';const endpoint=el('input'),key=el('input');endpoint.type='url';endpoint.autocomplete='off';endpoint.placeholder='https://your-sync-worker.example';endpoint.value=state.publicSync?.endpoint??'';key.type='password';key.autocomplete='off';panel.append(el('h2','Public GitHub sync'),el('p','When enabled, new cards and CSV imports are published to your public repo. Reviews and backup files are excluded. Cards wait on this device when offline. Enter your sync key after reopening the app to resume publishing.'),label('Sync service URL',endpoint),label('Sync key (this session only)',key),group(button('Enable or unlock sync',async()=>{

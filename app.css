@@ -50,3 +50,19 @@
 .biology-card ol{padding-left:1.4rem;line-height:1.5}
 .biology-card li+li{margin-top:.5rem}
 .biology-card .country-map-frame{max-width:32rem;margin:.8rem auto 0}
+
+.card-decks button{flex:0 1 auto}
+.browse-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10.5rem),1fr));gap:.55rem;margin:.8rem 0}
+.browse-grid article{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:0;margin:0;overflow:hidden;border-radius:.65rem}
+.browse-grid button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;min-width:0;padding:.35rem;border:0;border-radius:0;font-size:.85rem}
+.browse-grid button+button{border-left:1px solid var(--border)}
+.browse-grid button:focus-visible{outline-offset:-3px}
+.browse-grid small{font-size:.7rem}
+.browse-grid span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+
+.browse-grid img{width:100%;height:4rem;object-fit:contain}
+.card-preview{width:min(calc(100% - 1.5rem),44rem);max-height:85dvh;overflow:auto;background:var(--paper);color:var(--ink);border:1px solid var(--border);border-radius:1rem;padding:1rem}
+.card-preview::backdrop{background:#102019aa}
+.card-preview .country-map-frame{margin:.7rem auto}
+.card-preview img{max-height:60dvh;object-fit:contain}
+.card-tools{margin:1rem 0}
