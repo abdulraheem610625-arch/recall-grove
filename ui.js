@@ -1,3 +1,4 @@
+import {dailyProgress,dailyQueue,recordDaily,undoDailyCount,cardsForMinutes,MAX_MINUTES} from './daily-study.js';
 import DOMPurify from 'dompurify';
 import { blank,dueCards,choices,applyReview,undoReview,GRADES,importText,parseBackup,backup,exportCSV,readRepoCards,mergeRepoCards } from './core.js';
 import { load,save } from './storage.js';
@@ -15,8 +16,9 @@ function clean(html){return DOMPurify.sanitize(String(html),{ALLOWED_TAGS:['div'
 function rich(content, node=el('div')){node.innerHTML=clean(content);return node;}
 function textHTML(raw){const d=el('div',raw.trim());return d.innerHTML.replace(/\r?\n/g,'<br>');}
 const plain=(html)=>rich(html).textContent;
-let state, route='study', selected='', showing=false, busy=false, filter='', editing=null;
-let syncKey='', syncRunning=false, syncTimer=0, imageShowing=false;
+const DAILY=Symbol('daily study');
+let state, route='study', selected=DAILY, showing=false, busy=false, filter='', editing=null;
+let syncKey='', syncRunning=false, syncTimer=0, imageShowing=false, dailyShowing=null;
 function scheduleSync(ms=500){clearTimeout(syncTimer);syncTimer=setTimeout(drain,ms);}
 async function transaction(build,message,{queue=false,quiet=false}={}){
  if(busy)return false;busy=true;
@@ -93,7 +95,10 @@ function biologyImages(card,answer,lazy=false){
 }
 function studyDeckPicker(){
  const picker=menu(state.decks,typeof selected==='string'?selected:'',()=>{},true);
- const options=new Map();
+ const daily=el('option','Daily mix');daily.value='daily';
+ picker.prepend(daily);
+ const options=new Map([[daily,DAILY]]);
+ if(selected===DAILY)daily.selected=true;
  let previous=Array.from(picker.options).find(o=>o.value==='English Vocabulary');
  for(const deck of IMAGE_DECKS){
   const option=el('option',deck.label);
@@ -105,21 +110,22 @@ function studyDeckPicker(){
  }
  picker.onchange=()=>{
   selected=options.get(picker.selectedOptions[0])??picker.value;
-  showing=false;imageShowing=false;draw();
+  showing=false;imageShowing=false;dailyShowing=null;draw();
  };
  const field=label('Deck',picker);field.className='study-deck-picker';
  return field;
 }
-function drawImageDeck(deck){
+const imageProgress=(s,deck)=>deck===WORLD_MAP?photoProgress(s,COUNTRIES):s[deck.field]??emptyGeography();
+function drawImageDeck(deck,mixed=null){
  const brain=deck===BRAIN, biology=deck===BIOLOGY;
  const {cards,field}=deck;
- const readProgress=s=>deck===WORLD_MAP?photoProgress(s,COUNTRIES):s[field]??emptyGeography();
+ const readProgress=s=>imageProgress(s,deck);
  const progress=readProgress(state);
  const undoLabel=deck===WORLD_MAP?'Undo last map review':'Undo last '+deck.label+' review';
- heading(deck===WORLD_MAP?'World Countries':deck.label);
+ if(!mixed)heading(deck===WORLD_MAP?'World Countries':deck.label);
  const total=cards.filter(c=>progress.entries[c.id]?.learned).length;
- view.append(el('p',total+' of '+cards.length+(biology?' terms learned':brain?' structures learned':' countries learned')));
- const c=imageShowing||nextCountry(progress,cards);
+ if(!mixed)view.append(el('p',total+' of '+cards.length+(biology?' terms learned':brain?' structures learned':' countries learned')));
+ const c=imageShowing||mixed?.card||nextCountry(progress,cards);
  if(!c){
   const next=nextCountryReview(progress,cards);
   view.append(el('p',next?'No cards due yet. Next review: '+next.toLocaleString()+'.':'No cards available.'));
@@ -161,7 +167,7 @@ function drawImageDeck(deck){
   actions.classList.add('country-actions');
   view.append(card,actions);
   card.classList.toggle('country-answer',imageShowing&&!brain);
-  if(!imageShowing){const controls=group(button('Show answer',()=>{imageShowing=c;draw();view.querySelector('.country-grade button')?.focus({preventScroll:true});},true));actions.append(controls);if(map)actions.append(zoom);}
+  if(!imageShowing){const controls=group(button('Show answer',()=>{imageShowing=c;dailyShowing=mixed;draw();view.querySelector('.country-grade button')?.focus({preventScroll:true});},true));actions.append(controls);if(map)actions.append(zoom);}
   else{
    const gradeRow=group(...['again','hard','good','easy'].map((grade,i)=>button(['Again','Hard','Good','Easy'][i],async()=>{
     await transaction(s=>{
@@ -169,8 +175,9 @@ function drawImageDeck(deck){
      if(c.tier>current.unlocked){imageShowing=false;return null;}
      const now=new Date(), schedule=JSON.parse(JSON.stringify(choices({schedule:current.entries[c.id]?.schedule??null},now)[GRADES[i]].card));
      const updated=saveCountryReview(current,cards,c,grade,schedule,now);
-     imageShowing=false;
-     return {...s,[field]:updated};
+     imageShowing=false;dailyShowing=null;
+     const next={...s,[field]:updated};
+     return mixed?recordDaily(next,mixed,now):next;
     },'Review saved.');
     if(!imageShowing)draw();
    })));
@@ -195,7 +202,7 @@ function drawImageDeck(deck){
   }
   updateImages();
  }
- if(progress.undo)view.append(group(button(undoLabel,()=>{imageShowing=false;return transaction(s=>({...s,[field]:undoCountryReview(readProgress(s))}),'Last review undone.');})));
+ if(!mixed&&progress.undo)view.append(group(button(undoLabel,()=>{imageShowing=false;return transaction(s=>({...s,[field]:undoCountryReview(readProgress(s))}),'Last review undone.');})));
 }
 let browseDeck=null;
 function cardPictures(deck,card,back,lazy=false){
@@ -296,21 +303,63 @@ function drawCardBrowser(){
  q.oninput=()=>{filter=q.value;render();};
  render();
 }
+function drawDailyControls(){
+ const plan=dailyQueue(state,IMAGE_DECKS,imageProgress);
+ if(plan.next&&dailyShowing)plan.next=dailyShowing;
+ const {daily,target,count,remaining,next}=plan;
+ function adjust(offset){
+  return transaction(s=>{
+   const progress=dailyProgress(s);
+   const minutes=Math.min(MAX_MINUTES,Math.max(1,progress.minutes+offset));
+   if(minutes===progress.minutes)return null;
+   if(daily.turns.length>=cardsForMinutes(minutes)){showing=false;imageShowing=false;dailyShowing=null;}
+   return {...s,dailyStudy:{...progress,minutes}};
+  },'Daily time updated.');
+ }
+ const minus=button('−',()=>adjust(-1)), plus=button('+',()=>adjust(1));
+ minus.setAttribute('aria-label','Decrease daily minutes');
+ plus.setAttribute('aria-label','Increase daily minutes');
+ minus.disabled=daily.minutes===1;plus.disabled=daily.minutes===MAX_MINUTES;
+ view.append(group(minus,el('strong',daily.minutes+' min / day'),plus));
+ view.append(el('p',daily.turns.length+' / '+target+' done · '+Math.min(count,remaining)+' available in this session'));
+ if(next)view.append(el('p',next.deck?.label??next.card.deck));
+ else view.append(el('p',remaining?'No cards available right now.':'Daily session complete.'));
+ const turn=daily.turns.at(-1);
+ if(turn){
+  const deck=IMAGE_DECKS.find(d=>d.field===turn.key);
+  const progress=deck?imageProgress(state,deck):null;
+  const last=state.reviews.at(-1);
+  const canUndo=deck
+   ?progress.undo?.id===turn.id&&progress.entries[turn.id]?.schedule.last_review===turn.at
+   :last?.cardId===turn.id&&last.at===turn.at;
+  if(canUndo)view.append(button('Undo last daily review',()=>{
+   showing=false;imageShowing=false;dailyShowing=null;
+   return transaction(s=>undoDailyCount(deck?{...s,[deck.field]:undoCountryReview(imageProgress(s,deck))}:undoReview(s)),'Last review undone.');
+  }));
+ }
+ return plan;
+}
 function draw(){view.replaceChildren();view.classList.toggle('world-map-study',route==='study'&&(selected===WORLD_MAP||selected===BRAIN)); for(const b of document.querySelectorAll('[data-view]')){if(b.dataset.view===route)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');}if(!state)return;
  if(route==='study'){
   if(IMAGE_DECKS.includes(selected)){view.append(studyDeckPicker());drawImageDeck(selected);return;}
   heading('Study');view.append(studyDeckPicker());
-  const due=dueCards(state,new Date(),selected||null), c=due[0];
-  view.append(el('p',due.length+' due'));
+  const daily=selected===DAILY?drawDailyControls():null;
+  if(daily&&!daily.next)return;
+  if(daily?.next.deck){drawImageDeck(daily.next.deck,daily.next);return;}
+  const due=daily?[]:dueCards(state,new Date(),selected||null), c=daily?daily.next.card:due[0];
+  if(!daily)view.append(el('p',due.length+' due'));
   if(!c){view.append(el('p','No cards due in this deck.'));}else{
    const a=rich(showing?c.back:c.front,el('article'));a.className='study-card';view.append(a);
-   if(!showing)view.append(group(button('Show answer',()=>{showing=true;draw();},true)));
+   if(!showing)view.append(group(button('Show answer',()=>{showing=true;dailyShowing=daily?.next??null;draw();},true)));
    else{const options=choices(c);view.append(group(...GRADES.map((grade,i)=>{
-    const b=button(['Again','Hard','Good','Easy'][i],()=>transaction(s=>applyReview(s,c.id,grade),'Review saved.'));const due=new Date(options[grade].card.due),mins=Math.max(1,Math.round((+due-Date.now())/60000));b.className='rating';b.append(el('small',mins<60?mins+' min':mins<1440?Math.round(mins/60)+' hr':Math.round(mins/1440)+' d'));b.addEventListener('click',()=>{showing=false;},{capture:true});return b;
-   })));view.append(group(button('Bury until tomorrow',()=>{const tomorrow=new Date();tomorrow.setHours(24,0,0,0);showing=false;return transaction(s=>({...s,cards:s.cards.map(x=>x.id===c.id?{...x,buriedUntil:tomorrow.toISOString()}:x)}),'Buried until tomorrow.');}),button('Suspend',()=>{showing=false;return transaction(s=>({...s,cards:s.cards.map(x=>x.id===c.id?{...x,suspended:true}:x)}),'Card suspended.');})));
+    const b=button(['Again','Hard','Good','Easy'][i],()=>transaction(s=>{
+     const now=new Date(), next=applyReview(s,c.id,grade,now);
+     return daily?recordDaily(next,daily.next,now):next;
+    },'Review saved.'));const due=new Date(options[grade].card.due),mins=Math.max(1,Math.round((+due-Date.now())/60000));b.className='rating';b.append(el('small',mins<60?mins+' min':mins<1440?Math.round(mins/60)+' hr':Math.round(mins/1440)+' d'));b.addEventListener('click',()=>{showing=false;dailyShowing=null;},{capture:true});return b;
+   })));view.append(group(button('Bury until tomorrow',()=>{const tomorrow=new Date();tomorrow.setHours(24,0,0,0);showing=false;dailyShowing=null;return transaction(s=>({...s,cards:s.cards.map(x=>x.id===c.id?{...x,buriedUntil:tomorrow.toISOString()}:x)}),'Buried until tomorrow.');}),button('Suspend',()=>{showing=false;dailyShowing=null;return transaction(s=>({...s,cards:s.cards.map(x=>x.id===c.id?{...x,suspended:true}:x)}),'Card suspended.');})));
    }}
-  if(state.reviews.length)view.append(button('Undo last review',()=>{showing=false;return transaction(undoReview,'Last review undone.');}));
-  const today=new Date().toDateString();view.append(el('p',state.reviews.filter(r=>new Date(r.at).toDateString()===today).length+' reviews today'));
+  if(!daily&&state.reviews.length)view.append(button('Undo last review',()=>{showing=false;return transaction(undoReview,'Last review undone.');}));
+  const today=new Date().toDateString();if(!daily)view.append(el('p',state.reviews.filter(r=>new Date(r.at).toDateString()===today).length+' reviews today'));
  }else if(route==='cards'){
   heading('Cards');
   drawCardBrowser();
@@ -333,6 +382,6 @@ function draw(){view.replaceChildren();view.classList.toggle('world-map-study',r
  }),button('Disable sync',()=>{if(state.publicSync&&confirm('Disable sync and clear its pending queue? Cards already published stay on GitHub.')){syncKey='';transaction(s=>{const {publicSync,...rest}=s;return rest;},'Public GitHub sync disabled.');}})),el('p',(state.publicSync?.pending?.length??0)+' cards waiting to sync'));view.append(panel);
  }}
 function download(name,value,type){const url=URL.createObjectURL(new Blob([value],{type}));const a=el('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
-for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>{route=b.dataset.view;showing=false;imageShowing=false;editing=null;draw();};
+for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>{route=b.dataset.view;if(route==='study')selected=DAILY;showing=false;imageShowing=false;dailyShowing=null;editing=null;draw();};
 try{state=await load()??blank();draw();refreshRepo();}catch(e){announce('Local storage could not be opened: '+e.message);}
 if(import.meta.env.PROD&&'serviceWorker' in navigator)navigator.serviceWorker.register(new URL('./sw.js',location.href)).catch(()=>announce('Offline setup failed. Keep a backup.'));

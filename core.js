@@ -64,6 +64,14 @@ export function mergeRepoCards(state, incoming, newId=()=>crypto.randomUUID()) {
  }
  return {state:seen.size===(state.repoSeen?.length??0)?state:{...state,cards,decks:[...decks],repoSeen:[...seen]},added:cards.length-state.cards.length};
 }
+function restoreDaily(raw){
+ if(!record(raw)||!Number.isInteger(raw.minutes)||raw.minutes<1||raw.minutes>120)return null;
+ const cursor={};
+ for(const kind of ['review','fresh'])if(typeof raw.cursor?.[kind]==='string')cursor[kind]=raw.cursor[kind];
+ const turns=Array.isArray(raw.turns)?raw.turns.filter(t=>record(t)&&['review','fresh'].includes(t.kind)&&
+  typeof t.key==='string'&&typeof t.id==='string'&&validDate(t.at)&&(t.previous===null||typeof t.previous==='string')):[];
+ return {minutes:raw.minutes,day:typeof raw.day==='string'?raw.day:'',cursor,turns};
+}
 export function parseBackup(raw,clean) {
  const b=JSON.parse(raw); if(!record(b)||b.format!=='recall-rebuild' || b.version!==1) throw Error('Not a supported full backup. For the original Recall Grove, try its CSV export.');
  const s=b.state;
@@ -93,8 +101,9 @@ export function parseBackup(raw,clean) {
   if(!record(r)||typeof r.cardId!=='string'||!validDate(r.at)||!GRADES.includes(r.grade)||!scheduleOK(r.previous)) throw Error('Invalid review history.');
   return {cardId:r.cardId,at:r.at,grade:r.grade,previous:r.previous};
  });
+ const dailyStudy=restoreDaily(s.dailyStudy);
  const repoSeen=Array.isArray(s.repoSeen)?[...new Set(s.repoSeen.filter(x=>typeof x==='string' && /^[0-9a-f]{64}$/.test(x)))]:[];
-  return {schema:1,cards,decks:[...new Set(s.decks)],reviews,...(geography?{geography}:{}),...(geographyTrial?{geographyTrial}:{}),...(geographyPhotos?{geographyPhotos}:{}),...(brainAnatomy?{brainAnatomy}:{}),...(biologySociety?{biologySociety}:{}),...(repoSeen.length?{repoSeen}:{})};
+  return {schema:1,cards,decks:[...new Set(s.decks)],reviews,...(geography?{geography}:{}),...(geographyTrial?{geographyTrial}:{}),...(geographyPhotos?{geographyPhotos}:{}),...(brainAnatomy?{brainAnatomy}:{}),...(biologySociety?{biologySociety}:{}),...(repoSeen.length?{repoSeen}:{}),...(dailyStudy?{dailyStudy}:{})};
 }
-export const backup = (s) => JSON.stringify({format:'recall-rebuild',version:1,state:{schema:s.schema,cards:s.cards,decks:s.decks,reviews:s.reviews,...(s.geography?{geography:{unlocked:s.geography.unlocked,entries:s.geography.entries}}:{}),...(s.geographyTrial?{geographyTrial:{unlocked:s.geographyTrial.unlocked,entries:s.geographyTrial.entries}}:{}),...(s.geographyPhotos?{geographyPhotos:{unlocked:s.geographyPhotos.unlocked,entries:s.geographyPhotos.entries}}:{}),...(s.brainAnatomy?{brainAnatomy:{unlocked:1,entries:s.brainAnatomy.entries}}:{}),...(s.biologySociety?{biologySociety:{unlocked:1,entries:s.biologySociety.entries}}:{}),...(s.repoSeen?.length?{repoSeen:s.repoSeen}:{})}},null,2);
+export const backup = (s) => JSON.stringify({format:'recall-rebuild',version:1,state:{schema:s.schema,cards:s.cards,decks:s.decks,reviews:s.reviews,...(s.geography?{geography:{unlocked:s.geography.unlocked,entries:s.geography.entries}}:{}),...(s.geographyTrial?{geographyTrial:{unlocked:s.geographyTrial.unlocked,entries:s.geographyTrial.entries}}:{}),...(s.geographyPhotos?{geographyPhotos:{unlocked:s.geographyPhotos.unlocked,entries:s.geographyPhotos.entries}}:{}),...(s.brainAnatomy?{brainAnatomy:{unlocked:1,entries:s.brainAnatomy.entries}}:{}),...(s.biologySociety?{biologySociety:{unlocked:1,entries:s.biologySociety.entries}}:{}),...(s.dailyStudy?{dailyStudy:s.dailyStudy}:{}),...(s.repoSeen?.length?{repoSeen:s.repoSeen}:{})}},null,2);
 export const exportCSV = (s) => Papa.unparse(s.cards.map(c=>[c.front,c.back,c.tags.join(' '),c.deck,c.type]),{quotes:true,header:false,escapeFormulae:true}).replace(/^/,'"Front","Back","Tags","Deck","Type"\r\n');
