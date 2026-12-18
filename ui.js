@@ -4,7 +4,7 @@ import { load,save } from './storage.js';
 import {COUNTRIES} from './map-data.js';
 import {BRAIN_CARDS} from './brain-data.js';
 import {BIOLOGY_CARDS} from './biology-data.js';
-import {studyImage} from './study-image.js';
+import {studyImage,showFullImage} from './study-image.js';
 import {emptyGeography,photoProgress,nextCountry,nextCountryReview,saveCountryReview,undoCountryReview} from './country-study.js';
 import './app.css';
 import { enqueueNewCards, pushPublicCard } from './public-sync.js';
@@ -151,6 +151,7 @@ function drawImageDeck(deck){
    zoom.setAttribute('aria-pressed',String(enlarged));
    map.tabIndex=enlarged?0:-1;
    if(enlarged){
+    for(const img of images)showFullImage(img);
     map.scrollLeft=(map.scrollWidth-map.clientWidth)/2;
     map.scrollTop=(map.scrollHeight-map.clientHeight)/2;
    }
@@ -207,6 +208,11 @@ function openCardPreview(deck,card,title,answer){
  dialog.className='card-preview';
  dialog.setAttribute('aria-label',title);
  const content=el('div');
+ const full=button('Full detail',async()=>{
+  full.disabled=true;
+  const results=await Promise.all([...content.querySelectorAll('img[data-full]')].map(showFullImage));
+  if(full.disabled)full.textContent=results.every(Boolean)?'Full detail loaded':'Full detail unavailable';
+ });
  const flip=button('',()=>{answer=!answer;render();});
  function render(){
   flip.textContent=answer?'Show front':'Show answer';
@@ -222,11 +228,14 @@ function openCardPreview(deck,card,title,answer){
     content.append(el('p',card.definition),examples);
    }
   }
+  full.hidden=!content.querySelector('img[data-full]');
+  full.disabled=false;
+  full.textContent='Full detail';
   dialog.scrollTop=0;
  }
  const close=button('Close',()=>dialog.close());
  close.autofocus=true;
- const actions=group(flip,close);
+ const actions=group(flip,close,full);
  if(!IMAGE_DECKS.includes(deck)){
   actions.append(button('Edit',()=>{dialog.close();editing=card;draw();view.querySelector('textarea')?.focus();}));
   if(card.suspended)actions.append(button('Resume',()=>{dialog.close();return transaction(s=>({...s,cards:s.cards.map(c=>c.id===card.id?{...c,suspended:false}:c)}),'Card resumed.');}));

@@ -3,8 +3,23 @@ export function studyImage(path,alt,lazy=false) {
  frame.className='country-map-frame';
  const img=document.createElement('img');
  img.alt=alt;
+ img.decoding='async';
  if(lazy)img.loading='lazy';
- img.src=import.meta.env.BASE_URL+path;
+ const base=import.meta.env.BASE_URL;
+ if(path.endsWith('.webp')){
+  img.dataset.full=base+path;
+  img.src=base+'image-previews/'+(lazy?'thumb/':'study/')+path;
+ }else img.src=base+path;
  frame.append(img);
  return frame;
+}
+
+export async function showFullImage(img) {
+ const url=img.dataset.full;
+ if(!url||img.src===new URL(url,location.href).href)return true;
+ const full=new Image();
+ full.src=url;
+ try{await full.decode();}catch{return false;}
+ if(img.isConnected)img.src=url;
+ return true;
 }
