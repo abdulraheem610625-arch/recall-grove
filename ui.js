@@ -3,6 +3,7 @@ import { blank,dueCards,choices,applyReview,undoReview,GRADES,importText,parseBa
 import { load,save } from './storage.js';
 import {COUNTRIES} from './map-data.js';
 import {BRAIN_CARDS} from './brain-data.js';
+import {BIOLOGY_CARDS} from './biology-data.js';
 import {studyImage} from './study-image.js';
 import {emptyGeography,photoProgress,nextCountry,nextCountryReview,saveCountryReview,undoCountryReview} from './country-study.js';
 import './app.css';
@@ -71,11 +72,29 @@ function heading(t){view.append(el('h1',t));}
 function menu(values,current,onchange,all=false){const s=el('select');if(all){const o=el('option','All decks');o.value='';s.append(o);} for(const v of values){const o=el('option',v.replaceAll('::',' / '));o.value=v;s.append(o);}s.value=current;s.onchange=()=>onchange(s.value);return s;}
 const WORLD_MAP={label:'World Map',field:'geographyPhotos',cards:COUNTRIES};
 const BRAIN={label:'Brain Anatomy',field:'brainAnatomy',cards:BRAIN_CARDS};
+const BIOLOGY={
+ label:'Biology & Society',
+ field:'biologySociety',
+ cards:BIOLOGY_CARDS.map(c=>({...c,tier:1})),
+};
+const IMAGE_DECKS=[WORLD_MAP,BRAIN,BIOLOGY];
+
+function biologyImages(card,answer){
+ const images=[];
+ if(card.anatomy){
+  const id=card.id==='amygdala'?'14':'13';
+  const side=answer?'back':'front';
+  const alt=answer?card.term+' highlighted in the Brain Anatomy diagram.':'Brain diagram with one region highlighted.';
+  images.push(studyImage('brain-anatomy/'+id+'/'+side+'.webp',alt));
+ }
+ if(answer)images.push(studyImage('biology-society/'+card.id+'.svg',card.alt));
+ return images;
+}
 function studyDeckPicker(){
  const picker=menu(state.decks,typeof selected==='string'?selected:'',()=>{},true);
  const options=new Map();
  let previous=Array.from(picker.options).find(o=>o.value==='English Vocabulary');
- for(const deck of [WORLD_MAP,BRAIN]){
+ for(const deck of IMAGE_DECKS){
   const option=el('option',deck.label);
   option.value='builtin:'+deck.field;
   options.set(option,deck);
@@ -91,31 +110,42 @@ function studyDeckPicker(){
  return field;
 }
 function drawImageDeck(deck){
- const brain=deck===BRAIN;
+ const brain=deck===BRAIN, biology=deck===BIOLOGY;
  const {cards,field}=deck;
- const readProgress=s=>brain?s.brainAnatomy??emptyGeography():photoProgress(s,COUNTRIES);
+ const readProgress=s=>deck===WORLD_MAP?photoProgress(s,COUNTRIES):s[field]??emptyGeography();
  const progress=readProgress(state);
- const undoLabel=brain?'Undo last Brain Anatomy review':'Undo last map review';
- heading(brain?deck.label:'World Countries');
+ const undoLabel=deck===WORLD_MAP?'Undo last map review':'Undo last '+deck.label+' review';
+ heading(deck===WORLD_MAP?'World Countries':deck.label);
  const total=cards.filter(c=>progress.entries[c.id]?.learned).length;
- view.append(el('p',total+' of '+cards.length+(brain?' structures learned':' countries learned')));
+ view.append(el('p',total+' of '+cards.length+(biology?' terms learned':brain?' structures learned':' countries learned')));
  const c=imageShowing||nextCountry(progress,cards);
  if(!c){
   const next=nextCountryReview(progress,cards);
   view.append(el('p',next?'No cards due yet. Next review: '+next.toLocaleString()+'.':'No cards available.'));
  }else{
-  const card=el('article');card.className='country-card';
+  const card=el('article');card.className=biology?'biology-card':'country-card';
   const side=imageShowing?'back':'front';
-  const map=brain
+  const maps=biology?biologyImages(c,Boolean(imageShowing)):[brain
    ?studyImage('brain-anatomy/'+c.id+'/'+side+'.webp',imageShowing?c.name:'Brain diagram with one structure highlighted.')
-   :studyImage('world-maps/'+c.id+'.webp','World map with one country highlighted in blue.');
+   :studyImage('world-maps/'+c.id+'.webp','World map with one country highlighted in blue.')];
+  const map=maps[0];
   if(brain)view.append(el('p','Stage '+c.stage+' of 5'));
-  if(!brain||!imageShowing)card.append(el('h2',imageShowing?c.name:brain?'Which structure is highlighted?':'Which country is highlighted?'));
-  card.append(map);
-  const zoomLabel=brain?'Zoom image':'Zoom map';
+  if(biology){
+   card.append(el('h2',c.term));
+   if(imageShowing){
+    card.append(el('p',c.definition));
+    const examples=el('ol');
+    for(const example of c.examples)examples.append(el('li',example));
+    card.append(examples);
+   }else card.append(el('p','What does it mean?'));
+  }else if(!brain||!imageShowing){
+   card.append(el('h2',imageShowing?c.name:brain?'Which structure is highlighted?':'Which country is highlighted?'));
+  }
+  card.append(...maps);
+  const zoomLabel=deck===WORLD_MAP?'Zoom map':'Zoom image';
   const zoom=button(zoomLabel,()=>{
-   const image=map.querySelector('img');
-   if(!image.naturalWidth){image.src=image.src;updateImage();return;}
+   const failed=images.filter(img=>img.complete&&!img.naturalWidth);
+   if(failed.length){for(const img of failed)img.src=img.src;updateImages();return;}
    const enlarged=map.classList.toggle('zoomed');
    zoom.setAttribute('aria-pressed',String(enlarged));
    map.tabIndex=enlarged?0:-1;
@@ -129,7 +159,7 @@ function drawImageDeck(deck){
   actions.classList.add('country-actions');
   view.append(card,actions);
   card.classList.toggle('country-answer',imageShowing&&!brain);
-  if(!imageShowing){const controls=group(button('Show answer',()=>{imageShowing=c;draw();view.querySelector('.country-grade button')?.focus({preventScroll:true});},true));actions.append(controls,zoom);}
+  if(!imageShowing){const controls=group(button('Show answer',()=>{imageShowing=c;draw();view.querySelector('.country-grade button')?.focus({preventScroll:true});},true));actions.append(controls);if(map)actions.append(zoom);}
   else{
    const gradeRow=group(...['again','hard','good','easy'].map((grade,i)=>button(['Again','Hard','Good','Easy'][i],async()=>{
     await transaction(s=>{
@@ -142,32 +172,32 @@ function drawImageDeck(deck){
     },'Review saved.');
     if(!imageShowing)draw();
    })));
-   gradeRow.classList.add('country-grade');actions.append(gradeRow,zoom);
+   gradeRow.classList.add('country-grade');actions.append(gradeRow);if(map)actions.append(zoom);
   }
-  const image=map.querySelector('img');
+  const images=maps.map(frame=>frame.querySelector('img'));
   const imageStatus=el('p','Image unavailable. Reconnect and try again.');
   imageStatus.hidden=true;
-  map.append(imageStatus);
-  function updateImage(){
-   const ready=image.complete&&image.naturalWidth>0;
-   const failed=image.complete&&!ready;
-   image.hidden=failed;
+  if(map)card.append(imageStatus);
+  function updateImages(){
+   const failed=images.some(img=>img.complete&&!img.naturalWidth);
+   const ready=images.every(img=>img.complete&&img.naturalWidth>0);
+   for(const img of images)img.hidden=img.complete&&!img.naturalWidth;
    imageStatus.hidden=!failed;
    for(const control of actions.querySelectorAll('button'))control.disabled=!ready;
-   if(failed){
-    zoom.disabled=false;
-    zoom.textContent='Retry image';
-   }else zoom.textContent=zoomLabel;
+   if(failed)zoom.disabled=false;
+   zoom.textContent=failed?'Retry image':zoomLabel;
   }
-  image.addEventListener('load',updateImage);
-  image.addEventListener('error',updateImage);
-  updateImage();
+  for(const image of images){
+   image.addEventListener('load',updateImages);
+   image.addEventListener('error',updateImages);
+  }
+  updateImages();
  }
  if(progress.undo)view.append(group(button(undoLabel,()=>{imageShowing=false;return transaction(s=>({...s,[field]:undoCountryReview(readProgress(s))}),'Last review undone.');})));
 }
 function draw(){view.replaceChildren();view.classList.toggle('world-map-study',route==='study'&&(selected===WORLD_MAP||selected===BRAIN)); for(const b of document.querySelectorAll('[data-view]')){if(b.dataset.view===route)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');}if(!state)return;
  if(route==='study'){
-  if(selected===WORLD_MAP||selected===BRAIN){view.append(studyDeckPicker());drawImageDeck(selected);return;}
+  if(IMAGE_DECKS.includes(selected)){view.append(studyDeckPicker());drawImageDeck(selected);return;}
   heading('Study');view.append(studyDeckPicker());
   const due=dueCards(state,new Date(),selected||null), c=due[0];
   view.append(el('p',due.length+' due'));

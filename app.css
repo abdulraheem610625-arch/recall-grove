@@ -45,3 +45,8 @@
  .world-map-study .country-map-frame.zoomed{height:100%}
 }
 .country-map-frame img[hidden]{display:none}
+
+.biology-card h2{margin:0 0 .5rem}
+.biology-card ol{padding-left:1.4rem;line-height:1.5}
+.biology-card li+li{margin-top:.5rem}
+.biology-card .country-map-frame{max-width:32rem;margin:.8rem auto 0}
