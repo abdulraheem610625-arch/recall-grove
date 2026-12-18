@@ -1,0 +1,33 @@
+// Keep geography progress separate from vocabulary, even in a full backup.
+const DAY=86_400_000;
+export const TIER_NAMES=['Extremely Familiar','Very Familiar','Commonly Known','Moderately Familiar','Less Familiar','Rarely Known','Least Familiar and Most Difficult'];
+export const EARLY_UNLOCK=3;
+export const emptyGeography=()=>({unlocked:1,entries:{}});
+export const learnedInTier=(progress,countries,tier)=>countries.filter(c=>c.tier===tier&&progress.entries[c.id]?.learned).length;
+export function nextCountry(progress,countries,now=new Date()){
+ const available=countries.filter(c=>c.tier<=progress.unlocked);
+ const due=available.filter(c=>progress.entries[c.id]&&Date.parse(progress.entries[c.id].schedule.due)<=+now);
+ due.sort((a,b)=>Date.parse(progress.entries[a.id].schedule.due)-Date.parse(progress.entries[b.id].schedule.due));
+ return due[0]??available.find(c=>!progress.entries[c.id])??null;
+}
+export function nextCountryReview(progress,countries){
+ const times=countries.filter(c=>c.tier<=progress.unlocked).map(c=>Date.parse(progress.entries[c.id]?.schedule?.due)).filter(Number.isFinite);
+ return times.length?new Date(Math.min(...times)):null;
+}
+export function saveCountryReview(progress,countries,country,grade,schedule,now=new Date()){
+ if(!countries.some(c=>c.id===country.id&&c.tier===country.tier)||country.tier>progress.unlocked||!['again','hard','good','easy'].includes(grade))throw Error('Country is not available for study.');
+ const previous=progress.entries[country.id], success=grade==='good'||grade==='easy';
+ const firstSuccess=grade==='again'?null:previous?.firstSuccess??(success?now.toISOString():null);
+ const learned=grade!=='again'&&(Boolean(previous?.learned)||(success&&firstSuccess!==null&&+now-Date.parse(firstSuccess)>=DAY));
+ const entries={...progress.entries,[country.id]:{schedule,firstSuccess,learned}};
+ const current=countries.filter(c=>c.tier===progress.unlocked);
+ const threshold=Math.max(1,current.length-EARLY_UNLOCK);
+ const unlock=progress.unlocked<TIER_NAMES.length&&country.tier===progress.unlocked&&current.length>0&&current.every(c=>entries[c.id])&&current.filter(c=>entries[c.id].learned).length>=threshold;
+ return {entries,unlocked:progress.unlocked+(unlock?1:0),undo:{id:country.id,previous:previous??null,unlocked:progress.unlocked}};
+}
+export function undoCountryReview(progress){
+ if(!progress.undo)return progress;
+ const {id,previous,unlocked}=progress.undo,entries={...progress.entries};
+ if(previous)entries[id]=previous;else delete entries[id];
+ return {unlocked,entries};
+}

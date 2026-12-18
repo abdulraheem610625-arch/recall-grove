@@ -18,3 +18,23 @@ The 94 vocabulary cards from the original collection are in `known-vocabulary.cs
 
 ## Set up GitHub sync
 Host `worker.js` on a compatible JavaScript Worker service (e.g. Cloudflare Workers) with its local imports bundled. Set `APP_ORIGIN` to the app's exact scheme and host, `GITHUB_REPO` to the single authorized owner/repo, and optionally set `GITHUB_BRANCH` (default main). Provision `GITHUB_TOKEN` as a server secret using a fine-grained token for **only** that repository with Contents read/write. Provision an independent randomly generated `APP_SYNC_KEY` (at least 24 characters) as a server secret. Never commit or share either secret; revoke and reissue if exposed. Enter the worker URL and only the app sync key on the Import / export screen. The key is held in memory and must be re-entered after the app is closed. Changing the endpoint with pending cards is blocked. Do not expose the worker unless configured and authorized. Live credentials and a destination repo are not included.
+
+## World Countries deck
+
+Open **World Map** to study 195 countries in the owner's original order across
+seven tiers. The front highlights one country and hides its name. **Show answer**
+reveals the name. Existing due reviews come before new introductions, and new
+countries follow the list order. Two correct recalls rated Good or Easy at least
+24 hours apart count as learned; Again resets that progress. The next tier starts
+after every country in the current tier has been seen and no more than three
+remain unlearned. Earlier tiers continue to be reviewed. New tiers do not
+re-lock after an ordinary lapse.
+
+World Map uses separate local progress in the same private JSON backup. It does
+not use or write to the public vocabulary CSV. Maps are for study; boundary
+representation does not imply a position on disputed borders.
+
+Map geometry is from [Natural Earth](https://www.naturalearthdata.com/downloads/50m-cultural-vectors/)
+v5.1.2, 1:50m Admin 0 Countries ([public-domain terms](https://www.naturalearthdata.com/about/terms-of-use/)).
+Run `python3 generate-map.py` to reproduce `map-geometry.js`. Tiny countries
+can use a blue locator ring; simplified reference outlines omit Antarctica.

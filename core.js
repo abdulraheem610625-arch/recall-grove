@@ -68,6 +68,16 @@ export function parseBackup(raw,clean) {
  const s=b.state;
  if(!record(s)||s.schema!==1||!Array.isArray(s.cards)||!Array.isArray(s.decks)||!s.decks.length||!Array.isArray(s.reviews)||s.decks.some(d=>typeof d!=='string'||!d.trim())) throw Error('Invalid backup structure.');
  const scheduleOK = (v) => v===null || (record(v)&&validDate(v.due)&&(!v.last_review||validDate(v.last_review))&&['stability','difficulty','learning_steps','scheduled_days','reps','lapses','state'].every(k=>Number.isFinite(v[k])));
+ let geography;
+ if(record(s.geography)&&record(s.geography.entries)&&Number.isInteger(s.geography.unlocked)&&s.geography.unlocked>=1&&s.geography.unlocked<=7){
+  const entries={};
+  for(const [id,item] of Object.entries(s.geography.entries)){
+   if(!/^[A-Z]{3}$/.test(id)||!record(item)||!item.schedule||!scheduleOK(item.schedule)||
+     (item.firstSuccess!==null&&!validDate(item.firstSuccess))||typeof item.learned!=='boolean')throw Error('Invalid World Map progress.');
+   entries[id]={schedule:item.schedule,firstSuccess:item.firstSuccess,learned:item.learned};
+  }
+  geography={unlocked:s.geography.unlocked,entries};
+ }
  const ids=new Set();
  const cards=s.cards.map(c=>{
   if(!record(c)||typeof c.id!=='string'||!c.id||ids.has(c.id)||typeof c.front!=='string'||typeof c.back!=='string'||!s.decks.includes(c.deck)||c.type!=='basic'||!Array.isArray(c.tags)||c.tags.some(t=>typeof t!=='string')||!scheduleOK(c.schedule)) throw Error('Invalid card in backup.');
@@ -79,7 +89,7 @@ export function parseBackup(raw,clean) {
   return {cardId:r.cardId,at:r.at,grade:r.grade,previous:r.previous};
  });
  const repoSeen=Array.isArray(s.repoSeen)?[...new Set(s.repoSeen.filter(x=>typeof x==='string' && /^[0-9a-f]{64}$/.test(x)))]:[];
-  return {schema:1,cards,decks:[...new Set(s.decks)],reviews,...(repoSeen.length?{repoSeen}:{})};
+  return {schema:1,cards,decks:[...new Set(s.decks)],reviews,...(geography?{geography}:{}),...(repoSeen.length?{repoSeen}:{})};
 }
-export const backup = (s) => JSON.stringify({format:'recall-rebuild',version:1,state:{schema:s.schema,cards:s.cards,decks:s.decks,reviews:s.reviews,...(s.repoSeen?.length?{repoSeen:s.repoSeen}:{})}},null,2);
+export const backup = (s) => JSON.stringify({format:'recall-rebuild',version:1,state:{schema:s.schema,cards:s.cards,decks:s.decks,reviews:s.reviews,...(s.geography?{geography:{unlocked:s.geography.unlocked,entries:s.geography.entries}}:{}),...(s.repoSeen?.length?{repoSeen:s.repoSeen}:{})}},null,2);
 export const exportCSV = (s) => Papa.unparse(s.cards.map(c=>[c.front,c.back,c.tags.join(' '),c.deck,c.type]),{quotes:true,header:false,escapeFormulae:true}).replace(/^/,'"Front","Back","Tags","Deck","Type"\r\n');

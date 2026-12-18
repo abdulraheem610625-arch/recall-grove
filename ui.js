@@ -1,6 +1,9 @@
 import DOMPurify from 'dompurify';
 import { blank,dueCards,choices,applyReview,undoReview,GRADES,importText,parseBackup,backup,exportCSV,readRepoCards,mergeRepoCards } from './core.js';
 import { load,save } from './storage.js';
+import {COUNTRIES} from './map-data.js';
+import {countryMap} from './map-render.js';
+import {emptyGeography,nextCountry,nextCountryReview,learnedInTier,saveCountryReview,undoCountryReview,TIER_NAMES,EARLY_UNLOCK} from './country-study.js';
 import './app.css';
 import { enqueueNewCards, pushPublicCard } from './public-sync.js';
 const el=(tag,value)=>{const e=document.createElement(tag);if(value!=null)e.textContent=value;return e;};
@@ -11,7 +14,7 @@ function rich(content, node=el('div')){node.innerHTML=clean(content);return node
 function textHTML(raw){const d=el('div',raw.trim());return d.innerHTML.replace(/\r?\n/g,'<br>');}
 const plain=(html)=>rich(html).textContent;
 let state, route='study', selected='', showing=false, busy=false, filter='', editing=null;
-let syncKey='', syncRunning=false, syncTimer=0;
+let syncKey='', syncRunning=false, syncTimer=0, mapShowing=false;
 function scheduleSync(ms=500){clearTimeout(syncTimer);syncTimer=setTimeout(drain,ms);}
 async function transaction(build,message,{queue=false,quiet=false}={}){
  if(busy)return false;busy=true;
@@ -65,6 +68,47 @@ function group(...nodes){const d=el('div');d.className='row';d.append(...nodes);
 function label(t,input){const n=el('label',t);n.append(input);return n;}
 function heading(t){view.append(el('h1',t));}
 function menu(values,current,onchange,all=false){const s=el('select');if(all){const o=el('option','All decks');o.value='';s.append(o);} for(const v of values){const o=el('option',v.replaceAll('::',' / '));o.value=v;s.append(o);}s.value=current;s.onchange=()=>onchange(s.value);return s;}
+function drawWorldMap(){
+ const progress=state.geography??emptyGeography();
+ heading('World Countries');
+ const total=COUNTRIES.filter(c=>progress.entries[c.id]?.learned).length;
+ view.append(el('p',total+' of '+COUNTRIES.length+' countries learned'));
+ const tiers=el('details');tiers.className='country-tiers';
+ tiers.append(el('summary','Tier progress: '+progress.unlocked+' of '+TIER_NAMES.length+' unlocked'));
+ const tierList=el('ol');
+ for(let tier=1;tier<=TIER_NAMES.length;tier++){
+  const size=COUNTRIES.filter(c=>c.tier===tier).length;
+  tierList.append(el('li',TIER_NAMES[tier-1]+': '+(tier>progress.unlocked?'Locked':learnedInTier(progress,COUNTRIES,tier)+' of '+size+' learned')));
+ }
+ tiers.append(tierList,el('p','A card counts as learned after two correct recalls at least 24 hours apart. The next tier opens once you’ve seen all cards in the current tier and have '+EARLY_UNLOCK+' or fewer left to learn.'));
+ view.append(tiers);
+ const c=nextCountry(progress,COUNTRIES);
+ if(!c){
+  const next=nextCountryReview(progress,COUNTRIES);
+  view.append(el('p',next?'No country cards due yet. Next review: '+next.toLocaleString()+'.':'No country cards available.'));
+ }else{
+  const card=el('article');card.className='country-card';
+  card.append(el('small','Tier '+c.tier+' · '+TIER_NAMES[c.tier-1]),
+   el('h2',mapShowing?c.name:'Which country is highlighted?'),countryMap(c.id));
+  view.append(card);
+  if(!mapShowing)view.append(group(button('Show answer',()=>{mapShowing=true;draw();view.querySelector('.country-grade button')?.focus({preventScroll:true});},true)));
+  else{
+   const gradeRow=group(...['again','hard','good','easy'].map((grade,i)=>button(['Again','Hard','Good','Easy'][i],async()=>{
+    await transaction(s=>{
+     const current=s.geography??emptyGeography();
+     if(c.tier>current.unlocked){mapShowing=false;return null;}
+     const now=new Date(), schedule=JSON.parse(JSON.stringify(choices({schedule:current.entries[c.id]?.schedule??null},now)[GRADES[i]].card));
+     const geography=saveCountryReview(current,COUNTRIES,c,grade,schedule,now);
+     mapShowing=false;
+     return {...s,geography};
+    },()=>state.geography.unlocked>progress.unlocked?'Tier '+state.geography.unlocked+' unlocked.':'Map review saved.');
+    if(!mapShowing)draw();
+   })));
+   gradeRow.classList.add('country-grade');view.append(gradeRow,el('small','Missed it? Choose Again. Got it right? Choose Good or Easy.'));
+  }
+ }
+ if(progress.undo)view.append(group(button('Undo last map review',()=>{mapShowing=false;return transaction(s=>({...s,geography:undoCountryReview(s.geography)}),'Last map review undone.');})));
+}
 function draw(){view.replaceChildren(); for(const b of document.querySelectorAll('[data-view]')){if(b.dataset.view===route)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');}if(!state)return;
  if(route==='study'){
   heading('Study');view.append(label('Deck',menu(state.decks,selected,v=>{selected=v;showing=false;draw();},true)));
@@ -79,6 +123,7 @@ function draw(){view.replaceChildren(); for(const b of document.querySelectorAll
    }}
   if(state.reviews.length)view.append(button('Undo last review',()=>{showing=false;return transaction(undoReview,'Last review undone.');}));
   const today=new Date().toDateString();view.append(el('p',state.reviews.filter(r=>new Date(r.at).toDateString()===today).length+' reviews today'));
+ }else if(route==='countries'){drawWorldMap();
  }else if(route==='cards'){
   heading('Cards');
   const form=el('form'), deck=menu(state.decks,editing?.deck??state.decks[0],()=>{}), front=el('textarea'), back=el('textarea'), tags=el('input');front.required=back.required=true;front.value=editing?plain(editing.front):'';back.value=editing?plain(editing.back):'';tags.value=editing?.tags?.join(' ')??'';form.className='panel';
@@ -100,6 +145,6 @@ function draw(){view.replaceChildren(); for(const b of document.querySelectorAll
  }),button('Disable sync',()=>{if(state.publicSync&&confirm('Disable sync and clear its pending queue? Cards already published stay on GitHub.')){syncKey='';transaction(s=>{const {publicSync,...rest}=s;return rest;},'Public GitHub sync disabled.');}})),el('p',(state.publicSync?.pending?.length??0)+' cards waiting to sync'));view.append(panel);
  }}
 function download(name,value,type){const url=URL.createObjectURL(new Blob([value],{type}));const a=el('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
-for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>{route=b.dataset.view;showing=false;editing=null;draw();};
+for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>{route=b.dataset.view;showing=false;mapShowing=false;editing=null;draw();};
 try{state=await load()??blank();draw();refreshRepo();}catch(e){announce('Local storage could not be opened: '+e.message);}
 if(import.meta.env.PROD&&'serviceWorker' in navigator)navigator.serviceWorker.register(new URL('./sw.js',location.href)).catch(()=>announce('Offline setup failed. Keep a backup.'));
