@@ -1,9 +1,8 @@
 import DOMPurify from 'dompurify';
 import { blank,dueCards,choices,applyReview,undoReview,GRADES,importText,parseBackup,backup,exportCSV,readRepoCards,mergeRepoCards } from './core.js';
 import { load,save } from './storage.js';
-import {COUNTRIES} from './map-data.js';
-import {countryMap} from './map-render.js';
-import {emptyGeography,nextCountry,nextCountryReview,learnedInTier,saveCountryReview,undoCountryReview,TIER_NAMES,EARLY_UNLOCK} from './country-study.js';
+import {TRIAL_COUNTRIES as COUNTRIES,trialCountryMap} from './map-trial.js';
+import {emptyGeography,nextCountry,nextCountryReview,saveCountryReview,undoCountryReview} from './country-study.js';
 import './app.css';
 import { enqueueNewCards, pushPublicCard } from './public-sync.js';
 const el=(tag,value)=>{const e=document.createElement(tag);if(value!=null)e.textContent=value;return e;};
@@ -83,46 +82,37 @@ function studyDeckPicker(){
  return field;
 }
 function drawWorldMap(){
- const progress=state.geography??emptyGeography();
+ const progress=state.geographyTrial??emptyGeography();
  heading('World Countries');
  const total=COUNTRIES.filter(c=>progress.entries[c.id]?.learned).length;
  view.append(el('p',total+' of '+COUNTRIES.length+' countries learned'));
- const tiers=el('details');tiers.className='country-tiers';
- tiers.append(el('summary','Tier progress: '+progress.unlocked+' of '+TIER_NAMES.length+' unlocked'));
- const tierList=el('ol');
- for(let tier=1;tier<=TIER_NAMES.length;tier++){
-  const size=COUNTRIES.filter(c=>c.tier===tier).length;
-  tierList.append(el('li',TIER_NAMES[tier-1]+': '+(tier>progress.unlocked?'Locked':learnedInTier(progress,COUNTRIES,tier)+' of '+size+' learned')));
- }
- tiers.append(tierList,el('p','A card counts as learned after two correct recalls at least 24 hours apart. The next tier opens once you’ve seen all cards in the current tier and have '+EARLY_UNLOCK+' or fewer left to learn.'));
- view.append(tiers);
+ view.append(el('p','10-card trial · Your supplied maps, in study order.'));
  const c=nextCountry(progress,COUNTRIES);
  if(!c){
   const next=nextCountryReview(progress,COUNTRIES);
   view.append(el('p',next?'No country cards due yet. Next review: '+next.toLocaleString()+'.':'No country cards available.'));
  }else{
   const card=el('article');card.className='country-card';
-  card.append(el('small','Tier '+c.tier+' · '+TIER_NAMES[c.tier-1]),
-   el('h2',mapShowing?c.name:'Which country is highlighted?'),countryMap(c.id));
+  card.append(el('h2',mapShowing?c.name:'Which country is highlighted?'),trialCountryMap(c));
   card.classList.toggle('country-answer',mapShowing);
   view.append(card);
   if(!mapShowing){const controls=group(button('Show answer',()=>{mapShowing=true;draw();view.querySelector('.country-grade button')?.focus({preventScroll:true});},true));controls.classList.add('country-actions');view.append(controls);}
   else{
    const gradeRow=group(...['again','hard','good','easy'].map((grade,i)=>button(['Again','Hard','Good','Easy'][i],async()=>{
     await transaction(s=>{
-     const current=s.geography??emptyGeography();
+     const current=s.geographyTrial??emptyGeography();
      if(c.tier>current.unlocked){mapShowing=false;return null;}
      const now=new Date(), schedule=JSON.parse(JSON.stringify(choices({schedule:current.entries[c.id]?.schedule??null},now)[GRADES[i]].card));
-     const geography=saveCountryReview(current,COUNTRIES,c,grade,schedule,now);
+     const geographyTrial=saveCountryReview(current,COUNTRIES,c,grade,schedule,now);
      mapShowing=false;
-     return {...s,geography};
-    },()=>state.geography.unlocked>progress.unlocked?'Tier '+state.geography.unlocked+' unlocked.':'Map review saved.');
+     return {...s,geographyTrial};
+    },'Map review saved.');
     if(!mapShowing)draw();
    })));
    gradeRow.classList.add('country-grade','country-actions');view.append(gradeRow,el('small','Missed it? Choose Again. Got it right? Choose Good or Easy.'));
   }
  }
- if(progress.undo)view.append(group(button('Undo last map review',()=>{mapShowing=false;return transaction(s=>({...s,geography:undoCountryReview(s.geography)}),'Last map review undone.');})));
+ if(progress.undo)view.append(group(button('Undo last map review',()=>{mapShowing=false;return transaction(s=>({...s,geographyTrial:undoCountryReview(s.geographyTrial)}),'Last map review undone.');})));
 }
 function draw(){view.replaceChildren();view.classList.toggle('world-map-study',route==='study'&&selected===WORLD_MAP); for(const b of document.querySelectorAll('[data-view]')){if(b.dataset.view===route)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');}if(!state)return;
  if(route==='study'){

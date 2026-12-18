@@ -22,7 +22,7 @@ export function saveCountryReview(progress,countries,country,grade,schedule,now=
  const entries={...progress.entries,[country.id]:{schedule,firstSuccess,learned}};
  const current=countries.filter(c=>c.tier===progress.unlocked);
  const threshold=Math.max(1,current.length-EARLY_UNLOCK);
- const unlock=progress.unlocked<TIER_NAMES.length&&country.tier===progress.unlocked&&current.length>0&&current.every(c=>entries[c.id])&&current.filter(c=>entries[c.id].learned).length>=threshold;
+ const unlock=countries.some(c=>c.tier===progress.unlocked+1)&&country.tier===progress.unlocked&&current.length>0&&current.every(c=>entries[c.id])&&current.filter(c=>entries[c.id].learned).length>=threshold;
  return {entries,unlocked:progress.unlocked+(unlock?1:0),undo:{id:country.id,previous:previous??null,unlocked:progress.unlocked}};
 }
 export function undoCountryReview(progress){

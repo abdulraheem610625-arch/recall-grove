@@ -75,3 +75,29 @@ test('every deck entry has a map highlight and tiny states have a visible locato
  for(const {id} of COUNTRIES)assert.ok(GEOMETRY[id]?.[0]?.startsWith('M')||GEOMETRY[id]?.[1],id);
  for(const id of ['VAT','MCO','NRU','TUV','SGP'])assert.equal(GEOMETRY[id][1]?.length,2,id);
 });
+
+test('image trial uses only the ten supplied countries with no later tiers',async()=>{
+ const {TRIAL_COUNTRIES}=await import('./map-trial.js');
+ const {stat}=await import('node:fs/promises');
+ const ids=['PAK','USA','AUS','JPN','FRA','NZL','ZAF','EGY','BRA','MDV'];
+ assert.deepEqual(TRIAL_COUNTRIES.map(c=>c.id),ids);
+ let trial=emptyGeography();
+ for(const card of TRIAL_COUNTRIES){
+  assert.equal(card.tier,1);
+  assert.ok((await stat(new URL(card.image))).size>25000);
+  assert.equal(nextCountry(trial,TRIAL_COUNTRIES,new Date(t0)),card);
+  const schedule=JSON.parse(JSON.stringify(choices({schedule:null},new Date(t0))[GRADES[2]].card));
+  trial=saveCountryReview(trial,TRIAL_COUNTRIES,card,'good',schedule,new Date(t0));
+ }
+ assert.equal(nextCountry(trial,TRIAL_COUNTRIES,new Date(t0)),null);
+ for(const card of TRIAL_COUNTRIES){
+  const schedule=JSON.parse(JSON.stringify(choices({schedule:trial.entries[card.id].schedule},t1)[GRADES[2]].card));
+  trial=saveCountryReview(trial,TRIAL_COUNTRIES,card,'good',schedule,t1);
+ }
+ assert.equal(trial.unlocked,1);
+ assert.equal(learnedInTier(trial,TRIAL_COUNTRIES,1),10);
+ const archived=record(emptyGeography(),a[0],'good',new Date(t0));
+ const restored=parseBackup(backup({...blank(),geography:archived,geographyTrial:trial}),x=>x);
+ assert.deepEqual(restored.geography.entries,archived.entries);
+ assert.deepEqual(restored.geographyTrial.entries,trial.entries);
+});
