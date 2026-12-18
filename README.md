@@ -21,7 +21,7 @@ Host `worker.js` on a compatible JavaScript Worker service (e.g. Cloudflare Work
 
 ## World Countries deck
 
-Open **World Map** to study 195 countries in the owner's original order across
+In **Study**, choose **World Map** from the deck picker to study 195 countries in the owner's original order across
 seven tiers. The front highlights one country and hides its name. **Show answer**
 reveals the name. Existing due reviews come before new introductions, and new
 countries follow the list order. Two correct recalls rated Good or Easy at least

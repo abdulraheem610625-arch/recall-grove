@@ -68,6 +68,20 @@ function group(...nodes){const d=el('div');d.className='row';d.append(...nodes);
 function label(t,input){const n=el('label',t);n.append(input);return n;}
 function heading(t){view.append(el('h1',t));}
 function menu(values,current,onchange,all=false){const s=el('select');if(all){const o=el('option','All decks');o.value='';s.append(o);} for(const v of values){const o=el('option',v.replaceAll('::',' / '));o.value=v;s.append(o);}s.value=current;s.onchange=()=>onchange(s.value);return s;}
+const WORLD_MAP=Symbol('World Map deck');
+function studyDeckPicker(){
+ const picker=menu(state.decks,selected===WORLD_MAP?'':selected,()=>{},true);
+ const option=el('option','World Map');option.dataset.worldMap='';
+ const vocab=Array.from(picker.options).find(o=>o.value==='English Vocabulary');
+ if(vocab)vocab.after(option);else picker.append(option);
+ if(selected===WORLD_MAP)option.selected=true;
+ picker.onchange=()=>{
+  selected=picker.selectedOptions[0]===option?WORLD_MAP:picker.value;
+  showing=false;mapShowing=false;draw();
+ };
+ const field=label('Deck',picker);field.className='study-deck-picker';
+ return field;
+}
 function drawWorldMap(){
  const progress=state.geography??emptyGeography();
  heading('World Countries');
@@ -90,8 +104,9 @@ function drawWorldMap(){
   const card=el('article');card.className='country-card';
   card.append(el('small','Tier '+c.tier+' · '+TIER_NAMES[c.tier-1]),
    el('h2',mapShowing?c.name:'Which country is highlighted?'),countryMap(c.id));
+  card.classList.toggle('country-answer',mapShowing);
   view.append(card);
-  if(!mapShowing)view.append(group(button('Show answer',()=>{mapShowing=true;draw();view.querySelector('.country-grade button')?.focus({preventScroll:true});},true)));
+  if(!mapShowing){const controls=group(button('Show answer',()=>{mapShowing=true;draw();view.querySelector('.country-grade button')?.focus({preventScroll:true});},true));controls.classList.add('country-actions');view.append(controls);}
   else{
    const gradeRow=group(...['again','hard','good','easy'].map((grade,i)=>button(['Again','Hard','Good','Easy'][i],async()=>{
     await transaction(s=>{
@@ -104,14 +119,15 @@ function drawWorldMap(){
     },()=>state.geography.unlocked>progress.unlocked?'Tier '+state.geography.unlocked+' unlocked.':'Map review saved.');
     if(!mapShowing)draw();
    })));
-   gradeRow.classList.add('country-grade');view.append(gradeRow,el('small','Missed it? Choose Again. Got it right? Choose Good or Easy.'));
+   gradeRow.classList.add('country-grade','country-actions');view.append(gradeRow,el('small','Missed it? Choose Again. Got it right? Choose Good or Easy.'));
   }
  }
  if(progress.undo)view.append(group(button('Undo last map review',()=>{mapShowing=false;return transaction(s=>({...s,geography:undoCountryReview(s.geography)}),'Last map review undone.');})));
 }
-function draw(){view.replaceChildren(); for(const b of document.querySelectorAll('[data-view]')){if(b.dataset.view===route)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');}if(!state)return;
+function draw(){view.replaceChildren();view.classList.toggle('world-map-study',route==='study'&&selected===WORLD_MAP); for(const b of document.querySelectorAll('[data-view]')){if(b.dataset.view===route)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');}if(!state)return;
  if(route==='study'){
-  heading('Study');view.append(label('Deck',menu(state.decks,selected,v=>{selected=v;showing=false;draw();},true)));
+  if(selected===WORLD_MAP){view.append(studyDeckPicker());drawWorldMap();return;}
+  heading('Study');view.append(studyDeckPicker());
   const due=dueCards(state,new Date(),selected||null), c=due[0];
   view.append(el('p',due.length+' due'));
   if(!c){view.append(el('p','No cards due in this deck.'));}else{
@@ -123,7 +139,6 @@ function draw(){view.replaceChildren(); for(const b of document.querySelectorAll
    }}
   if(state.reviews.length)view.append(button('Undo last review',()=>{showing=false;return transaction(undoReview,'Last review undone.');}));
   const today=new Date().toDateString();view.append(el('p',state.reviews.filter(r=>new Date(r.at).toDateString()===today).length+' reviews today'));
- }else if(route==='countries'){drawWorldMap();
  }else if(route==='cards'){
   heading('Cards');
   const form=el('form'), deck=menu(state.decks,editing?.deck??state.decks[0],()=>{}), front=el('textarea'), back=el('textarea'), tags=el('input');front.required=back.required=true;front.value=editing?plain(editing.front):'';back.value=editing?plain(editing.back):'';tags.value=editing?.tags?.join(' ')??'';form.className='panel';
