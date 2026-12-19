@@ -1,3 +1,4 @@
+import {prepareCardImage} from './card-edit.js';
 import {dailyProgress,dailyQueue,recordDaily,undoDailyCount,cardsForMinutes,MAX_MINUTES} from './daily-study.js';
 import DOMPurify from 'dompurify';
 import { blank,dueCards,choices,applyReview,undoReview,GRADES,importText,parseBackup,backup,exportCSV,readRepoCards,mergeRepoCards } from './core.js';
@@ -18,7 +19,7 @@ function textHTML(raw){const d=el('div',raw.trim());return d.innerHTML.replace(/
 const plain=(html)=>rich(html).textContent;
 const DAILY=Symbol('daily study');
 let state, route='study', selected=DAILY, showing=false, busy=false, filter='', editing=null;
-let syncKey='', syncRunning=false, syncTimer=0, imageShowing=false, dailyShowing=null;
+let syncKey='', syncRunning=false, syncTimer=0, imageShowing=false, dailyShowing=null, editPin=null;
 function scheduleSync(ms=500){clearTimeout(syncTimer);syncTimer=setTimeout(drain,ms);}
 async function transaction(build,message,{queue=false,quiet=false}={}){
  if(busy)return false;busy=true;
@@ -59,7 +60,7 @@ async function refreshRepo(force=false){
    lastRepoCheck=Date.now();
    if(added){
      announce(added+' '+(added===1?'new card':'new cards')+' added from GitHub.');
-     if(route==='study'&&!showing)draw();
+     if(route==='study'&&!showing&&!document.querySelector('.study-editor[open]'))draw();
      if(route==='cards')view.oncardsupdated?.();
    }else if(force)announce('You already have the latest GitHub cards.');
  }catch{if(force)announce('Could not check GitHub cards. Your local cards are safe.');}
@@ -110,7 +111,7 @@ function studyDeckPicker(){
  }
  picker.onchange=()=>{
   selected=options.get(picker.selectedOptions[0])??picker.value;
-  showing=false;imageShowing=false;dailyShowing=null;draw();
+  showing=false;imageShowing=false;dailyShowing=null;editPin=null;draw();
  };
  const field=label('Deck',picker);field.className='study-deck-picker';
  return field;
@@ -126,30 +127,28 @@ function drawImageDeck(deck,mixed=null){
  if(!mixed)heading(deck===WORLD_MAP?'World Countries':deck.label);
  const total=cards.filter(c=>progress.entries[c.id]?.learned).length;
  if(!mixed)view.append(el('p',total+' of '+cards.length+(biology?' terms learned':brain?' structures learned':' countries learned')));
- const c=imageShowing||mixed?.card||nextCountry(progress,cards);
+ const c=imageShowing||mixed?.card||(editPin?.deck===deck?editPin.card:null)||nextCountry(progress,cards);
  if(!c){
   const next=nextCountryReview(progress,cards);
   view.append(el('p',next?'No cards due yet. Next review: '+next.toLocaleString()+'.':'No cards available.'));
  }else{
   const card=el('article');card.className=biology?'biology-card':'country-card';
-  const side=imageShowing?'back':'front';
-  const maps=biology?biologyImages(c,Boolean(imageShowing)):[brain
-   ?studyImage('brain-anatomy/'+c.id+'/'+side+'.webp',imageShowing?c.name:'Brain diagram with one structure highlighted.')
-   :studyImage('world-maps/'+c.id+'.webp','World map with one country highlighted in blue.')];
+  const maps=cardPictures(deck,c,Boolean(imageShowing));
+  const edit=cardEdit(deck,c);
   const map=maps[0];
   if(brain)view.append(el('p','Stage '+c.stage+' of 5'));
   if(biology){
-   card.append(el('h2',c.term));
-   if(imageShowing){
-    card.append(el('p',c.definition));
-    const examples=el('ol');
-    for(const example of c.examples)examples.append(el('li',example));
-    card.append(examples);
-   }else card.append(el('p','What does it mean?'));
-  }else if(!brain||!imageShowing){
-   card.append(el('h2',imageShowing?c.name:brain?'Which structure is highlighted?':'Which country is highlighted?'));
+   card.append(el('h2',edit.title??c.term));
+   if(imageShowing)card.append(answerNotes(deck,c));
+   else card.append(el('p','What does it mean?'));
+  }else if(!brain||!imageShowing||edit.title){
+   card.append(el('h2',imageShowing?(edit.title??c.name):brain?'Which structure is highlighted?':'Which country is highlighted?'));
   }
   card.append(...maps);
+  if(!biology&&imageShowing){
+   const notes=answerNotes(deck,c);
+   if(notes.childElementCount)card.append(notes);
+  }
   const zoomLabel=deck===WORLD_MAP?'Zoom map':'Zoom image';
   const zoom=button(zoomLabel,()=>{
    const failed=images.filter(img=>img.complete&&!img.naturalWidth);
@@ -167,7 +166,7 @@ function drawImageDeck(deck,mixed=null){
   const actions=group();
   actions.classList.add('country-actions');
   view.append(card,actions);
-  card.classList.toggle('country-answer',imageShowing&&!brain);
+  card.classList.toggle('country-answer',imageShowing&&(!brain||Boolean(edit.title)));
   if(!imageShowing){const controls=group(button('Show answer',()=>{imageShowing=c;dailyShowing=mixed;draw();view.querySelector('.country-grade button')?.focus({preventScroll:true});},true));actions.append(controls);if(map)actions.append(zoom);}
   else{
    const gradeRow=group(...['again','hard','good','easy'].map((grade,i)=>button(['Again','Hard','Good','Easy'][i],async()=>{
@@ -176,7 +175,7 @@ function drawImageDeck(deck,mixed=null){
      if(c.tier>current.unlocked){imageShowing=false;return null;}
      const now=new Date(), schedule=JSON.parse(JSON.stringify(choices({schedule:current.entries[c.id]?.schedule??null},now)[GRADES[i]].card));
      const updated=saveCountryReview(current,cards,c,grade,schedule,now);
-     imageShowing=false;dailyShowing=null;
+     imageShowing=false;dailyShowing=null;editPin=null;
      const next={...s,[field]:updated};
      return mixed?recordDaily(next,mixed,now):next;
     },'Review saved.');
@@ -184,6 +183,8 @@ function drawImageDeck(deck,mixed=null){
    })));
    gradeRow.classList.add('country-grade');actions.append(gradeRow);if(map)actions.append(zoom);
   }
+  const editButton=button('Edit card',()=>editStudyCard(deck,c,mixed));
+  editButton.className='edit-study-card';actions.append(editButton);
   const images=maps.map(frame=>frame.querySelector('img'));
   const imageStatus=el('p','Image unavailable. Reconnect and try again.');
   imageStatus.hidden=true;
@@ -193,7 +194,7 @@ function drawImageDeck(deck,mixed=null){
    const ready=images.every(img=>img.complete&&img.naturalWidth>0);
    for(const img of images)img.hidden=img.complete&&!img.naturalWidth;
    imageStatus.hidden=!failed;
-   for(const control of actions.querySelectorAll('button'))control.disabled=!ready;
+   for(const control of actions.querySelectorAll('button:not(.edit-study-card)'))control.disabled=!ready;
    if(failed)zoom.disabled=false;
    zoom.textContent=failed?'Retry image':zoomLabel;
   }
@@ -207,6 +208,9 @@ function drawImageDeck(deck,mixed=null){
 }
 let browseDeck=null;
 function cardPictures(deck,card,back,lazy=false){
+ const image=cardEdit(deck,card)[back?'backImage':'frontImage'];
+ if(image)return [studyImage(image,'Custom '+(back?'answer':'question')+' image',lazy)];
+ if(!IMAGE_DECKS.includes(deck))return [];
  if(deck===BIOLOGY)return biologyImages(card,back,lazy);
  if(deck===BRAIN)return [studyImage('brain-anatomy/'+card.id+'/'+(back?'back':'front')+'.webp',back?card.name:'Brain anatomy question',lazy)];
  return [studyImage('world-maps/'+card.id+'.webp','World map with one country highlighted in blue.',lazy)];
@@ -226,15 +230,11 @@ function openCardPreview(deck,card,title,answer){
   flip.textContent=answer?'Show front':'Show answer';
   content.replaceChildren();
   if(!IMAGE_DECKS.includes(deck)){
-   content.append(rich(answer?card.back:card.front));
+   content.append(rich(answer?card.back:card.front),...cardPictures(deck,card,answer));
   }else{
    content.append(el('h2',answer||deck===BIOLOGY?title:deck===BRAIN?'Which structure is highlighted?':'Which country is highlighted?'));
    content.append(...cardPictures(deck,card,answer));
-   if(answer&&deck===BIOLOGY){
-    const examples=el('ol');
-    for(const example of card.examples)examples.append(el('li',example));
-    content.append(el('p',card.definition),examples);
-   }
+   if(answer)content.append(answerNotes(deck,card));
   }
   full.hidden=!content.querySelector('img[data-full]');
   full.disabled=false;
@@ -282,7 +282,7 @@ function drawCardBrowser(){
   const tiles=[];
   for(const card of deck.cards){
    const front=builtIn?null:rich(card.front);
-   const title=builtIn?card.term??card.name:front.querySelector('[title="RG Vocabulary Term"]')?.textContent??front.textContent;
+   const title=builtIn?cardEdit(deck.key,card).title??card.term??card.name:front.querySelector('[title="RG Vocabulary Term"]')?.textContent??front.textContent;
    const searchable=builtIn?[title,card.definition]:[title,query?plain(card.back):'',...card.tags];
    if(!searchable.join(' ').toLowerCase().includes(query))continue;
    const tile=el('article');
@@ -291,7 +291,7 @@ function drawCardBrowser(){
     const part=button('',()=>openCardPreview(deck.key,card,title,answer));
     part.setAttribute('aria-label',side+' of '+title);
     part.append(el('small',side));
-    if(builtIn)part.append(...cardPictures(deck.key,card,answer,true).map(frame=>frame.firstElementChild));
+    part.append(...cardPictures(deck.key,card,answer,true).map(frame=>frame.firstElementChild));
     if(!builtIn||deck.key===BIOLOGY||answer)part.append(el('span',!builtIn&&answer?'Show answer':title));
     tile.append(part);
    }
@@ -313,7 +313,7 @@ function drawDailyControls(){
    const progress=dailyProgress(s);
    const minutes=Math.min(MAX_MINUTES,Math.max(1,progress.minutes+offset));
    if(minutes===progress.minutes)return null;
-   if(daily.turns.length>=cardsForMinutes(minutes)){showing=false;imageShowing=false;dailyShowing=null;}
+   if(daily.turns.length>=cardsForMinutes(minutes)){showing=false;imageShowing=false;dailyShowing=null;editPin=null;}
    return {...s,dailyStudy:{...progress,minutes}};
   },'Daily time updated.');
  }
@@ -334,11 +334,103 @@ function drawDailyControls(){
    ?progress.undo?.id===turn.id&&progress.entries[turn.id]?.schedule.last_review===turn.at
    :last?.cardId===turn.id&&last.at===turn.at;
   if(canUndo)view.append(button('Undo last daily review',()=>{
-   showing=false;imageShowing=false;dailyShowing=null;
+   showing=false;imageShowing=false;dailyShowing=null;editPin=null;
    return transaction(s=>undoDailyCount(deck?{...s,[deck.field]:undoCountryReview(imageProgress(s,deck))}:undoReview(s)),'Last review undone.');
   }));
  }
  return plan;
+}
+function cardEditKey(deck,card){return (deck?.field??'text')+':'+card.id;}
+function cardEdit(deck,card){return state.cardEdits?.[cardEditKey(deck,card)]??{};}
+function answerNotes(deck,card){
+ const {definition,examples}=cardEdit(deck,card);
+ const notes=el('div');notes.className='image-edit-notes';
+ const summary=definition??card.definition;
+ if(summary)notes.append(el('p',summary));
+ const list=(examples??card.examples??[]).filter(Boolean);
+ if(list.length){
+  const ol=el('ol');
+  for(const example of list)ol.append(el('li',example));
+  notes.append(ol);
+ }
+ return notes;
+}
+
+function editStudyCard(deck,card,mixed){
+ const original=cardEdit(deck,card);
+ const dialog=el('dialog');dialog.className='card-preview study-editor';
+ dialog.setAttribute('aria-label','Edit card');
+ const form=el('form'), fields={}, files={};
+ const title=el('h2','Edit card');
+ function field(key,name,value,tag='textarea',required=false){
+  const input=el(tag);input.setAttribute('aria-label',name);
+  input.value=value??'';input.required=required;fields[key]=input;
+  form.append(label(name,input));
+ }
+ if(deck){
+  field('title',deck===BIOLOGY?'Term':'Answer',original.title??card.term??card.name,'input',true);
+  field('definition','Explanation',original.definition??card.definition);
+  const examples=original.examples??card.examples??[];
+  field('example1','Example 1',examples[0]);
+  field('example2','Example 2',examples[1]);
+ }else{
+  field('front','Front text',plain(card.front),'textarea',true);
+  field('back','Back text',rich(card.back).innerHTML.replace(/<\/(?:div|p|h[1-3]|li|small|ol|ul)>|<br\s*\/?>/gi,'$&\n').split('\n').map(plain).filter(Boolean).join('\n'),'textarea',true);
+ }
+ for(const [side,name] of [['frontImage','Front image'],['backImage','Back image']]){
+  const input=el('input');input.type='file';input.accept='image/png,image/jpeg,image/webp';
+  const reset=el('input');reset.type='checkbox';
+  files[side]={input,reset};
+  form.append(label(name,input));
+  if(original[side])form.append(label('Restore original '+name.toLowerCase(),reset));
+ }
+ const error=el('p');error.setAttribute('role','status');
+ const saveButton=el('button','Save changes');saveButton.type='submit';saveButton.className='primary';
+ form.append(error,group(saveButton,button('Cancel',()=>dialog.close())));
+ dialog.append(title,form);
+ document.body.append(dialog);
+ dialog.addEventListener('close',()=>dialog.remove(),{once:true});
+ form.onsubmit=async event=>{
+  event.preventDefault();
+  if(saveButton.disabled)return;
+  saveButton.disabled=true;error.textContent='';
+  const values=Object.fromEntries(Object.entries(fields).map(([name,input])=>[name,input.value.trim()]));
+  if((deck&&!values.title)||(!deck&&(!values.front||!values.back))){
+   error.textContent='Fill in the required text fields.';saveButton.disabled=false;return;
+  }
+  const edit={...original};
+  try{
+   for(const [side,{input,reset}] of Object.entries(files)){
+    if(input.files[0])edit[side]=await prepareCardImage(input.files[0]);
+    else if(reset.checked)delete edit[side];
+   }
+  }catch(e){error.textContent=e.message;saveButton.disabled=false;return;}
+  if(!dialog.open)return;
+  if(deck){
+   edit.title=values.title;edit.definition=values.definition;edit.examples=[values.example1,values.example2];
+  }
+  const key=cardEditKey(deck,card);
+  const frontChanged=!deck&&values.front!==fields.front.defaultValue;
+  const backChanged=!deck&&values.back!==fields.back.defaultValue;
+  const saved=await transaction(s=>{
+   const cardEdits={...s.cardEdits};
+   if(Object.keys(edit).length)cardEdits[key]=edit;else delete cardEdits[key];
+   if(deck)return {...s,cardEdits};
+   const cards=s.cards.map(c=>c.id===card.id?{
+    ...c,front:frontChanged?textHTML(values.front):c.front,back:backChanged?textHTML(values.back):c.back,
+   }:c);
+   return {...s,cards,cardEdits};
+  },null,{quiet:true});
+  if(saved){
+   dialog.close();
+   const current=deck?card:state.cards.find(c=>c.id===card.id);
+   editPin={deck,card:current};
+   if(mixed)dailyShowing={...mixed,card:current};
+   announce('Card changes saved.');draw();
+  }else{error.textContent='Changes couldn’t be saved. Try again.';saveButton.disabled=false;}
+ };
+ for(const input of Object.values(fields))input.defaultValue=input.value;
+ dialog.showModal();
 }
 function draw(){view.replaceChildren();view.classList.remove('world-map-study'); for(const b of document.querySelectorAll('[data-view]')){if(b.dataset.view===route)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');}if(!state)return;
  if(route==='study'){
@@ -347,18 +439,20 @@ function draw(){view.replaceChildren();view.classList.remove('world-map-study');
   const daily=selected===DAILY?drawDailyControls():null;
   if(daily&&!daily.next)return;
   if(daily?.next.deck){drawImageDeck(daily.next.deck,daily.next);return;}
-  const due=daily?[]:dueCards(state,new Date(),selected||null), c=daily?daily.next.card:due[0];
+  const due=daily?[]:dueCards(state,new Date(),selected||null), c=daily?daily.next.card:editPin?.card??due[0];
   if(!daily)view.append(el('p',due.length+' due'));
   if(!c){view.append(el('p','No cards due in this deck.'));}else{
-   const a=rich(showing?c.back:c.front,el('article'));a.className='study-card';view.append(a);
+   const a=rich(showing?c.back:c.front,el('article'));a.className='study-card';a.append(...cardPictures(null,c,showing));view.append(a);
    if(!showing)view.append(group(button('Show answer',()=>{showing=true;dailyShowing=daily?.next??null;draw();},true)));
    else{const options=choices(c);view.append(group(...GRADES.map((grade,i)=>{
     const b=button(['Again','Hard','Good','Easy'][i],()=>transaction(s=>{
      const now=new Date(), next=applyReview(s,c.id,grade,now);
      return daily?recordDaily(next,daily.next,now):next;
-    },'Review saved.'));const due=new Date(options[grade].card.due),mins=Math.max(1,Math.round((+due-Date.now())/60000));b.className='rating';b.append(el('small',mins<60?mins+' min':mins<1440?Math.round(mins/60)+' hr':Math.round(mins/1440)+' d'));b.addEventListener('click',()=>{showing=false;dailyShowing=null;},{capture:true});return b;
-   })));view.append(group(button('Bury until tomorrow',()=>{const tomorrow=new Date();tomorrow.setHours(24,0,0,0);showing=false;dailyShowing=null;return transaction(s=>({...s,cards:s.cards.map(x=>x.id===c.id?{...x,buriedUntil:tomorrow.toISOString()}:x)}),'Buried until tomorrow.');}),button('Suspend',()=>{showing=false;dailyShowing=null;return transaction(s=>({...s,cards:s.cards.map(x=>x.id===c.id?{...x,suspended:true}:x)}),'Card suspended.');})));
-   }}
+    },'Review saved.'));const due=new Date(options[grade].card.due),mins=Math.max(1,Math.round((+due-Date.now())/60000));b.className='rating';b.append(el('small',mins<60?mins+' min':mins<1440?Math.round(mins/60)+' hr':Math.round(mins/1440)+' d'));b.addEventListener('click',()=>{showing=false;dailyShowing=null;editPin=null;},{capture:true});return b;
+   })));view.append(group(button('Bury until tomorrow',()=>{const tomorrow=new Date();tomorrow.setHours(24,0,0,0);showing=false;dailyShowing=null;editPin=null;return transaction(s=>({...s,cards:s.cards.map(x=>x.id===c.id?{...x,buriedUntil:tomorrow.toISOString()}:x)}),'Buried until tomorrow.');}),button('Suspend',()=>{showing=false;dailyShowing=null;editPin=null;return transaction(s=>({...s,cards:s.cards.map(x=>x.id===c.id?{...x,suspended:true}:x)}),'Card suspended.');})));
+   }
+   view.append(button('Edit card',()=>editStudyCard(null,c,daily?.next)));
+  }
   if(!daily&&state.reviews.length)view.append(button('Undo last review',()=>{showing=false;return transaction(undoReview,'Last review undone.');}));
   const today=new Date().toDateString();if(!daily)view.append(el('p',state.reviews.filter(r=>new Date(r.at).toDateString()===today).length+' reviews today'));
  }else if(route==='cards'){
@@ -383,6 +477,6 @@ function draw(){view.replaceChildren();view.classList.remove('world-map-study');
  }),button('Disable sync',()=>{if(state.publicSync&&confirm('Disable sync and clear its pending queue? Cards already published stay on GitHub.')){syncKey='';transaction(s=>{const {publicSync,...rest}=s;return rest;},'Public GitHub sync disabled.');}})),el('p',(state.publicSync?.pending?.length??0)+' cards waiting to sync'));view.append(panel);
  }}
 function download(name,value,type){const url=URL.createObjectURL(new Blob([value],{type}));const a=el('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
-for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>{route=b.dataset.view;if(route==='study')selected=DAILY;showing=false;imageShowing=false;dailyShowing=null;editing=null;draw();};
+for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>{route=b.dataset.view;if(route==='study')selected=DAILY;showing=false;imageShowing=false;dailyShowing=null;editPin=null;editing=null;draw();};
 try{state=await load()??blank();draw();refreshRepo();}catch(e){announce('Local storage could not be opened: '+e.message);}
 if(import.meta.env.PROD&&'serviceWorker' in navigator)navigator.serviceWorker.register(new URL('./sw.js',location.href)).catch(()=>announce('Offline setup failed. Keep a backup.'));

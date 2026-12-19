@@ -66,3 +66,15 @@
 .card-preview .country-map-frame{margin:.7rem auto}
 .card-preview img{max-height:60dvh;object-fit:contain}
 .card-tools{margin:1rem 0}
+
+.study-editor input[type="checkbox"]{margin-inline-start:.5rem}
+.country-actions:has(.edit-study-card){flex-wrap:wrap}
+.country-actions>.country-grade{min-width:min(100%,13rem)}
+.image-edit-notes:empty{display:none}
+.country-card .image-edit-notes{text-align:left}
+@media (orientation:landscape) and (max-height:600px){
+ .world-map-study .country-card:has(.image-edit-notes){grid-template-rows:minmax(0,1fr) auto auto}
+ .world-map-study .country-card .image-edit-notes{order:3;overflow:auto;max-height:5rem}
+ .world-map-study .country-card .image-edit-notes p,.world-map-study .country-card .image-edit-notes ol{margin:.2rem 0}
+}
+.study-card:has(>.country-map-frame){grid-template-columns:minmax(0,1fr)}

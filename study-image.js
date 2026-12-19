@@ -6,7 +6,8 @@ export function studyImage(path,alt,lazy=false) {
  img.decoding='async';
  if(lazy)img.loading='lazy';
  const base=import.meta.env.BASE_URL;
- if(path.endsWith('.webp')){
+ if(path.startsWith('data:'))img.src=path;
+ else if(path.endsWith('.webp')){
   img.dataset.full=base+path;
   img.src=base+'image-previews/'+(lazy?'thumb/':'study/')+path;
  }else img.src=base+path;
