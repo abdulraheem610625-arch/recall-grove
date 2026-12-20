@@ -1,4 +1,4 @@
-import {LATER_TARGET,savedForLater,setLater,countOtherCard,uncountOtherCard} from './later-study.js';
+import {LATER_OPTIONS,laterRemaining,savedForLater,setLater,countOtherCard,uncountOtherCard} from './later-study.js';
 import {prepareCardImage} from './card-edit.js';
 import {dailyProgress,dailyQueue,recordDaily,undoDailyCount,cardsForMinutes,MAX_MINUTES} from './daily-study.js';
 import DOMPurify from 'dompurify';
@@ -442,10 +442,27 @@ function undoImageCard(s,deck){
  return uncountOtherCard({...s,[deck.field]:undoCountryReview(progress)},cardEditKey(deck,{id}),at);
 }
 function laterButton(deck,card){
- const control=button('Save for later',()=>transaction(s=>{
-  showing=false;imageShowing=false;dailyShowing=null;editPin=null;
-  return setLater(s,cardEditKey(deck,card),true);
- },'Saved for later. It comes back after '+LATER_TARGET+' different cards.'));
+ const control=button('Save for later',()=>{
+  const dialog=el('dialog');
+  dialog.className='card-preview';
+  dialog.setAttribute('aria-label','Save for later');
+  dialog.append(el('h2','How difficult is this card?'));
+  for(const {label:option,target} of LATER_OPTIONS){
+   const choose=button(option+' · '+target+' other cards',async()=>{
+    choose.disabled=true;
+    const saved=await transaction(s=>{
+     showing=false;imageShowing=false;dailyShowing=null;editPin=null;
+     return setLater(s,cardEditKey(deck,card),true,target);
+    },'Saved for later. It comes back after '+target+' different cards.');
+    if(saved)dialog.close();else choose.disabled=false;
+   });
+   dialog.append(group(choose));
+  }
+  dialog.append(button('Cancel',()=>dialog.close()));
+  dialog.addEventListener('close',()=>dialog.remove(),{once:true});
+  document.body.append(dialog);
+  dialog.showModal();
+ });
  control.className='save-for-later';
  return control;
 }
@@ -453,7 +470,7 @@ function drawLaterCards(){
  const deferred=[];
  const add=(deck,card,title)=>{
   const key=cardEditKey(deck,card);
-  if(savedForLater(state,key))deferred.push({key,title,left:LATER_TARGET-state.laterCards[key].length});
+  if(savedForLater(state,key))deferred.push({key,title,left:laterRemaining(state,key)});
  };
  if(!state.laterCards||!Object.keys(state.laterCards).some(key=>savedForLater(state,key)))return;
  for(const card of state.cards)if(savedForLater(state,cardEditKey(null,card)))add(null,card,plain(card.front));
