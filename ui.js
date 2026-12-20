@@ -1,3 +1,4 @@
+import {LATER_TARGET,savedForLater,setLater,countOtherCard,uncountOtherCard} from './later-study.js';
 import {prepareCardImage} from './card-edit.js';
 import {dailyProgress,dailyQueue,recordDaily,undoDailyCount,cardsForMinutes,MAX_MINUTES} from './daily-study.js';
 import DOMPurify from 'dompurify';
@@ -127,9 +128,10 @@ function drawImageDeck(deck,mixed=null){
  if(!mixed)heading(deck===WORLD_MAP?'World Countries':deck.label);
  const total=cards.filter(c=>progress.entries[c.id]?.learned).length;
  if(!mixed)view.append(el('p',total+' of '+cards.length+(biology?' terms learned':brain?' structures learned':' countries learned')));
- const c=imageShowing||mixed?.card||(editPin?.deck===deck?editPin.card:null)||nextCountry(progress,cards);
+ const available=cards.filter(card=>!savedForLater(state,cardEditKey(deck,card)));
+ const c=imageShowing||mixed?.card||(editPin?.deck===deck?editPin.card:null)||nextCountry(progress,available);
  if(!c){
-  const next=nextCountryReview(progress,cards);
+  const next=nextCountryReview(progress,available);
   view.append(el('p',next?'No cards due yet. Next review: '+next.toLocaleString()+'.':'No cards available.'));
  }else{
   const card=el('article');card.className=biology?'biology-card':'country-card';
@@ -176,7 +178,7 @@ function drawImageDeck(deck,mixed=null){
      const now=new Date(), schedule=JSON.parse(JSON.stringify(choices({schedule:current.entries[c.id]?.schedule??null},now)[GRADES[i]].card));
      const updated=saveCountryReview(current,cards,c,grade,schedule,now);
      imageShowing=false;dailyShowing=null;editPin=null;
-     const next={...s,[field]:updated};
+     const next=countOtherCard({...s,[field]:updated},cardEditKey(deck,c),now);
      return mixed?recordDaily(next,mixed,now):next;
     },'Review saved.');
     if(!imageShowing)draw();
@@ -184,7 +186,7 @@ function drawImageDeck(deck,mixed=null){
    gradeRow.classList.add('country-grade');actions.append(gradeRow);if(map)actions.append(zoom);
   }
   const editButton=button('Edit card',()=>editStudyCard(deck,c,mixed));
-  editButton.className='edit-study-card';actions.append(editButton);
+  editButton.className='edit-study-card';actions.append(editButton,laterButton(deck,c));
   const images=maps.map(frame=>frame.querySelector('img'));
   const imageStatus=el('p','Image unavailable. Reconnect and try again.');
   imageStatus.hidden=true;
@@ -194,7 +196,7 @@ function drawImageDeck(deck,mixed=null){
    const ready=images.every(img=>img.complete&&img.naturalWidth>0);
    for(const img of images)img.hidden=img.complete&&!img.naturalWidth;
    imageStatus.hidden=!failed;
-   for(const control of actions.querySelectorAll('button:not(.edit-study-card)'))control.disabled=!ready;
+   for(const control of actions.querySelectorAll('button:not(.edit-study-card):not(.save-for-later)'))control.disabled=!ready;
    if(failed)zoom.disabled=false;
    zoom.textContent=failed?'Retry image':zoomLabel;
   }
@@ -204,7 +206,7 @@ function drawImageDeck(deck,mixed=null){
   }
   updateImages();
  }
- if(!mixed&&progress.undo)view.append(group(button(undoLabel,()=>{imageShowing=false;return transaction(s=>({...s,[field]:undoCountryReview(readProgress(s))}),'Last review undone.');})));
+ if(!mixed&&progress.undo)view.append(group(button(undoLabel,()=>{imageShowing=false;return transaction(s=>undoImageCard(s,deck),'Last review undone.');})));
 }
 let browseDeck=null;
 function cardPictures(deck,card,back,lazy=false){
@@ -335,7 +337,7 @@ function drawDailyControls(){
    :last?.cardId===turn.id&&last.at===turn.at;
   if(canUndo)view.append(button('Undo last daily review',()=>{
    showing=false;imageShowing=false;dailyShowing=null;editPin=null;
-   return transaction(s=>undoDailyCount(deck?{...s,[deck.field]:undoCountryReview(imageProgress(s,deck))}:undoReview(s)),'Last review undone.');
+   return transaction(s=>undoDailyCount(deck?undoImageCard(s,deck):undoReview(s)),'Last review undone.');
   }));
  }
  return plan;
@@ -432,8 +434,41 @@ function editStudyCard(deck,card,mixed){
  for(const input of Object.values(fields))input.defaultValue=input.value;
  dialog.showModal();
 }
+function undoImageCard(s,deck){
+ const progress=imageProgress(s,deck);
+ const id=progress.undo?.id;
+ if(!id)return s;
+ const at=progress.entries[id]?.schedule.last_review;
+ return uncountOtherCard({...s,[deck.field]:undoCountryReview(progress)},cardEditKey(deck,{id}),at);
+}
+function laterButton(deck,card){
+ const control=button('Save for later',()=>transaction(s=>{
+  showing=false;imageShowing=false;dailyShowing=null;editPin=null;
+  return setLater(s,cardEditKey(deck,card),true);
+ },'Saved for later. It comes back after '+LATER_TARGET+' different cards.'));
+ control.className='save-for-later';
+ return control;
+}
+function drawLaterCards(){
+ const deferred=[];
+ const add=(deck,card,title)=>{
+  const key=cardEditKey(deck,card);
+  if(savedForLater(state,key))deferred.push({key,title,left:LATER_TARGET-state.laterCards[key].length});
+ };
+ if(!state.laterCards||!Object.keys(state.laterCards).some(key=>savedForLater(state,key)))return;
+ for(const card of state.cards)if(savedForLater(state,cardEditKey(null,card)))add(null,card,plain(card.front));
+ for(const deck of IMAGE_DECKS)for(const card of deck.cards)add(deck,card,cardEdit(deck,card).title??card.name??card.term);
+ if(!deferred.length)return;
+ const details=el('details');
+ details.append(el('summary','Saved for later ('+deferred.length+')'));
+ for(const {key,title,left} of deferred){
+  details.append(el('p',title+' · '+left+' more cards'),button('Bring back now',()=>transaction(s=>setLater(s,key,false),'Card returned to study.')));
+ }
+ view.append(details);
+}
 function draw(){view.replaceChildren();view.classList.remove('world-map-study'); for(const b of document.querySelectorAll('[data-view]')){if(b.dataset.view===route)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');}if(!state)return;
  if(route==='study'){
+  drawLaterCards();
   if(IMAGE_DECKS.includes(selected)){view.append(studyDeckPicker());drawImageDeck(selected);return;}
   heading('Study');view.append(studyDeckPicker());
   const daily=selected===DAILY?drawDailyControls():null;
@@ -451,7 +486,7 @@ function draw(){view.replaceChildren();view.classList.remove('world-map-study');
     },'Review saved.'));const due=new Date(options[grade].card.due),mins=Math.max(1,Math.round((+due-Date.now())/60000));b.className='rating';b.append(el('small',mins<60?mins+' min':mins<1440?Math.round(mins/60)+' hr':Math.round(mins/1440)+' d'));b.addEventListener('click',()=>{showing=false;dailyShowing=null;editPin=null;},{capture:true});return b;
    })));view.append(group(button('Bury until tomorrow',()=>{const tomorrow=new Date();tomorrow.setHours(24,0,0,0);showing=false;dailyShowing=null;editPin=null;return transaction(s=>({...s,cards:s.cards.map(x=>x.id===c.id?{...x,buriedUntil:tomorrow.toISOString()}:x)}),'Buried until tomorrow.');}),button('Suspend',()=>{showing=false;dailyShowing=null;editPin=null;return transaction(s=>({...s,cards:s.cards.map(x=>x.id===c.id?{...x,suspended:true}:x)}),'Card suspended.');})));
    }
-   view.append(button('Edit card',()=>editStudyCard(null,c,daily?.next)));
+   view.append(group(button('Edit card',()=>editStudyCard(null,c,daily?.next)),laterButton(null,c)));
   }
   if(!daily&&state.reviews.length)view.append(button('Undo last review',()=>{showing=false;return transaction(undoReview,'Last review undone.');}));
   const today=new Date().toDateString();if(!daily)view.append(el('p',state.reviews.filter(r=>new Date(r.at).toDateString()===today).length+' reviews today'));

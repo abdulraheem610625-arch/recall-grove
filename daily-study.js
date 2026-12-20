@@ -1,3 +1,4 @@
+import {savedForLater} from './later-study.js';
 import {dueCards} from './core.js';
 
 export const DEFAULT_MINUTES=5;
@@ -18,7 +19,7 @@ export function dailyQueue(state,decks,readProgress,now=new Date()){
  for(const deck of decks){
   const key=deck.field, progress=readProgress(state,deck);
   const group={key,review:[],fresh:[]};
-  const cards=deck.cards.filter(c=>c.tier<=progress.unlocked);
+  const cards=deck.cards.filter(c=>c.tier<=progress.unlocked&&!savedForLater(state,deck.field+':'+c.id));
 
   for(const card of cards){
     const entry=progress.entries[card.id];
