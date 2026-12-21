@@ -87,12 +87,14 @@ const BIOLOGY={
 };
 const IMAGE_DECKS=[WORLD_MAP,BRAIN,BIOLOGY];
 
+const biologyQuestion=card=>card.question??'What does it mean?';
 function biologyImages(card,answer,lazy=false){
  const images=[];
  if(card.anatomy){
   const id=card.id==='amygdala'?'14':'13';
-  const side=answer?'back':'front';
-  const alt=answer?card.term+' highlighted in the Brain Anatomy diagram.':'Brain diagram with one region highlighted.';
+  const labelled=answer||Boolean(card.question);
+  const side=labelled?'back':'front';
+  const alt=labelled?card.term+' highlighted in the Brain Anatomy diagram.':'Brain diagram with one region highlighted.';
   images.push(studyImage('brain-anatomy/'+id+'/'+side+'.webp',alt,lazy));
  }
  if(answer)images.push(studyImage('biology-society/'+card.id+'.svg',card.alt,lazy));
@@ -145,7 +147,7 @@ function drawImageDeck(deck,mixed=null){
   if(biology){
    card.append(el('h2',edit.title??c.term));
    if(imageShowing)card.append(answerNotes(deck,c));
-   else card.append(el('p','What does it mean?'));
+   else card.append(el('p',biologyQuestion(c)));
   }else if(!brain||!imageShowing||edit.title){
    card.append(el('h2',imageShowing?(edit.title??c.name):brain?'Which structure is highlighted?':'Which country is highlighted?'));
   }
@@ -238,6 +240,7 @@ function openCardPreview(deck,card,title,answer){
    content.append(rich(answer?card.back:card.front),...cardPictures(deck,card,answer));
   }else{
    content.append(el('h2',answer||deck===BIOLOGY?title:deck===BRAIN?'Which structure is highlighted?':'Which country is highlighted?'));
+   if(deck===BIOLOGY&&!answer)content.append(el('p',biologyQuestion(card)));
    content.append(...cardPictures(deck,card,answer));
    if(answer)content.append(answerNotes(deck,card));
   }

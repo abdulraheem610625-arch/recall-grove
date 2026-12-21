@@ -2,6 +2,7 @@ export const BIOLOGY_CARDS = [
  {
   "id": "amygdala",
   "term": "Amygdala",
+  "question": "What is its function?",
   "definition": "The amygdala is a small, almond-shaped group of cells deep in each side of the brain. It helps you notice possible danger and learn which cues to watch out for. It works with other brain areas during defensive responses such as fighting, moving away, or briefly going still.",
   "examples": [
    "When a dog lunges, you jump back before thinking it through.",
@@ -13,6 +14,7 @@ export const BIOLOGY_CARDS = [
  {
   "id": "hippocampus",
   "term": "Hippocampus",
+  "question": "What is its function?",
   "definition": "The hippocampus is a curved structure deep in each side of the brain. It helps form new memories by linking what happened with where and when it happened. That includes memories of ordinary events and emotionally important experiences.",
   "examples": [
    "After visiting a park, you remember which path led from the entrance to the river.",
@@ -114,6 +116,7 @@ export const BIOLOGY_CARDS = [
  {
   "id": "ribosomes",
   "term": "Ribosomes",
+  "question": "What is their function?",
   "definition": "Ribosomes are tiny structures that build proteins. A ribosome reads instructions carried by messenger RNA and joins amino acids in the specified order. The growing chain can then fold into a protein.",
   "examples": [
    "A muscle cell uses ribosomes to make proteins needed for contraction.",

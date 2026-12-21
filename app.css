@@ -95,3 +95,4 @@
 .coverage-legend{display:flex;flex-wrap:wrap;gap:.25rem .85rem}
 .coverage-legend span::before{content:"";display:inline-block;width:.7rem;height:.7rem;border-radius:.15rem;margin-inline-end:.3rem}
 .study-overview .coverage-count-today{margin:0;color:var(--ink)}
+.country-actions>.row:not(.country-grade){min-width:min(100%,10rem)}
