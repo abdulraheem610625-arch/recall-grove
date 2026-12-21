@@ -81,10 +81,17 @@
 
 .study-overview{margin:.65rem 0;padding:.65rem;border:1px solid var(--border);border-radius:.65rem;background:var(--paper)}
 .study-overview summary{cursor:pointer;font-weight:650}
-.study-overview progress{width:100%;height:.6rem;margin-top:.65rem;accent-color:var(--green)}
 .study-overview p{margin:.15rem 0 .35rem;font-size:.85rem}
 .study-overview table{width:100%;border-collapse:collapse;font-size:.82rem}
 .study-overview th,.study-overview td{padding:.28rem .2rem;border-bottom:1px solid var(--border);text-align:left}
 .study-overview th[scope="row"]{overflow-wrap:anywhere}
 .study-overview td{white-space:nowrap}
 .study-overview small{display:block;margin-top:.45rem;font-size:.75rem}
+
+.coverage-bar{display:flex;width:100%;height:.55rem;overflow:hidden;border-radius:1rem;background:var(--border);margin:.35rem 0}
+.coverage-bar span{display:block;min-width:3px}
+.coverage-earlier,.coverage-key-earlier::before{background:#39816a}
+.coverage-today,.coverage-key-today::before{background:#2d77cf}
+.coverage-legend{display:flex;flex-wrap:wrap;gap:.25rem .85rem}
+.coverage-legend span::before{content:"";display:inline-block;width:.7rem;height:.7rem;border-radius:.15rem;margin-inline-end:.3rem}
+.study-overview .coverage-count-today{margin:0;color:var(--ink)}

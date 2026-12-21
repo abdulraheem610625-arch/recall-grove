@@ -60,3 +60,19 @@ test('daily study archives yesterday’s pace when the next study day begins',()
  const state={...blank(),dailyStudy:{...dailyProgress({},date),turns:[{kind:'fresh'},{kind:'review'}]}};
  assert.deepEqual(dailyProgress(state,nextDate).history,[{day:date.toDateString(),total:2,fresh:1}]);
 });
+
+test('today coverage counts distinct first reviews on cards that are still covered',()=>{
+ const deck={field:'map',label:'Maps',cards:[{id:'old'},{id:'today'},{id:'undone'}]};
+ const state={...blank(),map:{entries:{old:{},today:{}}}};
+ const daily={...dailyProgress(state,date),turns:[
+  {key:'map',id:'old',kind:'review'},
+  {key:'map',id:'today',kind:'fresh'},
+  {key:'map',id:'today',kind:'fresh'},
+  {key:'map',id:'undone',kind:'fresh'},
+ ]};
+ const overview=studyOverview(state,[deck],read,daily);
+ assert.equal(overview.today,1);
+ assert.equal(overview.seen,2);
+ assert.equal(overview.rows.find(row=>row.label==='Maps').today,1);
+ assert.equal(studyOverview(state,[deck],read,dailyProgress(state,nextDate)).today,0);
+});

@@ -62,7 +62,10 @@ async function refreshRepo(force=false){
    if(added){
      announce(added+' '+(added===1?'new card':'new cards')+' added from GitHub.');
      if(route==='study'&&!showing&&!document.querySelector('.study-editor[open]'))draw();
-     if(route==='cards')view.oncardsupdated?.();
+     if(route==='cards'){
+      view.oncardsupdated?.();
+      view.querySelector('.study-overview')?.replaceWith(drawStudyOverview());
+     }
    }else if(force)announce('You already have the latest GitHub cards.');
  }catch{if(force)announce('Could not check GitHub cards. Your local cards are safe.');}
  finally{repoLoading=false;}
@@ -307,8 +310,9 @@ function drawCardBrowser(){
  render();
 }
 let overviewOpen=true;
-function drawStudyOverview(daily){
- const {rows,total,left,seen,days,pace,hasHistory}=studyOverview(state,IMAGE_DECKS,imageProgress,daily);
+function drawStudyOverview(){
+ const daily=dailyProgress(state);
+ const {rows,total,left,seen,today,days,pace,hasHistory}=studyOverview(state,IMAGE_DECKS,imageProgress,daily);
  const panel=el('details');
  panel.className='study-overview';panel.open=overviewOpen;
  panel.addEventListener('toggle',()=>{if(panel.isConnected)overviewOpen=panel.open;});
@@ -316,8 +320,25 @@ function drawStudyOverview(daily){
   return value===null?'Estimate pending':value===0?'All seen':value+' '+(value===1?'day':'days');
  }
  panel.append(el('summary','Deck progress · '+seen+' / '+total+' seen · '+estimate(days)));
- const bar=el('progress');bar.max=total||1;bar.value=seen;bar.setAttribute('aria-label','Overall cards seen');
- panel.append(bar,el('p',left+' cards left to see · '+pace.toLocaleString(undefined,{maximumFractionDigits:1})+' new cards/day estimated'));
+ function coverageBar(total,seen,today,label){
+  const track=el('div');track.className='coverage-bar';
+  track.setAttribute('role','img');
+  track.setAttribute('aria-label',label+' · '+(seen-today)+' earlier, '+today+' new today, '+(total-seen)+' left');
+  for(const [name,count] of [['earlier',seen-today],['today',today]]){
+   if(!count)continue;
+   const segment=el('span');segment.className='coverage-'+name;
+   segment.style.width=(count/total*100)+'%';
+   track.append(segment);
+  }
+  return track;
+ }
+ const legend=el('p');legend.className='coverage-legend';
+ for(const [name,caption] of [['earlier',(seen-today)+' seen earlier'],['today',today+' new today']]){
+  const item=el('span',caption);item.className='coverage-key-'+name;legend.append(item);
+ }
+ panel.append(coverageBar(total,seen,today,'Overall coverage'),legend);
+ panel.append(el('p',daily.turns.length+' / '+cardsForMinutes(daily.minutes)+' Daily Mix reviews today'));
+ panel.append(el('p',left+' cards left to see · '+pace.toLocaleString(undefined,{maximumFractionDigits:1})+' new cards/day estimated'));
  const table=el('table'), head=el('thead'), header=el('tr'), body=el('tbody');
  for(const name of ['Deck','Seen','Left','Est. time']){
   const cell=el('th',name);cell.scope='col';header.append(cell);
@@ -325,12 +346,15 @@ function drawStudyOverview(daily){
  head.append(header);table.append(head,body);
  for(const row of rows){
   const line=el('tr'), name=el('th',row.label);name.scope='row';
-  line.append(name,el('td',row.seen+' / '+row.total),el('td',String(row.left)),
+  if(row.total)name.append(coverageBar(row.total,row.seen,row.today,row.label));
+  const count=el('td',row.seen+' / '+row.total);
+  if(row.today){const todayCount=el('small','+'+row.today+' today');todayCount.className='coverage-count-today';count.append(todayCount);}
+  line.append(name,count,el('td',String(row.left)),
    el('td',row.total?estimate(row.days):'Empty'));
   body.append(line);
  }
  const note=hasHistory?'Estimates use your recent mix of new cards and reviews.':'Starting estimate assumes half your time goes to new cards.';
- const extra=' Completion means seeing every card once. Locked tiers and cards saved for later can add time.';
+ const extra=' New today counts first reviews in Daily Mix. Completion means seeing every card once. Locked tiers and cards saved for later can add time.';
  panel.append(table,el('small',note+extra));
  return panel;
 }
@@ -353,7 +377,6 @@ function drawDailyControls(){
  minus.disabled=daily.minutes===1;plus.disabled=daily.minutes===MAX_MINUTES;
  view.append(group(minus,el('strong',daily.minutes+' min / day'),plus));
  view.append(el('p',daily.turns.length+' / '+target+' done · '+Math.min(count,remaining)+' available in this session'));
- view.append(drawStudyOverview(daily));
  if(next)view.append(el('p',next.deck?.label??next.card.deck));
  else view.append(el('p',remaining?'No cards available right now.':'Daily session complete.'));
  const turn=daily.turns.at(-1);
@@ -538,6 +561,7 @@ function draw(){view.replaceChildren();view.classList.remove('world-map-study');
   const today=new Date().toDateString();if(!daily)view.append(el('p',state.reviews.filter(r=>new Date(r.at).toDateString()===today).length+' reviews today'));
  }else if(route==='cards'){
   heading('Cards');
+  view.append(drawStudyOverview());
   drawCardBrowser();
   const tools=el('details');tools.className='card-tools';
   tools.open=Boolean(editing);tools.append(el('summary','Manage cards and decks'));view.append(tools);

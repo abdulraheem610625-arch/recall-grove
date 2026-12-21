@@ -17,17 +17,28 @@ function summarizeTurns(day,turns){
 }
 
 export function studyOverview(state,decks,readProgress,daily){
- const rows=state.decks.map(label=>({label,seen:0,total:0}));
+ const newToday=new Map();
+ for(const turn of daily.turns){
+  if(turn.kind!=='fresh')continue;
+  if(!newToday.has(turn.key))newToday.set(turn.key,new Set());
+  newToday.get(turn.key).add(turn.id);
+ }
+ const rows=state.decks.map(label=>({label,seen:0,total:0,today:0}));
  const byName=new Map(rows.map(row=>[row.label,row]));
  for(const card of state.cards){
   const row=byName.get(card.deck);
   if(!row)continue;
   row.total++;
-  if(card.schedule)row.seen++;
+  if(card.schedule){
+   row.seen++;
+   if(newToday.get('text:'+card.deck)?.has(card.id))row.today++;
+  }
  }
  for(const deck of decks){
   const {entries}=readProgress(state,deck);
-  rows.push({label:deck.label,total:deck.cards.length,seen:deck.cards.filter(card=>entries[card.id]).length});
+  const seen=deck.cards.filter(card=>entries[card.id]);
+  rows.push({label:deck.label,total:deck.cards.length,seen:seen.length,
+   today:seen.filter(card=>newToday.get(deck.field)?.has(card.id)).length});
  }
  for(const row of rows)row.left=row.total-row.seen;
  const total=rows.reduce((sum,row)=>sum+row.total,0);
@@ -41,7 +52,7 @@ export function studyOverview(state,decks,readProgress,daily){
  const days=work=>work===0?0:pace>0?Math.ceil(work/pace):null;
  // Daily Mix rotates new cards across unfinished decks. Smaller decks free up their share as they finish.
  for(const row of rows)row.days=days(rows.reduce((sum,other)=>sum+Math.min(row.left,other.left),0));
- return {rows,total,left,seen:total-left,days:days(left),pace,hasHistory:turns>0};
+ return {rows,total,left,seen:total-left,today:rows.reduce((sum,row)=>sum+row.today,0),days:days(left),pace,hasHistory:turns>0};
 }
 
 export function dailyQueue(state,decks,readProgress,now=new Date()){
