@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {blank,backup,parseBackup} from './core.js';
-import {cardsForMinutes,dailyQueue,dailyProgress,recordDaily,undoDailyCount} from './daily-study.js';
+import {cardsForMinutes,dailyQueue,studyOverview,dailyProgress,recordDaily,undoDailyCount} from './daily-study.js';
 
 const date=new Date(2026,11,18,12);
 const nextDate=new Date(2026,11,19,12);
@@ -33,4 +33,30 @@ test('daily mix rotates between decks, prioritizes due reviews, and excludes una
  s.brain={unlocked:1,entries:{c:{schedule:{due:date.toISOString()}}}};
  assert.equal(queue(s).next.card.id,'c');
  assert.equal(queue(s).next.kind,'review');
+});
+
+test('coverage and completion estimates respond to time, review mix, and newly added decks',()=>{
+ const newDeck={label:'Image deck',field:'map',cards:Array.from({length:8},(_,i)=>({id:String(i),tier:1}))};
+ const state={...blank(),decks:['Vocabulary','My new deck'],cards:[
+  text('done',{schedule:{due:nextDate.toISOString()}}),text('new'),
+  {id:'custom',deck:'My new deck'},
+ ],map:{unlocked:1,entries:{'0':{}}}};
+ const daily={...dailyProgress(state,date),minutes:1};
+ const short=studyOverview(state,[newDeck],read,daily);
+ assert.equal(short.total,11);
+ assert.equal(short.seen,2);
+ assert.equal(short.left,9);
+ assert.equal(short.days,5);
+ assert.deepEqual(short.rows.map(row=>[row.label,row.left,row.days]),[
+  ['Vocabulary',1,2],['My new deck',1,2],['Image deck',7,5],
+ ]);
+ assert.equal(studyOverview(state,[newDeck],read,{...daily,minutes:2}).days,3);
+ const actual={...daily,history:[{day:'Yesterday',total:4,fresh:1}]};
+ assert.equal(studyOverview(state,[newDeck],read,actual).days,9);
+ assert.equal(studyOverview(state,[newDeck],read,{...actual,history:[{day:'Yesterday',total:4,fresh:0}]}).days,null);
+});
+
+test('daily study archives yesterday’s pace when the next study day begins',()=>{
+ const state={...blank(),dailyStudy:{...dailyProgress({},date),turns:[{kind:'fresh'},{kind:'review'}]}};
+ assert.deepEqual(dailyProgress(state,nextDate).history,[{day:date.toDateString(),total:2,fresh:1}]);
 });

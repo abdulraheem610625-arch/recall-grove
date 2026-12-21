@@ -7,8 +7,43 @@ export const cardsForMinutes=minutes=>Math.floor(minutes*60/15);
 export function dailyProgress(state,now=new Date()){
  const saved=state.dailyStudy;
  const day=now.toDateString();
- return {minutes:saved?.minutes??DEFAULT_MINUTES,day,turns:saved?.day===day?saved.turns:[],cursor:saved?.cursor??{}};
+ const sameDay=saved?.day===day;
+ const history=[...(saved?.history??[])];
+ if(!sameDay&&saved?.turns.length)history.push(summarizeTurns(saved.day,saved.turns));
+ return {minutes:saved?.minutes??DEFAULT_MINUTES,day,turns:sameDay?saved.turns:[],cursor:saved?.cursor??{},history:history.slice(-7)};
 }
+function summarizeTurns(day,turns){
+ return {day,total:turns.length,fresh:turns.filter(turn=>turn.kind==='fresh').length};
+}
+
+export function studyOverview(state,decks,readProgress,daily){
+ const rows=state.decks.map(label=>({label,seen:0,total:0}));
+ const byName=new Map(rows.map(row=>[row.label,row]));
+ for(const card of state.cards){
+  const row=byName.get(card.deck);
+  if(!row)continue;
+  row.total++;
+  if(card.schedule)row.seen++;
+ }
+ for(const deck of decks){
+  const {entries}=readProgress(state,deck);
+  rows.push({label:deck.label,total:deck.cards.length,seen:deck.cards.filter(card=>entries[card.id]).length});
+ }
+ for(const row of rows)row.left=row.total-row.seen;
+ const total=rows.reduce((sum,row)=>sum+row.total,0);
+ const left=rows.reduce((sum,row)=>sum+row.left,0);
+ const recent=[...daily.history];
+ if(daily.turns.length)recent.push(summarizeTurns(daily.day,daily.turns));
+ const turns=recent.slice(-7).reduce((sum,day)=>sum+day.total,0);
+ const firstReviews=recent.slice(-7).reduce((sum,day)=>sum+day.fresh,0);
+ const share=turns?firstReviews/turns:0.5;
+ const pace=cardsForMinutes(daily.minutes)*share;
+ const days=work=>work===0?0:pace>0?Math.ceil(work/pace):null;
+ // Daily Mix rotates new cards across unfinished decks. Smaller decks free up their share as they finish.
+ for(const row of rows)row.days=days(rows.reduce((sum,other)=>sum+Math.min(row.left,other.left),0));
+ return {rows,total,left,seen:total-left,days:days(left),pace,hasHistory:turns>0};
+}
+
 export function dailyQueue(state,decks,readProgress,now=new Date()){
  const groups=new Map();
  for(const card of dueCards(state,now)){

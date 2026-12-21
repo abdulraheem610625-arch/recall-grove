@@ -1,6 +1,6 @@
 import {LATER_OPTIONS,laterRemaining,savedForLater,setLater,countOtherCard,uncountOtherCard} from './later-study.js';
 import {prepareCardImage} from './card-edit.js';
-import {dailyProgress,dailyQueue,recordDaily,undoDailyCount,cardsForMinutes,MAX_MINUTES} from './daily-study.js';
+import {dailyProgress,dailyQueue,studyOverview,recordDaily,undoDailyCount,cardsForMinutes,MAX_MINUTES} from './daily-study.js';
 import DOMPurify from 'dompurify';
 import { blank,dueCards,choices,applyReview,undoReview,GRADES,importText,parseBackup,backup,exportCSV,readRepoCards,mergeRepoCards } from './core.js';
 import { load,save } from './storage.js';
@@ -306,6 +306,34 @@ function drawCardBrowser(){
  q.oninput=()=>{filter=q.value;render();};
  render();
 }
+let overviewOpen=true;
+function drawStudyOverview(daily){
+ const {rows,total,left,seen,days,pace,hasHistory}=studyOverview(state,IMAGE_DECKS,imageProgress,daily);
+ const panel=el('details');
+ panel.className='study-overview';panel.open=overviewOpen;
+ panel.addEventListener('toggle',()=>{if(panel.isConnected)overviewOpen=panel.open;});
+ function estimate(value){
+  return value===null?'Estimate pending':value===0?'All seen':value+' '+(value===1?'day':'days');
+ }
+ panel.append(el('summary','Deck progress · '+seen+' / '+total+' seen · '+estimate(days)));
+ const bar=el('progress');bar.max=total||1;bar.value=seen;bar.setAttribute('aria-label','Overall cards seen');
+ panel.append(bar,el('p',left+' cards left to see · '+pace.toLocaleString(undefined,{maximumFractionDigits:1})+' new cards/day estimated'));
+ const table=el('table'), head=el('thead'), header=el('tr'), body=el('tbody');
+ for(const name of ['Deck','Seen','Left','Est. time']){
+  const cell=el('th',name);cell.scope='col';header.append(cell);
+ }
+ head.append(header);table.append(head,body);
+ for(const row of rows){
+  const line=el('tr'), name=el('th',row.label);name.scope='row';
+  line.append(name,el('td',row.seen+' / '+row.total),el('td',String(row.left)),
+   el('td',row.total?estimate(row.days):'Empty'));
+  body.append(line);
+ }
+ const note=hasHistory?'Estimates use your recent mix of new cards and reviews.':'Starting estimate assumes half your time goes to new cards.';
+ const extra=' Completion means seeing every card once. Locked tiers and cards saved for later can add time.';
+ panel.append(table,el('small',note+extra));
+ return panel;
+}
 function drawDailyControls(){
  const plan=dailyQueue(state,IMAGE_DECKS,imageProgress);
  if(plan.next&&dailyShowing)plan.next=dailyShowing;
@@ -325,6 +353,7 @@ function drawDailyControls(){
  minus.disabled=daily.minutes===1;plus.disabled=daily.minutes===MAX_MINUTES;
  view.append(group(minus,el('strong',daily.minutes+' min / day'),plus));
  view.append(el('p',daily.turns.length+' / '+target+' done · '+Math.min(count,remaining)+' available in this session'));
+ view.append(drawStudyOverview(daily));
  if(next)view.append(el('p',next.deck?.label??next.card.deck));
  else view.append(el('p',remaining?'No cards available right now.':'Daily session complete.'));
  const turn=daily.turns.at(-1);
