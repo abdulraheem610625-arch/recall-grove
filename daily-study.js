@@ -44,7 +44,7 @@ export function dailyProgress(state,now=new Date()){
  const sameDay=saved?.day===day;
  const history=[...(saved?.history??[])];
  if(!sameDay&&saved?.turns.length)history.push(summarizeTurns(saved.day,saved.turns));
- return {minutes:saved?.minutes??DEFAULT_MINUTES,day,turns:sameDay?saved.turns:[],cursor:saved?.cursor??{},history:history.slice(-7),targets:saved?.targets??{}};
+ return {minutes:saved?.minutes??DEFAULT_MINUTES,day,turns:sameDay?saved.turns:[],cursor:saved?.cursor??{},history:history.slice(-7),...(saved?.targets&&Object.keys(saved.targets).length?{targets:saved.targets}:{})};
 }
 function summarizeTurns(day,turns){
  return {day,total:turns.length,fresh:turns.filter(turn=>turn.kind==='fresh').length};
@@ -117,8 +117,10 @@ export function dailyQueue(state,decks,readProgress,now=new Date()){
  let next=null;
  const completed=new Map();for(const turn of daily.turns)completed.set(turn.key,(completed.get(turn.key)||0)+1);
  for(const kind of ['review','fresh']){
+  const last=order.indexOf(daily.cursor[kind]);
+  const distance=key=>{const index=order.indexOf(key);return (index-last+order.length)%order.length||order.length;};
   const candidates=order.map(key=>groups.get(key)).filter(group=>group?.[kind].length)
-   .sort((a,b)=>((targets[b.key]??0)-(completed.get(b.key)??0))-((targets[a.key]??0)-(completed.get(a.key)??0))||a.key.localeCompare(b.key));
+   .sort((a,b)=>((targets[b.key]??0)-(completed.get(b.key)??0))-((targets[a.key]??0)-(completed.get(a.key)??0))||distance(a.key)-distance(b.key));
   if(candidates.length)next={...candidates[0][kind][0],kind};
   if(next)break;
  }
