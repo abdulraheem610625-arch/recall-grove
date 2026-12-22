@@ -13,6 +13,14 @@ Requires Node.js 24 or later. Run `npm ci`, `npm test`, `npm run build`, then `n
 
 This is not AnkiDroid feature parity. Anki package import, old full backup migration, image/audio, cloze, image occlusion, complete stats, and private cross-device sync are not implemented. Modern Anki archives can carry multiple database variants; do not silently treat a compatibility stub as a collection. See [Anki package metadata](https://github.com/ankitects/anki/blob/main/rslib/src/import_export/package/meta.rs).
 
+## Daily Mix
+
+In **Study**, choose **Daily mix** to review due cards from every deck. Use the
+plus and minus controls to set a daily time budget; the queue estimates four
+cards per minute. Expand **Choose deck balance** to move cards between decks.
+Increasing one deck's share takes cards evenly from the others, keeping the
+daily total fixed. Your selected balance is saved with the Daily Mix settings.
+
 ## Public card recovery
 The 94 vocabulary cards from the original collection are in `known-vocabulary.csv`. The web app checks this file automatically when opened online and adds unseen cards without overwriting edits or study progress. To send a new card to the app, append a row to this CSV and let the GitHub Pages workflow deploy. Removing a row does not delete anyone's local card. This is one-way: the phone does not write back unless the separate optional push service is configured. Automatically published cards are individual JSON files under `cards/`. After downloading or cloning the repo, run `node collect-public-cards.mjs`, then import the resulting CSV in addition to the known-vocabulary CSV. Neither contains review history. Do not commit private exports.
 
