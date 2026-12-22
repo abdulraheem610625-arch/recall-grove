@@ -4,13 +4,47 @@ import {dueCards} from './core.js';
 export const DEFAULT_MINUTES=5;
 export const MAX_MINUTES=120;
 export const cardsForMinutes=minutes=>Math.floor(minutes*60/15);
+function distribute(total,keys,weights={}){
+ if(!keys.length)return {};
+ const values=keys.map(key=>Math.max(0,Number(weights[key])||0));
+ const hasWeights=values.some(Boolean),sum=hasWeights?values.reduce((a,b)=>a+b,0):keys.length;
+ const raw=keys.map((key,i)=>total*(hasWeights?values[i]:1)/sum);
+ const result=Object.fromEntries(keys.map((key,i)=>[key,Math.floor(raw[i])]));
+ let left=total-Object.values(result).reduce((a,b)=>a+b,0);
+ [...keys].map((key,i)=>({key,fraction:raw[i]-Math.floor(raw[i]),i})).sort((a,b)=>b.fraction-a.fraction||a.i-b.i).slice(0,left).forEach(({key})=>result[key]++);
+ return result;
+}
+export function mixTargets(state,decks,total=cardsForMinutes(dailyProgress(state).minutes)){
+ const keys=[...state.decks.map(key=>'text:'+key),...decks.map(deck=>deck.field)],saved=state.dailyStudy?.targets??{};
+ const values=Object.fromEntries(keys.map(key=>[key,Math.max(0,Number(saved[key])||0)]));
+ const savedTotal=Object.values(values).reduce((sum,value)=>sum+value,0);
+ if(savedTotal===total&&keys.every(key=>Number.isInteger(saved[key])&&saved[key]>=0))return values;
+ for(const key of keys)if(!Number.isFinite(Number(saved[key])))values[key]=1;
+ return distribute(total,keys,values);
+}
+export function adjustMixTarget(state,decks,key,offset,now=new Date()){
+ const daily=dailyProgress(state,now),total=cardsForMinutes(daily.minutes),keys=[...state.decks.map(name=>'text:'+name),...decks.map(deck=>deck.field)];
+ if(!keys.includes(key)||!offset)return state;
+ const next=mixTargets(state,decks,total);
+ if(offset>0){
+  for(let i=0;i<offset;i++){
+   const donor=keys.filter(other=>other!==key&&next[other]>0).sort((a,b)=>next[b]-next[a]||a.localeCompare(b))[0];
+   if(!donor)return state;
+   next[donor]--;next[key]++;
+  }
+ }else{
+  const take=Math.min(-offset,next[key]);next[key]-=take;
+  for(let i=0;i<take;i++){const receiver=keys.filter(other=>other!==key).sort((a,b)=>next[a]-next[b]||a.localeCompare(b))[0];if(receiver)next[receiver]++;}
+ }
+ return {...state,dailyStudy:{...daily,targets:next}};
+}
 export function dailyProgress(state,now=new Date()){
  const saved=state.dailyStudy;
  const day=now.toDateString();
  const sameDay=saved?.day===day;
  const history=[...(saved?.history??[])];
  if(!sameDay&&saved?.turns.length)history.push(summarizeTurns(saved.day,saved.turns));
- return {minutes:saved?.minutes??DEFAULT_MINUTES,day,turns:sameDay?saved.turns:[],cursor:saved?.cursor??{},history:history.slice(-7)};
+ return {minutes:saved?.minutes??DEFAULT_MINUTES,day,turns:sameDay?saved.turns:[],cursor:saved?.cursor??{},history:history.slice(-7),targets:saved?.targets??{}};
 }
 function summarizeTurns(day,turns){
  return {day,total:turns.length,fresh:turns.filter(turn=>turn.kind==='fresh').length};
@@ -76,21 +110,20 @@ export function dailyQueue(state,decks,readProgress,now=new Date()){
   groups.set(key,group);
  }
  const daily=dailyProgress(state,now);
- const target=cardsForMinutes(daily.minutes);
+ const target=cardsForMinutes(daily.minutes),targets=mixTargets(state,decks,target);
  const remaining=Math.max(0,target-daily.turns.length);
  const available=[...groups.values()];
  const order=[...new Set([...state.decks.map(d=>'text:'+d),...groups.keys()])];
  let next=null;
+ const completed=new Map();for(const turn of daily.turns)completed.set(turn.key,(completed.get(turn.key)||0)+1);
  for(const kind of ['review','fresh']){
-  const last=order.indexOf(daily.cursor[kind]);
-  for(let i=1;i<=order.length;i++){
-   const group=groups.get(order[(last+i)%order.length]);
-   if(group?.[kind].length){next={...group[kind][0],kind};break;}
-  }
+  const candidates=order.map(key=>groups.get(key)).filter(group=>group?.[kind].length)
+   .sort((a,b)=>((targets[b.key]??0)-(completed.get(b.key)??0))-((targets[a.key]??0)-(completed.get(a.key)??0))||a.key.localeCompare(b.key));
+  if(candidates.length)next={...candidates[0][kind][0],kind};
   if(next)break;
  }
  const count=available.reduce((sum,g)=>sum+g.review.length+g.fresh.length,0);
- return {daily,target,remaining,count,next:remaining?next:null};
+ return {daily,target,remaining,count,next:remaining?next:null,targets,completed:Object.fromEntries(completed)};
 }
 export function recordDaily(state,item,now){
  const daily=dailyProgress(state,now);

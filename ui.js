@@ -1,6 +1,6 @@
 import {LATER_OPTIONS,laterRemaining,savedForLater,setLater,countOtherCard,uncountOtherCard} from './later-study.js';
 import {prepareCardImage} from './card-edit.js';
-import {dailyProgress,dailyQueue,studyOverview,recordDaily,undoDailyCount,cardsForMinutes,MAX_MINUTES} from './daily-study.js';
+import {dailyProgress,dailyQueue,studyOverview,recordDaily,undoDailyCount,cardsForMinutes,MAX_MINUTES,adjustMixTarget} from './daily-study.js';
 import DOMPurify from 'dompurify';
 import { blank,dueCards,choices,applyReview,undoReview,GRADES,importText,parseBackup,backup,exportCSV,readRepoCards,mergeRepoCards } from './core.js';
 import { load,save } from './storage.js';
@@ -364,7 +364,8 @@ function drawStudyOverview(){
 function drawDailyControls(){
  const plan=dailyQueue(state,IMAGE_DECKS,imageProgress);
  if(plan.next&&dailyShowing)plan.next=dailyShowing;
- const {daily,target,count,remaining,next}=plan;
+ const {daily,target,count,remaining,next,targets,completed}=plan;
+ const controls=el('section');controls.className='daily-controls';
  function adjust(offset){
   return transaction(s=>{
    const progress=dailyProgress(s);
@@ -378,10 +379,26 @@ function drawDailyControls(){
  minus.setAttribute('aria-label','Decrease daily minutes');
  plus.setAttribute('aria-label','Increase daily minutes');
  minus.disabled=daily.minutes===1;plus.disabled=daily.minutes===MAX_MINUTES;
- view.append(group(minus,el('strong',daily.minutes+' min / day'),plus));
- view.append(el('p',daily.turns.length+' / '+target+' done · '+Math.min(count,remaining)+' available in this session'));
- if(next)view.append(el('p',next.deck?.label??next.card.deck));
- else view.append(el('p',remaining?'No cards available right now.':'Daily session complete.'));
+ controls.append(group(minus,el('strong',daily.minutes+' min / day'),plus));
+ controls.append(el('p',daily.turns.length+' / '+target+' done · '+Math.min(count,remaining)+' available in this session'));
+ const allocation=el('details');allocation.className='daily-allocation';
+ allocation.append(el('summary','Choose deck balance · '+Object.keys(targets).length+' decks'));
+ const note=el('p','Each + card moves one place from another deck; the daily total stays the same.');allocation.append(note);
+ const list=el('div');list.className='daily-allocation-list';
+ for(const [key,value] of Object.entries(targets)){
+  const builtin=IMAGE_DECKS.find(deck=>deck.field===key),name=builtin?.label??key.replace(/^text:/,'').replaceAll('::',' / ');
+  const row=el('div');row.className='daily-allocation-row';
+  const labelNode=el('span',name);labelNode.className='daily-allocation-name';
+  const minusDeck=button('−',()=>transaction(s=>adjustMixTarget(s,IMAGE_DECKS,key,-1),'Daily deck balance updated.'));
+  const countNode=el('strong',(completed[key]??0)+' / '+value);countNode.className='daily-allocation-count';
+  const plusDeck=button('+',()=>transaction(s=>adjustMixTarget(s,IMAGE_DECKS,key,1),'Daily deck balance updated.'));
+  minusDeck.setAttribute('aria-label','Decrease '+name+' daily cards');plusDeck.setAttribute('aria-label','Increase '+name+' daily cards');
+  minusDeck.disabled=value===0;plusDeck.disabled=Object.entries(targets).filter(([other,n])=>other!==key&&n>0).length===0;
+  row.append(labelNode,minusDeck,countNode,plusDeck);list.append(row);
+ }
+ allocation.append(list);controls.append(allocation);
+ if(next)controls.append(el('p',next.deck?.label??next.card.deck));
+ else controls.append(el('p',remaining?'No cards available right now.':'Daily session complete.'));
  const turn=daily.turns.at(-1);
  if(turn){
   const deck=IMAGE_DECKS.find(d=>d.field===turn.key);
@@ -390,12 +407,12 @@ function drawDailyControls(){
   const canUndo=deck
    ?progress.undo?.id===turn.id&&progress.entries[turn.id]?.schedule.last_review===turn.at
    :last?.cardId===turn.id&&last.at===turn.at;
-  if(canUndo)view.append(button('Undo last daily review',()=>{
+  if(canUndo)controls.append(button('Undo last daily review',()=>{
    showing=false;imageShowing=false;dailyShowing=null;editPin=null;
    return transaction(s=>undoDailyCount(deck?undoImageCard(s,deck):undoReview(s)),'Last review undone.');
   }));
  }
- return plan;
+ return {...plan,controls};
 }
 function cardEditKey(deck,card){return (deck?.field??'text')+':'+card.id;}
 function cardEdit(deck,card){return state.cardEdits?.[cardEditKey(deck,card)]??{};}
@@ -540,28 +557,29 @@ function drawLaterCards(){
 }
 function draw(){view.replaceChildren();view.classList.remove('world-map-study'); for(const b of document.querySelectorAll('[data-view]')){if(b.dataset.view===route)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');}if(!state)return;
  if(route==='study'){
-  drawLaterCards();
+  if(selected!==DAILY)drawLaterCards();
   if(IMAGE_DECKS.includes(selected)){view.append(studyDeckPicker());drawImageDeck(selected);return;}
-  heading('Study');view.append(studyDeckPicker());
+  if(selected!==DAILY){heading('Study');view.append(studyDeckPicker());}
   const daily=selected===DAILY?drawDailyControls():null;
-  if(daily&&!daily.next)return;
-  if(daily?.next.deck){drawImageDeck(daily.next.deck,daily.next);return;}
+  if(daily&&!daily.next){view.append(daily.controls);heading('Study');view.append(studyDeckPicker());return;}
+  if(daily?.next.deck){drawImageDeck(daily.next.deck,daily.next);view.append(daily.controls);heading('Study');view.append(studyDeckPicker());return;}
   const due=daily?[]:dueCards(state,new Date(),selected||null), c=daily?daily.next.card:editPin?.card??due[0];
   if(!daily)view.append(el('p',due.length+' due'));
   if(!c){view.append(el('p','No cards due in this deck.'));}else{
    const a=rich(showing?c.back:c.front,el('article'));a.className='study-card';a.append(...cardPictures(null,c,showing));view.append(a);
    if(!showing)view.append(group(button('Show answer',()=>{showing=true;dailyShowing=daily?.next??null;draw();},true)));
-   else{const options=choices(c);view.append(group(...GRADES.map((grade,i)=>{
+   else{const options=choices(c);const ratings=group(...GRADES.map((grade,i)=>{
     const b=button(['Again','Hard','Good','Easy'][i],()=>transaction(s=>{
      const now=new Date(), next=applyReview(s,c.id,grade,now);
      return daily?recordDaily(next,daily.next,now):next;
     },'Review saved.'));const due=new Date(options[grade].card.due),mins=Math.max(1,Math.round((+due-Date.now())/60000));b.className='rating';b.append(el('small',mins<60?mins+' min':mins<1440?Math.round(mins/60)+' hr':Math.round(mins/1440)+' d'));b.addEventListener('click',()=>{showing=false;dailyShowing=null;editPin=null;},{capture:true});return b;
-   })));view.append(group(button('Bury until tomorrow',()=>{const tomorrow=new Date();tomorrow.setHours(24,0,0,0);showing=false;dailyShowing=null;editPin=null;return transaction(s=>({...s,cards:s.cards.map(x=>x.id===c.id?{...x,buriedUntil:tomorrow.toISOString()}:x)}),'Buried until tomorrow.');}),button('Suspend',()=>{showing=false;dailyShowing=null;editPin=null;return transaction(s=>({...s,cards:s.cards.map(x=>x.id===c.id?{...x,suspended:true}:x)}),'Card suspended.');})));
+   }));ratings.classList.add('study-ratings');view.append(ratings);view.append(group(button('Bury until tomorrow',()=>{const tomorrow=new Date();tomorrow.setHours(24,0,0,0);showing=false;dailyShowing=null;editPin=null;return transaction(s=>({...s,cards:s.cards.map(x=>x.id===c.id?{...x,buriedUntil:tomorrow.toISOString()}:x)}),'Buried until tomorrow.');}),button('Suspend',()=>{showing=false;dailyShowing=null;editPin=null;return transaction(s=>({...s,cards:s.cards.map(x=>x.id===c.id?{...x,suspended:true}:x)}),'Card suspended.');})));
    }
    view.append(group(button('Edit card',()=>editStudyCard(null,c,daily?.next)),laterButton(null,c)));
   }
   if(!daily&&state.reviews.length)view.append(button('Undo last review',()=>{showing=false;return transaction(undoReview,'Last review undone.');}));
   const today=new Date().toDateString();if(!daily)view.append(el('p',state.reviews.filter(r=>new Date(r.at).toDateString()===today).length+' reviews today'));
+  if(daily){view.append(daily.controls);heading('Study');view.append(studyDeckPicker());}
  }else if(route==='cards'){
   heading('Cards');
   view.append(drawStudyOverview());
