@@ -3,6 +3,7 @@ import {prepareCardImage} from './card-edit.js';
 import {dailyProgress,dailyQueue,studyOverview,recordDaily,undoDailyCount,cardsForMinutes,MAX_MINUTES,adjustMixTarget} from './daily-study.js';
 import DOMPurify from 'dompurify';
 import {photonDiagram} from './photon-diagrams.js';
+import {photonAnswer} from './photon-answers.js';
 import { blank,dueCards,choices,applyReview,undoReview,GRADES,importText,parseBackup,backup,exportCSV,readRepoCards,mergeRepoCards } from './core.js';
 import { load,save } from './storage.js';
 import {COUNTRIES} from './map-data.js';
@@ -238,6 +239,11 @@ function cardPictures(deck,card,back,lazy=false){
  if(deck===BRAIN)return [studyImage('brain-anatomy/'+card.id+'/'+(back?'back':'front')+'.webp',back?card.name:'Brain anatomy question',lazy)];
  return [studyImage('world-maps/'+card.id+'.webp','World map with one country highlighted in blue.',lazy)];
 }
+function displayedCardSide(card,answer,node=el('div')){
+ const rewrite=answer&&photonAnswer(card.deck,plain(card.back));
+ if(rewrite){node.textContent=rewrite;return node;}
+ return rich(answer?card.back:card.front,node);
+}
 function openCardPreview(deck,card,title,answer){
  const dialog=el('dialog');
  dialog.className='card-preview';
@@ -253,7 +259,7 @@ function openCardPreview(deck,card,title,answer){
   flip.textContent=answer?'Show front':'Show answer';
   content.replaceChildren();
   if(!IMAGE_DECKS.includes(deck)){
-   content.append(rich(answer?card.back:card.front),...cardPictures(deck,card,answer));
+   content.append(displayedCardSide(card,answer),...cardPictures(deck,card,answer));
   }else{
    content.append(el('h2',answer||deck===BIOLOGY?title:deck===BRAIN?'Which structure is highlighted?':'Which country is highlighted?'));
    if(deck===BIOLOGY&&!answer)content.append(el('p',biologyQuestion(card)));
@@ -307,7 +313,7 @@ function drawCardBrowser(){
   for(const card of deck.cards){
    const front=builtIn?null:rich(card.front);
    const title=builtIn?cardEdit(deck.key,card).title??card.term??card.name:front.querySelector('[title="RG Vocabulary Term"]')?.textContent??front.textContent;
-   const searchable=builtIn?[title,card.definition]:[title,query?plain(card.back):'',...card.tags];
+   const searchable=builtIn?[title,card.definition]:[title,query?displayedCardSide(card,true).textContent:'',...card.tags];
    if(!searchable.join(' ').toLowerCase().includes(query))continue;
    const tile=el('article');
    for(const answer of [false,true]){
@@ -588,7 +594,7 @@ function renderView(){view.replaceChildren();view.classList.remove('world-map-st
   const due=daily?[]:dueCards(state,new Date(),selected||null), c=daily?daily.next.card:editPin?.card??due[0];
   if(!daily)view.append(el('p',due.length+' due'));
   if(!c){view.append(el('p','No cards due in this deck.'));}else{
-   const a=rich(showing?c.back:c.front,el('article'));a.className='study-card';a.append(...cardPictures(null,c,showing));view.append(a);
+   const a=displayedCardSide(c,showing,el('article'));a.className='study-card';a.append(...cardPictures(null,c,showing));view.append(a);
    if(!showing){const reveal=group(button('Show answer',()=>{showing=true;dailyShowing=daily?.next??null;draw();},true));reveal.classList.add('study-primary');view.append(reveal);}
    else{const options=choices(c);const ratings=group(...GRADES.map((grade,i)=>{
     const b=button(['Again','Hard','Good','Easy'][i],()=>transaction(s=>{

@@ -28,7 +28,12 @@ const diagrams = new Map([
  ["What is Resimulation?","resimulation"],
  ["What is Rubber-banding?","rubber-banding"],
  ["What is Runner.IsForward?","is-forward"],
- ["What is Runner.IsResimulation?","is-resimulation"]
+ ["What is Runner.IsResimulation?","is-resimulation"],
+ ["What is Interpolation?","interpolation"],
+ ["What is Interpolation Buffer?","interpolation-buffer"],
+ ["What is Extrapolation?","extrapolation"],
+ ["What is Linear Interpolation (Lerp)?","lerp"],
+ ["What is Client-Side Prediction vs Extrapolation?","prediction-vs-extrapolation"]
 ]);
 
 export function photonDiagram(deck, front){
