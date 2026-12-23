@@ -39,7 +39,13 @@ const diagrams = new Map([
  ["What is Hitbox History?","hitbox-history"],
  ["What is HitboxRoot?","hitbox-root"],
  ["What is Lag-Compensated Raycast?","lag-compensated-raycast"],
- ["What is Lag Compensation vs Resimulation?","lag-compensation-vs-resimulation"]
+ ["What is Lag Compensation vs Resimulation?","lag-compensation-vs-resimulation"],
+ ["What is Photon Engine?","photon-engine"],
+ ["What is Photon Fusion 2?","photon-fusion-2"],
+ ["What is SDK (Software Development Kit)?","sdk"],
+ ["What is Photon Cloud?","photon-cloud"],
+ ["What is Cloud Region?","cloud-region"],
+ ["What is Photon Cloud vs Dedicated Server?","photon-cloud-vs-dedicated-server"]
 ]);
 
 export function photonDiagram(deck, front){
