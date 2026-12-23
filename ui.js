@@ -228,7 +228,11 @@ function cardPictures(deck,card,back,lazy=false){
  const image=cardEdit(deck,card)[back?'backImage':'frontImage'];
  if(image)return [studyImage(image,'Custom '+(back?'answer':'question')+' image',lazy)];
  const diagram=back&&photonDiagram(card.deck,plain(card.front));
- if(diagram)return [studyImage(diagram,plain(card.front)+' — answer diagram',lazy)];
+ if(diagram){
+  const frame=studyImage(diagram,plain(card.front)+' — answer diagram',lazy);
+  frame.classList.add('photon-diagram');
+  return [frame];
+ }
  if(!IMAGE_DECKS.includes(deck))return [];
  if(deck===BIOLOGY)return biologyImages(card,back,lazy);
  if(deck===BRAIN)return [studyImage('brain-anatomy/'+card.id+'/'+(back?'back':'front')+'.webp',back?card.name:'Brain anatomy question',lazy)];

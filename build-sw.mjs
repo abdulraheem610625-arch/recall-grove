@@ -38,6 +38,7 @@ self.addEventListener('fetch',e=>{
  if(/^world-maps\\/[A-Z]{3}\\.webp$/.test(path)){e.respondWith(imageResponse(r,MAP_CACHE,12));return;}
  if(/^brain-anatomy\\/[0-9]{2}\\/(front|back)\\.webp$/.test(path)){e.respondWith(imageResponse(r,BRAIN_CACHE,12));return;}
  if(/^biology-society\\/[a-z-]+\\.svg$/.test(path)){e.respondWith(imageResponse(r,BIOLOGY_CACHE,24));return;}
+ if(/^photon-fusion-2\\/[a-z-]+\\.svg$/.test(path)){e.respondWith((async()=>{const c=await caches.open(CACHE);return await c.match(r,{ignoreSearch:true})||fetch(r);})());return;}
  if(r.mode==='navigate'){e.respondWith((async()=>{const c=await caches.open(CACHE); try{const response=await fetch(r);if(response.ok)return response;}catch{} return await c.match('./index.html') || Response.error();})());return;}
  e.respondWith((async()=>{const c=await caches.open(CACHE);return await c.match(r)||fetch(r);})());
 });\n`);

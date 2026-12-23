@@ -117,6 +117,8 @@
 .daily-allocation-count{text-align:center;font-variant-numeric:tabular-nums;font-size:.85rem}
 .study-card .country-map-frame{max-height:54vh;overflow:auto}
 .study-card .country-map-frame img{max-height:54vh;width:100%;object-fit:contain}
+.study-card .photon-diagram{flex:none;overflow:hidden;margin-top:.6rem}
+.study-card .photon-diagram img{max-height:min(35svh,16rem)}
 @media(max-width:460px){
  .study-ratings{gap:.28rem}
  .study-ratings button{min-height:3.25rem;font-size:.88rem}
