@@ -45,7 +45,16 @@ const diagrams = new Map([
  ["What is SDK (Software Development Kit)?","sdk"],
  ["What is Photon Cloud?","photon-cloud"],
  ["What is Cloud Region?","cloud-region"],
- ["What is Photon Cloud vs Dedicated Server?","photon-cloud-vs-dedicated-server"]
+ ["What is Photon Cloud vs Dedicated Server?","photon-cloud-vs-dedicated-server"],
+ ["What is App ID?","app-id"],
+ ["What is App Version?","app-version"],
+ ["What is Session Name?","session-name"],
+ ["What is User ID?","user-id"],
+ ["What is Network Project Config?","network-project-config"],
+ ["What is Interest Management?","interest-management"],
+ ["What is Area of Interest (AOI)?","area-of-interest"],
+ ["What is CCU (Concurrent Users)?","ccu"],
+ ["What is Mono Cecil?","mono-cecil"]
 ]);
 
 export function photonDiagram(deck, front){
