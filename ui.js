@@ -2,6 +2,7 @@ import {LATER_OPTIONS,laterRemaining,savedForLater,setLater,countOtherCard,uncou
 import {prepareCardImage} from './card-edit.js';
 import {dailyProgress,dailyQueue,studyOverview,recordDaily,undoDailyCount,cardsForMinutes,MAX_MINUTES,adjustMixTarget} from './daily-study.js';
 import DOMPurify from 'dompurify';
+import {photonDiagram} from './photon-diagrams.js';
 import { blank,dueCards,choices,applyReview,undoReview,GRADES,importText,parseBackup,backup,exportCSV,readRepoCards,mergeRepoCards } from './core.js';
 import { load,save } from './storage.js';
 import {COUNTRIES} from './map-data.js';
@@ -226,10 +227,8 @@ let browseDeck=null;
 function cardPictures(deck,card,back,lazy=false){
  const image=cardEdit(deck,card)[back?'backImage':'frontImage'];
  if(image)return [studyImage(image,'Custom '+(back?'answer':'question')+' image',lazy)];
- if(back&&card.deck==='Multiplayer Game Development::Photon Fusion 2'){
-  const diagram=card.back.match(/title="RG Photon Diagram: ([a-z-]+)"/)?.[1];
-  if(diagram)return [studyImage('photon-fusion-2/'+diagram+'.svg',plain(card.front)+' — answer diagram',lazy)];
- }
+ const diagram=back&&photonDiagram(card.deck,plain(card.front));
+ if(diagram)return [studyImage(diagram,plain(card.front)+' — answer diagram',lazy)];
  if(!IMAGE_DECKS.includes(deck))return [];
  if(deck===BIOLOGY)return biologyImages(card,back,lazy);
  if(deck===BRAIN)return [studyImage('brain-anatomy/'+card.id+'/'+(back?'back':'front')+'.webp',back?card.name:'Brain anatomy question',lazy)];

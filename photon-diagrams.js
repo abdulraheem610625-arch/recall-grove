@@ -1,0 +1,105 @@
+// Answer media is separate from card content and review identity.
+const diagrams = new Map([
+ [
+  "What is Authority?",
+  "authority"
+ ],
+ [
+  "What is State Authority?",
+  "state-authority"
+ ],
+ [
+  "What is Input Authority?",
+  "input-authority"
+ ],
+ [
+  "What is a Proxy?",
+  "proxy"
+ ],
+ [
+  "What is Ping?",
+  "ping"
+ ],
+ [
+  "What is RTT (Round-Trip Time)?",
+  "rtt"
+ ],
+ [
+  "What is Bandwidth?",
+  "bandwidth"
+ ],
+ [
+  "What is a Packet?",
+  "packet"
+ ],
+ [
+  "What is Packet Loss?",
+  "packet-loss"
+ ],
+ [
+  "What is Jitter?",
+  "jitter"
+ ],
+ [
+  "Latency",
+  "latency"
+ ],
+ [
+  "Tick",
+  "tick"
+ ],
+ [
+  "Synchronization",
+  "synchronization"
+ ],
+ [
+  "Reconciliation",
+  "reconciliation"
+ ],
+ [
+  "What is a Client?",
+  "client"
+ ],
+ [
+  "What is a Server?",
+  "server"
+ ],
+ [
+  "What is a Host?",
+  "host"
+ ],
+ [
+  "What is Simulation?",
+  "simulation"
+ ],
+ [
+  "What is Tick Rate?",
+  "tick-rate"
+ ],
+ [
+  "What is FPS?",
+  "fps"
+ ],
+ [
+  "What is Game State?",
+  "game-state"
+ ],
+ [
+  "What is Snapshot?",
+  "snapshot"
+ ],
+ [
+  "What is Send Rate?",
+  "send-rate"
+ ],
+ [
+  "What is FixedUpdateNetwork()?",
+  "fixed-update-network"
+ ]
+]);
+
+export function photonDiagram(deck, front){
+ if(deck !== "Multiplayer Game Development::Photon Fusion 2") return null;
+ const id = diagrams.get(front.trim());
+ return id ? "photon-fusion-2/"+id+".svg" : null;
+}
