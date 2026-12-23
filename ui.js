@@ -123,6 +123,11 @@ function studyDeckPicker(){
  return field;
 }
 const imageProgress=(s,deck)=>deck===WORLD_MAP?photoProgress(s,COUNTRIES):s[deck.field]??emptyGeography();
+function addRatingTime(control,due,now){
+ const minutes=Math.max(1,Math.round((+new Date(due)-+now)/60000));
+ control.classList.add('rating');
+ control.append(el('small',minutes<60?minutes+' min':minutes<1440?Math.round(minutes/60)+' hr':Math.round(minutes/1440)+' d'));
+}
 function drawImageDeck(deck,mixed=null){
  view.classList.toggle('world-map-study',deck===WORLD_MAP||deck===BRAIN);
  const brain=deck===BRAIN, biology=deck===BIOLOGY;
@@ -174,7 +179,7 @@ function drawImageDeck(deck,mixed=null){
   actions.classList.add('country-actions');
   view.append(card,actions);
   card.classList.toggle('country-answer',imageShowing&&(!brain||Boolean(edit.title)));
-  if(!imageShowing){const controls=group(button('Show answer',()=>{imageShowing=c;dailyShowing=mixed;draw();view.querySelector('.country-grade button')?.focus({preventScroll:true});},true));actions.append(controls);if(map)actions.append(zoom);}
+  if(!imageShowing){const controls=group(button('Show answer',()=>{imageShowing=c;dailyShowing=mixed;draw();view.querySelector('.country-grade button')?.focus({preventScroll:true});},true));controls.classList.add('study-primary');actions.append(controls);}
   else{
    const gradeRow=group(...['again','hard','good','easy'].map((grade,i)=>button(['Again','Hard','Good','Easy'][i],async()=>{
     await transaction(s=>{
@@ -188,10 +193,14 @@ function drawImageDeck(deck,mixed=null){
     },'Review saved.');
     if(!imageShowing)draw();
    })));
-   gradeRow.classList.add('country-grade');actions.append(gradeRow);if(map)actions.append(zoom);
+   const now=new Date(), options=choices({schedule:progress.entries[c.id]?.schedule??null},now);
+   Array.from(gradeRow.children).forEach((control,i)=>addRatingTime(control,options[GRADES[i]].card.due,now));
+   gradeRow.classList.add('country-grade','study-ratings');actions.append(gradeRow);
   }
   const editButton=button('Edit card',()=>editStudyCard(deck,c,mixed));
-  editButton.className='edit-study-card';actions.append(editButton,laterButton(deck,c));
+  editButton.className='edit-study-card';
+  const tools=group(editButton,laterButton(deck,c));tools.classList.add('study-tools');actions.append(tools);
+  if(map){zoom.classList.add('study-zoom');actions.append(zoom);}
   const images=maps.map(frame=>frame.querySelector('img'));
   const imageStatus=el('p','Image unavailable. Reconnect and try again.');
   imageStatus.hidden=true;
@@ -555,7 +564,13 @@ function drawLaterCards(){
  }
  view.append(details);
 }
-function draw(){view.replaceChildren();view.classList.remove('world-map-study'); for(const b of document.querySelectorAll('[data-view]')){if(b.dataset.view===route)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');}if(!state)return;
+function draw(){
+ renderView();
+ if(route!=='study')return;
+ const card=view.querySelector(':scope > :is(.study-card,.country-card,.biology-card)');
+ if(card)while(view.firstElementChild!==card)view.append(view.firstElementChild);
+}
+function renderView(){view.replaceChildren();view.classList.remove('world-map-study'); for(const b of document.querySelectorAll('[data-view]')){if(b.dataset.view===route)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');}if(!state)return;
  if(route==='study'){
   if(selected!==DAILY)drawLaterCards();
   if(IMAGE_DECKS.includes(selected)){view.append(studyDeckPicker());drawImageDeck(selected);return;}
@@ -567,7 +582,7 @@ function draw(){view.replaceChildren();view.classList.remove('world-map-study');
   if(!daily)view.append(el('p',due.length+' due'));
   if(!c){view.append(el('p','No cards due in this deck.'));}else{
    const a=rich(showing?c.back:c.front,el('article'));a.className='study-card';a.append(...cardPictures(null,c,showing));view.append(a);
-   if(!showing)view.append(group(button('Show answer',()=>{showing=true;dailyShowing=daily?.next??null;draw();},true)));
+   if(!showing){const reveal=group(button('Show answer',()=>{showing=true;dailyShowing=daily?.next??null;draw();},true));reveal.classList.add('study-primary');view.append(reveal);}
    else{const options=choices(c);const ratings=group(...GRADES.map((grade,i)=>{
     const b=button(['Again','Hard','Good','Easy'][i],()=>transaction(s=>{
      const now=new Date(), next=applyReview(s,c.id,grade,now);

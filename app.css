@@ -123,3 +123,24 @@
  .country-actions{gap:.25rem}
  .daily-controls{padding:.5rem}
 }
+
+/* One card frame and one primary action slot across study decks. */
+#view > :is(.study-card,.country-card,.biology-card) {
+ height:clamp(12rem,42svh,24rem);
+ min-height:0;
+ overflow:auto;
+ overscroll-behavior-y:contain;
+}
+#view > .study-card {display:flex;flex-direction:column;align-items:stretch;justify-content:safe center}
+#view > .study-card p {margin-inline:auto}
+#view > .country-actions {display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem;position:static;padding:0;border:0;background:none;backdrop-filter:none}
+#view .study-primary,#view .study-ratings {margin:.5rem 0;padding:0;border:0;position:static;background:none;backdrop-filter:none;min-width:0}
+#view .study-primary button,#view .study-ratings button {height:3.55rem}
+#view .study-tools {margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#view .study-zoom {justify-self:center}
+@media (orientation:landscape) and (max-height:600px){
+ #view.world-map-study > .country-card {height:auto}
+ #view.world-map-study > .country-actions {grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:.35rem}
+ #view.world-map-study .study-primary,#view.world-map-study .study-ratings {margin:0}
+ #view.world-map-study .study-tools {display:flex;flex-wrap:nowrap}
+}
