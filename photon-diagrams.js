@@ -33,7 +33,13 @@ const diagrams = new Map([
  ["What is Interpolation Buffer?","interpolation-buffer"],
  ["What is Extrapolation?","extrapolation"],
  ["What is Linear Interpolation (Lerp)?","lerp"],
- ["What is Client-Side Prediction vs Extrapolation?","prediction-vs-extrapolation"]
+ ["What is Client-Side Prediction vs Extrapolation?","prediction-vs-extrapolation"],
+ ["What is Lag Compensation?","lag-compensation"],
+ ["What is Hitbox?","hitbox"],
+ ["What is Hitbox History?","hitbox-history"],
+ ["What is HitboxRoot?","hitbox-root"],
+ ["What is Lag-Compensated Raycast?","lag-compensated-raycast"],
+ ["What is Lag Compensation vs Resimulation?","lag-compensation-vs-resimulation"]
 ]);
 
 export function photonDiagram(deck, front){
