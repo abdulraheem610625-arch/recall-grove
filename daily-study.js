@@ -127,14 +127,17 @@ export function dailyQueue(state,decks,readProgress,now=new Date()){
  const count=available.reduce((sum,g)=>sum+g.review.length+g.fresh.length,0);
  return {daily,target,remaining,count,next:remaining?next:null,targets,completed:Object.fromEntries(completed)};
 }
+export function awardDailySticker(daily){
+ const days=daily.stickerDays??[];
+ if(daily.turns.length<cardsForMinutes(daily.minutes)||days.includes(daily.day))return daily;
+ return {...daily,stickerDays:[...days,daily.day]};
+}
 export function recordDaily(state,item,now){
  const daily=dailyProgress(state,now);
  const {key,kind,card}=item;
  const turn={key,kind,id:card.id,at:now.toISOString(),previous:daily.cursor[kind]??null};
  const turns=[...daily.turns,turn];
- const stickerDays=daily.stickerDays??[];
- const earned=turns.length>=cardsForMinutes(daily.minutes)&&!stickerDays.includes(daily.day);
- return {...state,dailyStudy:{...daily,cursor:{...daily.cursor,[kind]:key},turns,...(earned?{stickerDays:[...stickerDays,daily.day]}:{})}};
+ return {...state,dailyStudy:awardDailySticker({...daily,cursor:{...daily.cursor,[kind]:key},turns})};
 }
 export function undoDailyCount(state,now=new Date()){
  const daily=dailyProgress(state,now), turn=daily.turns.at(-1);

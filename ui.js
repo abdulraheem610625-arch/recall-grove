@@ -1,6 +1,6 @@
 import {LATER_OPTIONS,laterRemaining,savedForLater,setLater,countOtherCard,uncountOtherCard} from './later-study.js';
 import {prepareCardImage} from './card-edit.js';
-import {dailyProgress,dailyQueue,studyOverview,recordDaily,undoDailyCount,cardsForMinutes,MAX_MINUTES,adjustMixTarget} from './daily-study.js';
+import {dailyProgress,dailyQueue,studyOverview,recordDaily,undoDailyCount,cardsForMinutes,MAX_MINUTES,adjustMixTarget,awardDailySticker} from './daily-study.js';
 import DOMPurify from 'dompurify';
 import {photonDiagram} from './photon-diagrams.js';
 import {photonAnswer} from './photon-answers.js';
@@ -399,7 +399,7 @@ function drawDailyControls(){
    const minutes=Math.min(MAX_MINUTES,Math.max(1,progress.minutes+offset));
    if(minutes===progress.minutes)return null;
    if(daily.turns.length>=cardsForMinutes(minutes)){showing=false;imageShowing=false;dailyShowing=null;editPin=null;}
-   return {...s,dailyStudy:{...progress,minutes}};
+   return {...s,dailyStudy:awardDailySticker({...progress,minutes})};
   },'Daily time updated.');
  }
  const minus=button('−',()=>adjust(-1)), plus=button('+',()=>adjust(1));
