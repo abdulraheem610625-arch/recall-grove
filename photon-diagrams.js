@@ -74,7 +74,20 @@ const diagrams = new Map([
  ["What is await in C#?","await"],
  ["What is Hertz (Hz)?","hertz"],
  ["What is Tick vs Hz vs FPS vs Update() vs FixedUpdateNetwork() vs Network Update?","timing-comparison"],
- ["Why does each peer need its own NetworkRunner?","runner-per-peer"]
+ ["Why does each peer need its own NetworkRunner?","runner-per-peer"],
+ ["What is a Session?","session"],
+ ["What is a Photon Lobby?","photon-lobby"],
+ ["What is Matchmaking?","matchmaking"],
+ ["What is PlayerCount?","player-count"],
+ ["What is IsOpen?","is-open"],
+ ["What is IsVisible?","is-visible"],
+ ["What is EnableClientSessionCreation?","enable-client-session-creation"],
+ ["What is SessionInfo?","session-info"],
+ ["What is an Object Initializer?","object-initializer"],
+ ["What is RunnerEnableVisibility?","runner-enable-visibility"],
+ ["What is the NetworkRunner lifecycle?","network-runner-lifecycle"],
+ ["What is StartGameResult.Ok?","start-game-result-ok"],
+ ["What is ShutdownReason?","shutdown-reason"]
 ]);
 
 export function photonDiagram(deck, front){
