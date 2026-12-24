@@ -54,7 +54,27 @@ const diagrams = new Map([
  ["What is Interest Management?","interest-management"],
  ["What is Area of Interest (AOI)?","area-of-interest"],
  ["What is CCU (Concurrent Users)?","ccu"],
- ["What is Mono Cecil?","mono-cecil"]
+ ["What is Mono Cecil?","mono-cecil"],
+ ["What is NetworkRunner?","network-runner"],
+ ["What is NetworkManager?","network-manager"],
+ ["What is NetworkObject?","network-object"],
+ ["What is NetworkBehaviour?","network-behaviour"],
+ ["What is PlayerRef?","player-ref"],
+ ["What is Runner.ActivePlayers?","active-players"],
+ ["What is Runner.LocalPlayer?","local-player"],
+ ["What is Runner.IsRunning?","is-running"],
+ ["What is Runner.IsServer?","is-server"],
+ ["What is Runner.Tick?","runner-tick"],
+ ["What is Runner.DeltaTime?","runner-delta-time"],
+ ["What is StartGame()?","start-game"],
+ ["What is StartGameArgs?","start-game-args"],
+ ["What is StartGameResult?","start-game-result"],
+ ["What is GameMode?","game-mode"],
+ ["What is async in C#?","async"],
+ ["What is await in C#?","await"],
+ ["What is Hertz (Hz)?","hertz"],
+ ["What is Tick vs Hz vs FPS vs Update() vs FixedUpdateNetwork() vs Network Update?","timing-comparison"],
+ ["Why does each peer need its own NetworkRunner?","runner-per-peer"]
 ]);
 
 export function photonDiagram(deck, front){
