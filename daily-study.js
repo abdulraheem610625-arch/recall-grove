@@ -44,7 +44,7 @@ export function dailyProgress(state,now=new Date()){
  const sameDay=saved?.day===day;
  const history=[...(saved?.history??[])];
  if(!sameDay&&saved?.turns.length)history.push(summarizeTurns(saved.day,saved.turns));
- return {minutes:saved?.minutes??DEFAULT_MINUTES,day,turns:sameDay?saved.turns:[],cursor:saved?.cursor??{},history:history.slice(-7),...(saved?.targets&&Object.keys(saved.targets).length?{targets:saved.targets}:{})};
+ return {minutes:saved?.minutes??DEFAULT_MINUTES,day,turns:sameDay?saved.turns:[],cursor:saved?.cursor??{},history:history.slice(-7),...(saved?.targets&&Object.keys(saved.targets).length?{targets:saved.targets}:{}),...(saved?.stickerDays?.length?{stickerDays:saved.stickerDays}:{})};
 }
 function summarizeTurns(day,turns){
  return {day,total:turns.length,fresh:turns.filter(turn=>turn.kind==='fresh').length};
@@ -131,7 +131,10 @@ export function recordDaily(state,item,now){
  const daily=dailyProgress(state,now);
  const {key,kind,card}=item;
  const turn={key,kind,id:card.id,at:now.toISOString(),previous:daily.cursor[kind]??null};
- return {...state,dailyStudy:{...daily,cursor:{...daily.cursor,[kind]:key},turns:[...daily.turns,turn]}};
+ const turns=[...daily.turns,turn];
+ const stickerDays=daily.stickerDays??[];
+ const earned=turns.length>=cardsForMinutes(daily.minutes)&&!stickerDays.includes(daily.day);
+ return {...state,dailyStudy:{...daily,cursor:{...daily.cursor,[kind]:key},turns,...(earned?{stickerDays:[...stickerDays,daily.day]}:{})}};
 }
 export function undoDailyCount(state,now=new Date()){
  const daily=dailyProgress(state,now), turn=daily.turns.at(-1);

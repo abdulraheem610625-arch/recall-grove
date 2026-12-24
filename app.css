@@ -146,3 +146,13 @@
  #view.world-map-study .study-primary,#view.world-map-study .study-ratings {margin:0}
  #view.world-map-study .study-tools {display:flex;flex-wrap:nowrap}
 }
+
+.pony-intro{border-color:#c9badf;background:color-mix(in srgb,var(--paper) 92%,#e5caff);text-align:center}
+.pony-intro h2{margin:.25rem 0;color:var(--ink)}
+.pony-intro button{display:block;margin: .75rem auto 0}
+.pony-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,7.25rem),1fr));gap:.65rem}
+.pony-tile{display:grid;justify-items:center;gap:.25rem;padding:.55rem .35rem;background:var(--paper);border:1px solid var(--border);border-radius:.85rem;text-align:center}
+.pony-tile img{width:100%;max-width:10rem;height:auto;display:block}
+.pony-tile small{font-size:.7rem}
+.pony-locked{opacity:.72}
+.pony-reward{width:100%;border-color:#bca3dc;font-weight:700;background:#f0e3ff;color:#4c3269}

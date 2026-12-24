@@ -76,7 +76,8 @@ function restoreDaily(raw){
   Number.isInteger(day.total)&&day.total>0&&Number.isInteger(day.fresh)&&day.fresh>=0&&day.fresh<=day.total
  ).slice(-7).map(({day,total,fresh})=>({day,total,fresh})):[];
  const targets=record(raw.targets)?Object.fromEntries(Object.entries(raw.targets).filter(([key,value])=>typeof key==='string'&&Number.isInteger(value)&&value>=0).slice(0,500)):{};
- return {minutes:raw.minutes,day:typeof raw.day==='string'?raw.day:'',cursor,turns,history,...(Object.keys(targets).length?{targets}:{})};
+ const stickerDays=Array.isArray(raw.stickerDays)?[...new Set(raw.stickerDays.filter(day=>typeof day==='string'&&validDate(day)))]:[];
+ return {minutes:raw.minutes,day:typeof raw.day==='string'?raw.day:'',cursor,turns,history,...(Object.keys(targets).length?{targets}:{}),...(stickerDays.length?{stickerDays}:{})};
 }
 export function parseBackup(raw,clean) {
  const b=JSON.parse(raw); if(!record(b)||b.format!=='recall-rebuild' || b.version!==1) throw Error('Not a supported full backup. For the original Recall Grove, try its CSV export.');

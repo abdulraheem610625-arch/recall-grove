@@ -27,7 +27,8 @@ function scheduleSync(ms=500){clearTimeout(syncTimer);syncTimer=setTimeout(drain
 async function transaction(build,message,{queue=false,quiet=false}={}){
  if(busy)return false;busy=true;
  try{let next=await build(state);if(!next)return false;if(queue)next=enqueueNewCards(state,next);
- await save(next);state=next;if(!quiet){announce(typeof message==='function'?message():message??'Saved.');draw();}return true;
+ const stickerUnlocked=(next.dailyStudy?.stickerDays?.length??0)>(state.dailyStudy?.stickerDays?.length??0);
+ await save(next);state=next;if(!quiet){announce(stickerUnlocked?'Daily target complete! A new pony sticker is unlocked.':typeof message==='function'?message():message??'Saved.');draw();}return true;
  }catch(e){announce(e.message||'Something went wrong.');return false;}
  finally{busy=false;if(queue)scheduleSync();}
 }
@@ -388,6 +389,10 @@ function drawDailyControls(){
  if(plan.next&&dailyShowing)plan.next=dailyShowing;
  const {daily,target,count,remaining,next,targets,completed}=plan;
  const controls=el('section');controls.className='daily-controls';
+ if(daily.stickerDays?.includes(daily.day)){
+  const reward=button('🐴 Today’s pony unlocked',()=>{route='stickers';draw();});
+  reward.className='pony-reward';controls.append(reward);
+ }
  function adjust(offset){
   return transaction(s=>{
    const progress=dailyProgress(s);
@@ -583,6 +588,32 @@ function draw(){
  const card=view.querySelector(':scope > :is(.study-card,.country-card,.biology-card)');
  if(card)while(view.firstElementChild!==card)view.append(view.firstElementChild);
 }
+const ponyNames=['Peach','Bluebell','Mint','Lavender','Honey','Rose','Mocha','Cloud','Clover','Sunbeam','Berry','Sapphire'];
+const ponyCoats=['#ffd5b8','#c7e7ff','#c8f0d5','#dfcef6','#ffe6a3','#f9c4db','#d9bfa5','#f2f3f6','#d4e8a8','#ffcf9d','#f2b9cf','#b8d1f9'];
+const ponyManes=['#d66a7f','#5379be','#248b85','#7653a9','#b87937','#b64276','#684b42','#6b88a2','#698a41','#da8b43','#8c4f95','#4d64b0'];
+function ponySticker(index,locked){
+ const coat=locked?'#b6bec7':ponyCoats[index%ponyCoats.length];
+ const mane=locked?'#919da9':ponyManes[(index+Math.floor(index/12))%ponyManes.length];
+ const palette=locked?'#cbd2d9':ponyCoats[(index+4)%ponyCoats.length];
+ const accent=locked?'#e1e4e8':(['#ffd260','#e7a8df','#9edfc5','#f7b7a2'][Math.floor(index/12)%4]);
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160"><rect x="10" y="10" width="140" height="140" rx="28" fill="'+palette+'" opacity=".42"/><circle cx="80" cy="80" r="58" fill="#fff" opacity=".72"/><g stroke="#fff" stroke-width="5" stroke-linejoin="round"><path d="M112 91 Q146 73 143 104 Q134 124 111 117Z" fill="'+mane+'"/><path d="M45 94 Q62 70 107 81 Q126 90 114 115 L112 135 H98 L94 116 H69 L64 135 H50 L52 115 Q37 110 45 94Z" fill="'+coat+'"/><path d="M65 88 Q43 87 38 66 Q37 46 51 37 L48 20 Q65 17 74 37 Q87 32 97 45 L109 64 Q116 80 99 87Z" fill="'+coat+'"/><path d="M45 40 Q52 25 72 32 Q95 23 102 48 Q90 57 77 49 Q70 68 53 74 Q38 65 45 40Z" fill="'+mane+'"/></g><ellipse cx="88" cy="62" rx="5.5" ry="8" fill="#253347"/><circle cx="90" cy="59" r="2" fill="#fff"/><circle cx="98" cy="76" r="4" fill="#d67f89"/><path d="M96 83 Q102 85 107 80" fill="none" stroke="#81555c" stroke-width="1.7" stroke-linecap="round"/><path d="M91 92 L94 98 L101 99 L96 104 L97 111 L91 108 L85 111 L86 104 L81 99 L88 98Z" fill="'+accent+'" stroke="#fff" stroke-width="1.5"/><path d="M25 22 L28 30 L36 33 L28 36 L25 44 L22 36 L14 33 L22 30Z M135 34 L138 40 L144 43 L138 46 L135 52 L132 46 L126 43 L132 40Z" fill="'+accent+'"/></svg>';
+ const image=el('img');image.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);image.alt=locked?'Locked pony sticker':'Pony sticker';return image;
+}
+function drawPonyStickers(){
+ heading('Pony stickers');
+ const daily=dailyProgress(state),days=daily.stickerDays??[],today=days.includes(daily.day),target=cardsForMinutes(daily.minutes);
+ const intro=el('article');intro.className='pony-intro';
+ intro.append(el('h2',days.length+' stickers collected'),el('p',today?'You earned today’s pony! Come back tomorrow for the next one.':'Complete your Daily Mix target to unlock a pony sticker. One new pony each day.'),el('small',daily.turns.length+' / '+target+' reviews today'),button('Go to Daily Mix',()=>{route='study';selected=DAILY;showing=false;imageShowing=false;dailyShowing=null;draw();},true));view.append(intro);
+ const grid=el('div');grid.className='pony-grid';
+ const count=Math.max(12,Math.ceil((days.length+1)/12)*12);
+ for(let i=0;i<count;i++){
+  const locked=i>=days.length,tile=el('div');tile.className='pony-tile'+(locked?' pony-locked':'');
+  tile.append(ponySticker(i,locked),el('strong',locked?'🔒 Locked':ponyNames[i%ponyNames.length]),el('small',locked?'Day '+(i+1):days[i]));
+  grid.append(tile);
+ }
+ view.append(grid);
+}
+
 function renderView(){view.replaceChildren();view.classList.remove('world-map-study'); for(const b of document.querySelectorAll('[data-view]')){if(b.dataset.view===route)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');}if(!state)return;
  if(route==='study'){
   if(selected!==DAILY)drawLaterCards();
@@ -608,6 +639,7 @@ function renderView(){view.replaceChildren();view.classList.remove('world-map-st
   if(!daily&&state.reviews.length)view.append(button('Undo last review',()=>{showing=false;return transaction(undoReview,'Last review undone.');}));
   const today=new Date().toDateString();if(!daily)view.append(el('p',state.reviews.filter(r=>new Date(r.at).toDateString()===today).length+' reviews today'));
   if(daily){view.append(daily.controls);heading('Study');view.append(studyDeckPicker());}
+ }else if(route==='stickers'){drawPonyStickers();
  }else if(route==='cards'){
   heading('Cards');
   view.append(drawStudyOverview());
