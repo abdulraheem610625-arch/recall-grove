@@ -8,8 +8,9 @@ export function studyImage(path,alt,lazy=false) {
  const base=import.meta.env.BASE_URL;
  if(path.startsWith('data:'))img.src=path;
  else if(path.endsWith('.webp')){
-  img.dataset.full=base+path;
-  img.src=base+'image-previews/'+(lazy?'thumb/':'study/')+path;
+  const version=path.startsWith('world-maps/')?'?locators=1':'';
+  img.dataset.full=base+path+version;
+  img.src=base+'image-previews/'+(lazy?'thumb/':'study/')+path+version;
  }else img.src=base+path;
  frame.append(img);
  return frame;
