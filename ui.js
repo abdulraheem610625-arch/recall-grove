@@ -187,9 +187,10 @@ function drawImageDeck(deck,mixed=null){
    const gradeRow=group(...['again','hard','good','easy'].map((grade,i)=>button(['Again','Hard','Good','Easy'][i],async()=>{
     await transaction(s=>{
      const current=readProgress(s);
-     if(c.tier>current.unlocked){imageShowing=false;return null;}
+     const allowRanked=Boolean(mixed)&&deck===WORLD_MAP;
+     if(c.tier>current.unlocked&&!allowRanked){imageShowing=false;return null;}
      const now=new Date(), schedule=JSON.parse(JSON.stringify(choices({schedule:current.entries[c.id]?.schedule??null},now)[GRADES[i]].card));
-     const updated=saveCountryReview(current,cards,c,grade,schedule,now);
+     const updated=saveCountryReview(current,cards,c,grade,schedule,now,{allowRanked});
      imageShowing=false;dailyShowing=null;editPin=null;
      const next=countOtherCard({...s,[field]:updated},cardEditKey(deck,c),now);
      return mixed?recordDaily(next,mixed,now):next;
@@ -388,7 +389,7 @@ let allocationOpen=false;
 function drawDailyControls(){
  const plan=dailyQueue(state,IMAGE_DECKS,imageProgress);
  if(plan.next&&dailyShowing)plan.next=dailyShowing;
- const {daily,target,count,remaining,next,targets,completed,capacity}=plan;
+ const {daily,target,count,remaining,next,targets,completed,capacity,due,fresh}=plan;
  const controls=el('section');controls.className='daily-controls';
  if(daily.stickerDays?.includes(daily.day)){
   const reward=button('🐴 Today’s pony unlocked',()=>{route='stickers';draw();});
@@ -413,7 +414,7 @@ function drawDailyControls(){
  allocation.open=allocationOpen;
  allocation.addEventListener('toggle',()=>{if(allocation.isConnected)allocationOpen=allocation.open;});
  allocation.append(el('summary',(daily.targetMode==='manual'?'Custom':'Automatic')+' deck balance · '+Object.values(targets).reduce((sum,n)=>sum+n,0)+' / '+target+' planned'));
- allocation.append(el('p','Due reviews come first. Remaining places go to unseen, available cards. Numbers update as you review.'));
+ allocation.append(el('p','Automatic balance aims for 60% new cards and 40% due reviews. Extra places are shared according to availability. Increase a deck to study upcoming reviews if needed.'));
  if(daily.targetMode==='manual')allocation.append(button('Reset to automatic',()=>transaction(s=>{
   const {targets:oldTargets,targetMode,...progress}=dailyProgress(s);
   return {...s,dailyStudy:progress};
@@ -423,16 +424,17 @@ function drawDailyControls(){
   const builtin=IMAGE_DECKS.find(deck=>deck.field===key),name=builtin?.label??key.replace(/^text:/,'').replaceAll('::',' / ');
   const row=el('div');row.className='daily-allocation-row';
   const labelNode=el('span',name);labelNode.className='daily-allocation-name';
+  labelNode.append(el('small',(due[key]??0)+' due · '+(fresh[key]??0)+' unseen'));
   const minusDeck=button('−',()=>transaction(s=>adjustMixTarget(s,IMAGE_DECKS,imageProgress,key,-1),'Daily deck balance updated.'));
   const countNode=el('strong',(completed[key]??0)+' / '+value);countNode.className='daily-allocation-count';
   const plusDeck=button('+',()=>transaction(s=>adjustMixTarget(s,IMAGE_DECKS,imageProgress,key,1),'Daily deck balance updated.'));
   minusDeck.setAttribute('aria-label','Decrease '+name+' daily cards');plusDeck.setAttribute('aria-label','Increase '+name+' daily cards');
   minusDeck.disabled=value<=(completed[key]??0)||!Object.keys(targets).some(other=>other!==key&&targets[other]<capacity[other]);
-  plusDeck.disabled=value>=capacity[key]||!Object.keys(targets).some(other=>other!==key&&targets[other]>(completed[other]??0));
+  plusDeck.disabled=value>=capacity[key]||(Object.values(targets).reduce((sum,n)=>sum+n,0)>=target&&!Object.keys(targets).some(other=>other!==key&&targets[other]>(completed[other]??0)));
   row.append(labelNode,minusDeck,countNode,plusDeck);list.append(row);
  }
  allocation.append(list);controls.append(allocation);
- if(next)controls.append(el('p',next.deck?.label??next.card.deck));
+ if(next)controls.append(el('p',(next.deck?.label??next.card.deck)+(next.early?' · Upcoming review brought forward':'')));
  else controls.append(el('p',remaining?'No cards available right now.':'Daily session complete.'));
  const turn=daily.turns.at(-1);
  if(turn){

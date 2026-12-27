@@ -30,8 +30,8 @@ export function nextCountryReview(progress,countries){
  const times=countries.filter(c=>c.tier<=progress.unlocked).map(c=>Date.parse(progress.entries[c.id]?.schedule?.due)).filter(Number.isFinite);
  return times.length?new Date(Math.min(...times)):null;
 }
-export function saveCountryReview(progress,countries,country,grade,schedule,now=new Date()){
- if(!countries.some(c=>c.id===country.id&&c.tier===country.tier)||country.tier>progress.unlocked||!['again','hard','good','easy'].includes(grade))throw Error('Country is not available for study.');
+export function saveCountryReview(progress,countries,country,grade,schedule,now=new Date(),{allowRanked=false}={}){
+ if(!countries.some(c=>c.id===country.id&&c.tier===country.tier)||(!allowRanked&&country.tier>progress.unlocked)||!['again','hard','good','easy'].includes(grade))throw Error('Country is not available for study.');
  const previous=progress.entries[country.id], success=grade==='good'||grade==='easy';
  const firstSuccess=grade==='again'?null:previous?.firstSuccess??(success?now.toISOString():null);
  const learned=grade!=='again'&&(Boolean(previous?.learned)||(success&&firstSuccess!==null&&+now-Date.parse(firstSuccess)>=DAY));

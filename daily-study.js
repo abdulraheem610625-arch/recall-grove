@@ -1,5 +1,4 @@
 import {savedForLater} from './later-study.js';
-import {dueCards} from './core.js';
 
 export const DEFAULT_MINUTES=5;
 export const MAX_MINUTES=120;
@@ -26,24 +25,36 @@ function distribute(total,keys,capacity,weights=capacity){
  }
  return result;
 }
+// Reserve 60% of the daily budget for learning new content, when available.
+// Reviews still keep at least 40%, and unused places flow to the other category.
 function automaticTargets(keys,groups,daily,target,completed){
  const remaining=Math.max(0,target-daily.turns.length);
  const review=Object.fromEntries(keys.map(key=>[key,groups.get(key)?.review.length??0]));
  const fresh=Object.fromEntries(keys.map(key=>[key,groups.get(key)?.fresh.length??0]));
- const capacity=Object.fromEntries(keys.map(key=>[key,review[key]+fresh[key]]));
- let allocation;
+ const future=Object.fromEntries(keys.map(key=>[key,groups.get(key)?.future.length??0]));
+ const capacity=Object.fromEntries(keys.map(key=>[key,review[key]+fresh[key]+future[key]]));
+ let allocation, scheduled, newCards;
  if(daily.targetMode==='manual'){
   const desired=Object.fromEntries(keys.map(key=>[key,Math.max(0,(daily.targets?.[key]??0)-(completed.get(key)??0))]));
-  allocation=distribute(remaining,keys,capacity,desired);
+  // Only pull a future review if a manually requested deck needs more cards.
+  const usable=Object.fromEntries(keys.map(key=>[key,review[key]+fresh[key]+Math.min(future[key],Math.max(0,desired[key]-review[key]-fresh[key]))]));
+  allocation=distribute(remaining,keys,usable,desired);
  }else{
-  const scheduled=distribute(remaining,keys,review);
-  const left=remaining-Object.values(scheduled).reduce((sum,n)=>sum+n,0);
-  const newCards=distribute(left,keys,fresh);
+  const reviewDone=daily.turns.filter(turn=>turn.kind==='review').length;
+  const reserve=Math.min(remaining,Math.max(0,Math.round(target*0.4)-reviewDone));
+  scheduled=distribute(reserve,keys,review);
+  const firstReviews=Object.values(scheduled).reduce((sum,n)=>sum+n,0);
+  newCards=distribute(remaining-firstReviews,keys,fresh);
+  const left=remaining-firstReviews-Object.values(newCards).reduce((sum,n)=>sum+n,0);
+  const extra=distribute(left,keys,Object.fromEntries(keys.map(key=>[key,review[key]-scheduled[key]])));
+  for(const key of keys)scheduled[key]+=extra[key];
   allocation=Object.fromEntries(keys.map(key=>[key,scheduled[key]+newCards[key]]));
  }
  return {
+  allocation,scheduled,newCards,
   targets:Object.fromEntries(keys.map(key=>[key,(completed.get(key)??0)+allocation[key]])),
-  capacity:Object.fromEntries(keys.map(key=>[key,(completed.get(key)??0)+capacity[key]]))
+  capacity:Object.fromEntries(keys.map(key=>[key,(completed.get(key)??0)+capacity[key]])),
+  due:review,fresh,future
  };
 }
 export function adjustMixTarget(state,decks,readProgress,key,offset,now=new Date()){
@@ -53,6 +64,10 @@ export function adjustMixTarget(state,decks,readProgress,key,offset,now=new Date
  for(let i=0;i<Math.abs(offset);i++){
   if(offset>0){
    if(next[key]>=capacity[key])break;
+   if(Object.values(next).reduce((sum,n)=>sum+n,0)<cardsForMinutes(daily.minutes)){
+    next[key]++;
+    continue;
+   }
    const donor=keys.filter(other=>other!==key&&next[other]>(completed[other]??0)).sort((a,b)=>next[b]-next[a])[0];
    if(!donor)break;
    next[donor]--;next[key]++;
@@ -71,7 +86,7 @@ export function dailyProgress(state,now=new Date()){
  const sameDay=saved?.day===day;
  const history=[...(saved?.history??[])];
  if(!sameDay&&saved?.turns.length)history.push(summarizeTurns(saved.day,saved.turns));
- return {minutes:saved?.minutes??DEFAULT_MINUTES,day,turns:sameDay?saved.turns:[],cursor:saved?.cursor??{},history:history.slice(-7),...(saved?.targetMode==='manual'&&saved?.targets?{targetMode:'manual',targets:saved.targets}:{}),...(saved?.stickerDays?.length?{stickerDays:saved.stickerDays}:{})};
+ return {minutes:saved?.minutes??DEFAULT_MINUTES,day,turns:sameDay?saved.turns:[],cursor:saved?.cursor??{},history:history.slice(-7),...(sameDay&&saved?.targetMode==='manual'&&saved?.targets?{targetMode:'manual',targets:saved.targets}:{}),...(saved?.stickerDays?.length?{stickerDays:saved.stickerDays}:{})};
 }
 function summarizeTurns(day,turns){
  return {day,total:turns.length,fresh:turns.filter(turn=>turn.kind==='fresh').length};
@@ -117,43 +132,49 @@ export function studyOverview(state,decks,readProgress,daily){
 }
 
 export function dailyQueue(state,decks,readProgress,now=new Date()){
+ const daily=dailyProgress(state,now);
  const groups=new Map();
- for(const card of dueCards(state,now)){
-  const key='text:'+card.deck;
-  if(!groups.has(key))groups.set(key,{key,review:[],fresh:[]});
-  groups.get(key)[card.schedule?'review':'fresh'].push({key,card});
+ const ensure=key=>{if(!groups.has(key))groups.set(key,{key,review:[],fresh:[],future:[]});return groups.get(key);};
+ const reviewedToday=new Set(daily.turns.map(turn=>turn.key+':'+turn.id));
+ const alreadyReviewed=(key,id,schedule)=>reviewedToday.has(key+':'+id)||
+  (schedule.last_review&&new Date(schedule.last_review).toDateString()===daily.day);
+ for(const card of state.cards){
+  if(card.suspended||savedForLater(state,'text:'+card.id)||(card.buriedUntil&&card.buriedUntil>now.toISOString()))continue;
+  const key='text:'+card.deck,group=ensure(key);
+  if(!card.schedule)group.fresh.push({key,card});
+  else if(Date.parse(card.schedule.due)<=+now)group.review.push({key,card,due:card.schedule.due});
+  else if(!alreadyReviewed(key,card.id,card.schedule))group.future.push({key,card,due:card.schedule.due});
  }
  for(const deck of decks){
-  const key=deck.field, progress=readProgress(state,deck);
-  const group={key,review:[],fresh:[]};
-  const cards=deck.cards.filter(c=>c.tier<=progress.unlocked&&!savedForLater(state,deck.field+':'+c.id));
-
+  const key=deck.field,progress=readProgress(state,deck),group=ensure(key);
+  // Daily Mix introduces unseen countries in rank order across tiers;
+  // the dedicated World Map study screen keeps its original tier progression.
+  const allowRanked=key==='geographyPhotos';
+  const cards=deck.cards.filter(c=>(allowRanked||c.tier<=progress.unlocked)&&!savedForLater(state,key+':'+c.id));
   for(const card of cards){
-    const entry=progress.entries[card.id];
-    if(!entry)group.fresh.push({key,deck,card});
-    else if(Date.parse(entry.schedule.due)<=+now)group.review.push({key,deck,card,due:entry.schedule.due});
-   }
-  group.review.sort((a,b)=>Date.parse(a.due)-Date.parse(b.due));
-  groups.set(key,group);
+   const entry=progress.entries[card.id];
+   if(!entry)group.fresh.push({key,deck,card});
+   else if(Date.parse(entry.schedule.due)<=+now)group.review.push({key,deck,card,due:entry.schedule.due});
+   else if(!alreadyReviewed(key,card.id,entry.schedule))group.future.push({key,deck,card,due:entry.schedule.due});
+  }
  }
- const daily=dailyProgress(state,now);
- const target=cardsForMinutes(daily.minutes);
- const remaining=Math.max(0,target-daily.turns.length);
- const available=[...groups.values()];
- const order=[...new Set([...state.decks.map(d=>'text:'+d),...groups.keys()])];
- let next=null;
+ for(const group of groups.values())for(const kind of ['review','future'])group[kind].sort((a,b)=>Date.parse(a.due)-Date.parse(b.due));
+ const target=cardsForMinutes(daily.minutes),remaining=Math.max(0,target-daily.turns.length);
+ const order=[...new Set([...state.decks.map(d=>'text:'+d),...decks.map(d=>d.field),...groups.keys()])];
  const completed=new Map();for(const turn of daily.turns)completed.set(turn.key,(completed.get(turn.key)||0)+1);
- const {targets,capacity}=automaticTargets(order,groups,daily,target,completed);
- for(const kind of ['review','fresh']){
-  const last=order.indexOf(daily.cursor[kind]);
+ const plan=automaticTargets(order,groups,daily,target,completed);
+ let next=null;
+ for(const kind of ['review','fresh','future']){
+  if(kind==='future'&&daily.targetMode!=='manual')continue;
+  const last=order.indexOf(daily.cursor[kind==='future'?'review':kind]);
   const distance=key=>{const index=order.indexOf(key);return (index-last+order.length)%order.length||order.length;};
-  const candidates=order.map(key=>groups.get(key)).filter(group=>group?.[kind].length)
-   .sort((a,b)=>((targets[b.key]??0)-(completed.get(b.key)??0))-((targets[a.key]??0)-(completed.get(a.key)??0))||distance(a.key)-distance(b.key));
-  if(candidates.length)next={...candidates[0][kind][0],kind};
-  if(next)break;
+  const quota=key=>daily.targetMode==='manual'?plan.allocation[key]:kind==='review'?plan.scheduled[key]:plan.newCards[key];
+  const candidates=order.map(key=>groups.get(key)).filter(group=>group?.[kind].length&&quota(group.key)>0)
+   .sort((a,b)=>quota(b.key)-quota(a.key)||distance(a.key)-distance(b.key));
+  if(candidates.length){next={...candidates[0][kind][0],kind:kind==='future'?'review':kind,...(kind==='future'?{early:true}:{})};break;}
  }
- const count=available.reduce((sum,g)=>sum+g.review.length+g.fresh.length,0);
- return {daily,target,remaining,count,next:remaining?next:null,targets,capacity,completed:Object.fromEntries(completed)};
+ const count=Object.values(plan.allocation).reduce((sum,n)=>sum+n,0);
+ return {daily,target,remaining,count,next:remaining?next:null,targets:plan.targets,capacity:plan.capacity,completed:Object.fromEntries(completed),due:plan.due,fresh:plan.fresh,future:plan.future};
 }
 export function awardDailySticker(daily){
  const days=daily.stickerDays??[];

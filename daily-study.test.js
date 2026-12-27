@@ -39,6 +39,34 @@ test('the daily target is retained when fewer cards are currently eligible',()=>
  assert.equal(Object.values(plan.targets).reduce((sum,n)=>sum+n,0),2);
  assert.equal(plan.count,2);
 });
+test('automatic mix reserves new-card places and includes unseen ranked World Map countries',()=>{
+ const world={field:'geographyPhotos',cards:Array.from({length:195},(_,i)=>({id:String(i),tier:i<30?1:2}))};
+ const biology={field:'biology',cards:Array.from({length:53},(_,i)=>({id:String(i),tier:1}))};
+ const seen=(count,due)=>Object.fromEntries(Array.from({length:count},(_,i)=>[String(i),{schedule:{due:due.toISOString()}}]));
+ const state={...blank(),decks:['Vocabulary'],cards:Array.from({length:60},(_,i)=>text(String(i),{schedule:{due:date.toISOString()}})),
+ geographyPhotos:{unlocked:1,entries:seen(20,nextDate)},biology:{unlocked:1,entries:{...seen(53,nextDate),...seen(26,date)}},
+ dailyStudy:{...dailyProgress({},date),minutes:30}};
+ const plan=dailyQueue(state,[world,biology],read,date);
+ assert.equal(plan.target,120);
+ assert.equal(plan.fresh.geographyPhotos,175);
+ assert.equal(plan.due.biology,26);
+ assert.equal(plan.targets.geographyPhotos,72);
+ assert(plan.targets.biology<26);
+ assert.equal(Object.values(plan.targets).reduce((sum,n)=>sum+n,0),120);
+});
+test('manual increase can use tomorrow’s reviews without changing their dates until reviewed',()=>{
+ const state={...blank(),decks:['Vocabulary'],cards:[text('tomorrow',{schedule:{due:nextDate.toISOString()}})],
+ dailyStudy:{...dailyProgress({},date),minutes:1}};
+ const initial=queue(state);
+ assert.equal(initial.targets['text:Vocabulary'],0);
+ assert.equal(initial.capacity['text:Vocabulary'],1);
+ const custom=adjustMixTarget(state,decks,read,'text:Vocabulary',1,date);
+ const plan=queue(custom);
+ assert.equal(plan.targets['text:Vocabulary'],1);
+ assert.equal(Object.values(plan.targets).reduce((sum,n)=>sum+n,0),3);
+ assert.equal(custom.cards[0].schedule.due,nextDate.toISOString());
+ assert.equal(dailyProgress(custom,nextDate).targetMode,undefined);
+});
 
 test('daily budget estimates four cards per minute and resets on the local study day',()=>{
  assert.deepEqual([1,5,20].map(cardsForMinutes),[4,20,80]);
