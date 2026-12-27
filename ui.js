@@ -384,10 +384,11 @@ function drawStudyOverview(){
  panel.append(table,el('small',note+extra));
  return panel;
 }
+let allocationOpen=false;
 function drawDailyControls(){
  const plan=dailyQueue(state,IMAGE_DECKS,imageProgress);
  if(plan.next&&dailyShowing)plan.next=dailyShowing;
- const {daily,target,count,remaining,next,targets,completed}=plan;
+ const {daily,target,count,remaining,next,targets,completed,capacity}=plan;
  const controls=el('section');controls.className='daily-controls';
  if(daily.stickerDays?.includes(daily.day)){
   const reward=button('🐴 Today’s pony unlocked',()=>{route='stickers';draw();});
@@ -409,18 +410,25 @@ function drawDailyControls(){
  controls.append(group(minus,el('strong',daily.minutes+' min / day'),plus));
  controls.append(el('p',daily.turns.length+' / '+target+' done · '+Math.min(count,remaining)+' available in this session'));
  const allocation=el('details');allocation.className='daily-allocation';
- allocation.append(el('summary','Choose deck balance · '+Object.keys(targets).length+' decks'));
- const note=el('p','Each + card moves one place from another deck; the daily total stays the same.');allocation.append(note);
+ allocation.open=allocationOpen;
+ allocation.addEventListener('toggle',()=>{if(allocation.isConnected)allocationOpen=allocation.open;});
+ allocation.append(el('summary',(daily.targetMode==='manual'?'Custom':'Automatic')+' deck balance · '+Object.values(targets).reduce((sum,n)=>sum+n,0)+' / '+target+' planned'));
+ allocation.append(el('p','Due reviews come first. Remaining places go to unseen, available cards. Numbers update as you review.'));
+ if(daily.targetMode==='manual')allocation.append(button('Reset to automatic',()=>transaction(s=>{
+  const {targets:oldTargets,targetMode,...progress}=dailyProgress(s);
+  return {...s,dailyStudy:progress};
+ },'Automatic deck balance restored.')));
  const list=el('div');list.className='daily-allocation-list';
  for(const [key,value] of Object.entries(targets)){
   const builtin=IMAGE_DECKS.find(deck=>deck.field===key),name=builtin?.label??key.replace(/^text:/,'').replaceAll('::',' / ');
   const row=el('div');row.className='daily-allocation-row';
   const labelNode=el('span',name);labelNode.className='daily-allocation-name';
-  const minusDeck=button('−',()=>transaction(s=>adjustMixTarget(s,IMAGE_DECKS,key,-1),'Daily deck balance updated.'));
+  const minusDeck=button('−',()=>transaction(s=>adjustMixTarget(s,IMAGE_DECKS,imageProgress,key,-1),'Daily deck balance updated.'));
   const countNode=el('strong',(completed[key]??0)+' / '+value);countNode.className='daily-allocation-count';
-  const plusDeck=button('+',()=>transaction(s=>adjustMixTarget(s,IMAGE_DECKS,key,1),'Daily deck balance updated.'));
+  const plusDeck=button('+',()=>transaction(s=>adjustMixTarget(s,IMAGE_DECKS,imageProgress,key,1),'Daily deck balance updated.'));
   minusDeck.setAttribute('aria-label','Decrease '+name+' daily cards');plusDeck.setAttribute('aria-label','Increase '+name+' daily cards');
-  minusDeck.disabled=value===0;plusDeck.disabled=Object.entries(targets).filter(([other,n])=>other!==key&&n>0).length===0;
+  minusDeck.disabled=value<=(completed[key]??0)||!Object.keys(targets).some(other=>other!==key&&targets[other]<capacity[other]);
+  plusDeck.disabled=value>=capacity[key]||!Object.keys(targets).some(other=>other!==key&&targets[other]>(completed[other]??0));
   row.append(labelNode,minusDeck,countNode,plusDeck);list.append(row);
  }
  allocation.append(list);controls.append(allocation);

@@ -4,39 +4,66 @@ import {dueCards} from './core.js';
 export const DEFAULT_MINUTES=5;
 export const MAX_MINUTES=120;
 export const cardsForMinutes=minutes=>Math.floor(minutes*60/15);
-function distribute(total,keys,weights={}){
- if(!keys.length)return {};
- const values=keys.map(key=>Math.max(0,Number(weights[key])||0));
- const hasWeights=values.some(Boolean),sum=hasWeights?values.reduce((a,b)=>a+b,0):keys.length;
- const raw=keys.map((key,i)=>total*(hasWeights?values[i]:1)/sum);
- const result=Object.fromEntries(keys.map((key,i)=>[key,Math.floor(raw[i])]));
- let left=total-Object.values(result).reduce((a,b)=>a+b,0);
- [...keys].map((key,i)=>({key,fraction:raw[i]-Math.floor(raw[i]),i})).sort((a,b)=>b.fraction-a.fraction||a.i-b.i).slice(0,left).forEach(({key})=>result[key]++);
+// Allocate only work that can actually be reviewed, using largest remainders.
+function distribute(total,keys,capacity,weights=capacity){
+ const result=Object.fromEntries(keys.map(key=>[key,0]));
+ let remaining=Math.min(total,keys.reduce((sum,key)=>sum+(capacity[key]??0),0));
+ while(remaining>0){
+  const active=keys.filter(key=>result[key]<(capacity[key]??0));
+  if(!active.length)break;
+  const weight=key=>Math.max(0,weights[key]??0);
+  const sum=active.reduce((n,key)=>n+weight(key),0);
+  const shares=active.map((key,index)=>{
+   const raw=remaining*(sum?weight(key)/sum:1/active.length);
+   return {key,index,whole:Math.min(Math.floor(raw),capacity[key]-result[key]),fraction:raw-Math.floor(raw)};
+  });
+  for(const share of shares){result[share.key]+=share.whole;remaining-=share.whole;}
+  if(!remaining)break;
+  for(const {key} of shares.sort((a,b)=>b.fraction-a.fraction||a.index-b.index)){
+   if(!remaining)break;
+   if(result[key]<capacity[key]){result[key]++;remaining--;}
+  }
+ }
  return result;
 }
-export function mixTargets(state,decks,total=cardsForMinutes(dailyProgress(state).minutes)){
- const keys=[...state.decks.map(key=>'text:'+key),...decks.map(deck=>deck.field)],saved=state.dailyStudy?.targets??{};
- const values=Object.fromEntries(keys.map(key=>[key,Math.max(0,Number(saved[key])||0)]));
- const savedTotal=Object.values(values).reduce((sum,value)=>sum+value,0);
- if(savedTotal===total&&keys.every(key=>Number.isInteger(saved[key])&&saved[key]>=0))return values;
- for(const key of keys)if(!Number.isFinite(Number(saved[key])))values[key]=1;
- return distribute(total,keys,values);
-}
-export function adjustMixTarget(state,decks,key,offset,now=new Date()){
- const daily=dailyProgress(state,now),total=cardsForMinutes(daily.minutes),keys=[...state.decks.map(name=>'text:'+name),...decks.map(deck=>deck.field)];
- if(!keys.includes(key)||!offset)return state;
- const next=mixTargets(state,decks,total);
- if(offset>0){
-  for(let i=0;i<offset;i++){
-   const donor=keys.filter(other=>other!==key&&next[other]>0).sort((a,b)=>next[b]-next[a]||a.localeCompare(b))[0];
-   if(!donor)return state;
-   next[donor]--;next[key]++;
-  }
+function automaticTargets(keys,groups,daily,target,completed){
+ const remaining=Math.max(0,target-daily.turns.length);
+ const review=Object.fromEntries(keys.map(key=>[key,groups.get(key)?.review.length??0]));
+ const fresh=Object.fromEntries(keys.map(key=>[key,groups.get(key)?.fresh.length??0]));
+ const capacity=Object.fromEntries(keys.map(key=>[key,review[key]+fresh[key]]));
+ let allocation;
+ if(daily.targetMode==='manual'){
+  const desired=Object.fromEntries(keys.map(key=>[key,Math.max(0,(daily.targets?.[key]??0)-(completed.get(key)??0))]));
+  allocation=distribute(remaining,keys,capacity,desired);
  }else{
-  const take=Math.min(-offset,next[key]);next[key]-=take;
-  for(let i=0;i<take;i++){const receiver=keys.filter(other=>other!==key).sort((a,b)=>next[a]-next[b]||a.localeCompare(b))[0];if(receiver)next[receiver]++;}
+  const scheduled=distribute(remaining,keys,review);
+  const left=remaining-Object.values(scheduled).reduce((sum,n)=>sum+n,0);
+  const newCards=distribute(left,keys,fresh);
+  allocation=Object.fromEntries(keys.map(key=>[key,scheduled[key]+newCards[key]]));
  }
- return {...state,dailyStudy:{...daily,targets:next}};
+ return {
+  targets:Object.fromEntries(keys.map(key=>[key,(completed.get(key)??0)+allocation[key]])),
+  capacity:Object.fromEntries(keys.map(key=>[key,(completed.get(key)??0)+capacity[key]]))
+ };
+}
+export function adjustMixTarget(state,decks,readProgress,key,offset,now=new Date()){
+ const {daily,targets,completed,capacity}=dailyQueue(state,decks,readProgress,now);
+ const keys=Object.keys(targets),next={...targets};
+ if(!keys.includes(key)||!offset)return state;
+ for(let i=0;i<Math.abs(offset);i++){
+  if(offset>0){
+   if(next[key]>=capacity[key])break;
+   const donor=keys.filter(other=>other!==key&&next[other]>(completed[other]??0)).sort((a,b)=>next[b]-next[a])[0];
+   if(!donor)break;
+   next[donor]--;next[key]++;
+  }else{
+   if(next[key]<=(completed[key]??0))break;
+   const receiver=keys.filter(other=>other!==key&&next[other]<capacity[other]).sort((a,b)=>(capacity[b]-next[b])-(capacity[a]-next[a]))[0];
+   if(!receiver)break;
+   next[key]--;next[receiver]++;
+  }
+ }
+ return {...state,dailyStudy:{...daily,targetMode:'manual',targets:next}};
 }
 export function dailyProgress(state,now=new Date()){
  const saved=state.dailyStudy;
@@ -44,7 +71,7 @@ export function dailyProgress(state,now=new Date()){
  const sameDay=saved?.day===day;
  const history=[...(saved?.history??[])];
  if(!sameDay&&saved?.turns.length)history.push(summarizeTurns(saved.day,saved.turns));
- return {minutes:saved?.minutes??DEFAULT_MINUTES,day,turns:sameDay?saved.turns:[],cursor:saved?.cursor??{},history:history.slice(-7),...(saved?.targets&&Object.keys(saved.targets).length?{targets:saved.targets}:{}),...(saved?.stickerDays?.length?{stickerDays:saved.stickerDays}:{})};
+ return {minutes:saved?.minutes??DEFAULT_MINUTES,day,turns:sameDay?saved.turns:[],cursor:saved?.cursor??{},history:history.slice(-7),...(saved?.targetMode==='manual'&&saved?.targets?{targetMode:'manual',targets:saved.targets}:{}),...(saved?.stickerDays?.length?{stickerDays:saved.stickerDays}:{})};
 }
 function summarizeTurns(day,turns){
  return {day,total:turns.length,fresh:turns.filter(turn=>turn.kind==='fresh').length};
@@ -110,12 +137,13 @@ export function dailyQueue(state,decks,readProgress,now=new Date()){
   groups.set(key,group);
  }
  const daily=dailyProgress(state,now);
- const target=cardsForMinutes(daily.minutes),targets=mixTargets(state,decks,target);
+ const target=cardsForMinutes(daily.minutes);
  const remaining=Math.max(0,target-daily.turns.length);
  const available=[...groups.values()];
  const order=[...new Set([...state.decks.map(d=>'text:'+d),...groups.keys()])];
  let next=null;
  const completed=new Map();for(const turn of daily.turns)completed.set(turn.key,(completed.get(turn.key)||0)+1);
+ const {targets,capacity}=automaticTargets(order,groups,daily,target,completed);
  for(const kind of ['review','fresh']){
   const last=order.indexOf(daily.cursor[kind]);
   const distance=key=>{const index=order.indexOf(key);return (index-last+order.length)%order.length||order.length;};
@@ -125,7 +153,7 @@ export function dailyQueue(state,decks,readProgress,now=new Date()){
   if(next)break;
  }
  const count=available.reduce((sum,g)=>sum+g.review.length+g.fresh.length,0);
- return {daily,target,remaining,count,next:remaining?next:null,targets,completed:Object.fromEntries(completed)};
+ return {daily,target,remaining,count,next:remaining?next:null,targets,capacity,completed:Object.fromEntries(completed)};
 }
 export function awardDailySticker(daily){
  const days=daily.stickerDays??[];

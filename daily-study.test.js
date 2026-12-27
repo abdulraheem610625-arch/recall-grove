@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {blank,backup,parseBackup} from './core.js';
-import {cardsForMinutes,dailyQueue,studyOverview,dailyProgress,recordDaily,undoDailyCount} from './daily-study.js';
+import {cardsForMinutes,dailyQueue,studyOverview,dailyProgress,recordDaily,undoDailyCount,adjustMixTarget} from './daily-study.js';
 
 const date=new Date(2026,11,18,12);
 const nextDate=new Date(2026,11,19,12);
@@ -11,6 +11,34 @@ const decks=[map,brain];
 const read=(s,d)=>s[d.field]??{unlocked:1,entries:{}};
 const text=(id,fields={})=>({id,deck:'Vocabulary',...fields});
 const queue=(s,now=date)=>dailyQueue(s,decks,read,now);
+
+test('automatic balance fills the time budget with due reviews and unseen cards without overallocating finished decks',()=>{
+ const world={field:'world',cards:Array.from({length:195},(_,i)=>({id:String(i),tier:1}))};
+ const anatomy={field:'anatomy',cards:Array.from({length:17},(_,i)=>({id:String(i),tier:1}))};
+ const biology={field:'biology',cards:Array.from({length:53},(_,i)=>({id:String(i),tier:1}))};
+ const scheduled=(count,due)=>Object.fromEntries(Array.from({length:count},(_,i)=>[String(i),{schedule:{due:due.toISOString()}}]));
+ const state={...blank(),decks:['Vocabulary'],cards:[
+  text('one',{schedule:{due:date.toISOString()}}),
+  text('later',{schedule:{due:nextDate.toISOString()}})
+ ],world:{unlocked:1,entries:scheduled(20,nextDate)},anatomy:{unlocked:1,entries:scheduled(16,nextDate)},biology:{unlocked:1,entries:{...scheduled(53,nextDate),...scheduled(12,date)}},
+ dailyStudy:{...dailyProgress({},date),minutes:30,targets:{world:40,anatomy:40,biology:40}}};
+ const plan=dailyQueue(state,[world,anatomy,biology],read,date);
+ assert.equal(plan.target,120);
+ assert.deepEqual(plan.targets,{'text:Vocabulary':1,world:106,anatomy:1,biology:12});
+ assert.equal(plan.next.kind,'review');
+ const manual=adjustMixTarget(state,[world,anatomy,biology],read,'world',1,date);
+ assert.equal(manual.dailyStudy.targetMode,'manual');
+ const updated=dailyQueue(manual,[world,anatomy,biology],read,date);
+ assert.equal(Object.values(updated.targets).reduce((sum,n)=>sum+n,0),120);
+ assert(updated.targets.world<=updated.capacity.world);
+});
+test('the daily target is retained when fewer cards are currently eligible',()=>{
+ const s={...blank(),dailyStudy:{...dailyProgress({},date),minutes:30}};
+ const plan=queue(s);
+ assert.equal(plan.target,120);
+ assert.equal(Object.values(plan.targets).reduce((sum,n)=>sum+n,0),2);
+ assert.equal(plan.count,2);
+});
 
 test('daily budget estimates four cards per minute and resets on the local study day',()=>{
  assert.deepEqual([1,5,20].map(cardsForMinutes),[4,20,80]);
