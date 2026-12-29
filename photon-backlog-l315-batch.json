@@ -1,0 +1,657 @@
+{
+  "batchTag": "photon_backlog_l315",
+  "baseCommit": "892ab6c",
+  "deck": "Multiplayer Game Development::Photon Fusion 2",
+  "newCards": [
+    {
+      "front": "Photon Engine vs Photon Fusion vs Photon Cloud",
+      "diagram": "public/photon-fusion-2/l315-photon-engine-vs-photon-fusion-vs-photon-cloud.svg"
+    },
+    {
+      "front": "NetworkRunner prefab",
+      "diagram": "public/photon-fusion-2/l315-networkrunner-prefab.svg"
+    },
+    {
+      "front": "GameMode.Host",
+      "diagram": "public/photon-fusion-2/l315-gamemode-host.svg"
+    },
+    {
+      "front": "Runner.IsClient",
+      "diagram": "public/photon-fusion-2/l315-runner-isclient.svg"
+    },
+    {
+      "front": "Why does a NetworkRunner need to be replaced after shutdown?",
+      "diagram": "public/photon-fusion-2/l315-why-does-a-networkrunner-need-to-be-replaced-after-shutdown.svg"
+    },
+    {
+      "front": "Why should only the host perform authoritative spawning?",
+      "diagram": "public/photon-fusion-2/l315-why-should-only-the-host-perform-authoritative-spawning.svg"
+    },
+    {
+      "front": "Why can IsRunning be false while connected to a lobby?",
+      "diagram": "public/photon-fusion-2/l315-why-can-isrunning-be-false-while-connected-to-a-lobby.svg"
+    },
+    {
+      "front": "Why are there different lobby types?",
+      "diagram": "public/photon-fusion-2/l315-why-are-there-different-lobby-types.svg"
+    },
+    {
+      "front": "SessionInfo.PlayerCount vs MaxPlayers",
+      "diagram": "public/photon-fusion-2/l315-sessioninfo-playercount-vs-maxplayers.svg"
+    },
+    {
+      "front": "Iterating through session information using foreach",
+      "diagram": "public/photon-fusion-2/l315-iterating-through-session-information-using-foreach.svg"
+    },
+    {
+      "front": "Why must old session browser rows be cleared?",
+      "diagram": "public/photon-fusion-2/l315-why-must-old-session-browser-rows-be-cleared.svg"
+    },
+    {
+      "front": "NetworkObject vs NetworkBehaviour",
+      "diagram": "public/photon-fusion-2/l315-networkobject-vs-networkbehaviour.svg"
+    },
+    {
+      "front": "NetworkRunner vs NetworkObject vs NetworkBehaviour",
+      "diagram": "public/photon-fusion-2/l315-networkrunner-vs-networkobject-vs-networkbehaviour.svg"
+    },
+    {
+      "front": "MonoBehaviour vs NetworkBehaviour",
+      "diagram": "public/photon-fusion-2/l315-monobehaviour-vs-networkbehaviour.svg"
+    },
+    {
+      "front": "Does NetworkObject automatically synchronize everything?",
+      "diagram": "public/photon-fusion-2/l315-does-networkobject-automatically-synchronize-everything.svg"
+    },
+    {
+      "front": "Does NetworkBehaviour automatically synchronize ordinary C# fields?",
+      "diagram": "public/photon-fusion-2/l315-does-networkbehaviour-automatically-synchronize-ordinary-c-fields.svg"
+    },
+    {
+      "front": "Multiple NetworkBehaviours on one GameObject",
+      "diagram": "public/photon-fusion-2/l315-multiple-networkbehaviours-on-one-gameobject.svg"
+    },
+    {
+      "front": "Runner property",
+      "diagram": "public/photon-fusion-2/l315-runner-property.svg"
+    },
+    {
+      "front": "Object property",
+      "diagram": "public/photon-fusion-2/l315-object-property.svg"
+    },
+    {
+      "front": "Local scripts vs networked scripts",
+      "diagram": "public/photon-fusion-2/l315-local-scripts-vs-networked-scripts.svg"
+    },
+    {
+      "front": "Parent NetworkObject and child NetworkBehaviours",
+      "diagram": "public/photon-fusion-2/l315-parent-networkobject-and-child-networkbehaviours.svg"
+    },
+    {
+      "front": "Does each computer have its own copy of a networked tank?",
+      "diagram": "public/photon-fusion-2/l315-does-each-computer-have-its-own-copy-of-a-networked-tank.svg"
+    },
+    {
+      "front": "NetworkId",
+      "diagram": "public/photon-fusion-2/l315-networkid.svg"
+    },
+    {
+      "front": "NetworkId assignment and uniqueness",
+      "diagram": "public/photon-fusion-2/l315-networkid-assignment-and-uniqueness.svg"
+    },
+    {
+      "front": "NetworkId across peers",
+      "diagram": "public/photon-fusion-2/l315-networkid-across-peers.svg"
+    },
+    {
+      "front": "NetworkId lifetime",
+      "diagram": "public/photon-fusion-2/l315-networkid-lifetime.svg"
+    },
+    {
+      "front": "Object.Id",
+      "diagram": "public/photon-fusion-2/l315-object-id.svg"
+    },
+    {
+      "front": "Explain NetworkId tankId = Object.Id; word by word",
+      "diagram": "public/photon-fusion-2/l315-explain-networkid-tankid-object-id-word-by-word.svg"
+    },
+    {
+      "front": "Runner.TryFindObject()",
+      "diagram": "public/photon-fusion-2/l315-runner-tryfindobject.svg"
+    },
+    {
+      "front": "The out parameter in TryFindObject()",
+      "diagram": "public/photon-fusion-2/l315-the-out-parameter-in-tryfindobject.svg"
+    },
+    {
+      "front": "Why might TryFindObject() fail?",
+      "diagram": "public/photon-fusion-2/l315-why-might-tryfindobject-fail.svg"
+    },
+    {
+      "front": "NetworkId vs Unity GetInstanceID()",
+      "diagram": "public/photon-fusion-2/l315-networkid-vs-unity-getinstanceid.svg"
+    },
+    {
+      "front": "Network identity vs authority",
+      "diagram": "public/photon-fusion-2/l315-network-identity-vs-authority.svg"
+    },
+    {
+      "front": "NetworkId vs PlayerRef",
+      "diagram": "public/photon-fusion-2/l315-networkid-vs-playerref.svg"
+    },
+    {
+      "front": "PlayerRef across peers",
+      "diagram": "public/photon-fusion-2/l315-playerref-across-peers.svg"
+    },
+    {
+      "front": "Comparing PlayerRefs",
+      "diagram": "public/photon-fusion-2/l315-comparing-playerrefs.svg"
+    },
+    {
+      "front": "PlayerRef.None",
+      "diagram": "public/photon-fusion-2/l315-playerref-none.svg"
+    },
+    {
+      "front": "Host Mode vs Dedicated Server local player",
+      "diagram": "public/photon-fusion-2/l315-host-mode-vs-dedicated-server-local-player.svg"
+    },
+    {
+      "front": "PlayerRef.None vs Runner.IsServer",
+      "diagram": "public/photon-fusion-2/l315-playerref-none-vs-runner-isserver.svg"
+    },
+    {
+      "front": "Object.InputAuthority",
+      "diagram": "public/photon-fusion-2/l315-object-inputauthority.svg"
+    },
+    {
+      "front": "Explain PlayerRef inputPlayer = Object.InputAuthority; word by word",
+      "diagram": "public/photon-fusion-2/l315-explain-playerref-inputplayer-object-inputauthority-word-by-word.svg"
+    },
+    {
+      "front": "Reading vs assigning Input Authority",
+      "diagram": "public/photon-fusion-2/l315-reading-vs-assigning-input-authority.svg"
+    },
+    {
+      "front": "Runner.LocalPlayer vs Object.InputAuthority",
+      "diagram": "public/photon-fusion-2/l315-runner-localplayer-vs-object-inputauthority.svg"
+    },
+    {
+      "front": "Object.HasInputAuthority",
+      "diagram": "public/photon-fusion-2/l315-object-hasinputauthority.svg"
+    },
+    {
+      "front": "Network prefab",
+      "diagram": "public/photon-fusion-2/l315-network-prefab.svg"
+    },
+    {
+      "front": "Normal prefab vs network prefab",
+      "diagram": "public/photon-fusion-2/l315-normal-prefab-vs-network-prefab.svg"
+    },
+    {
+      "front": "Network prefab requirements",
+      "diagram": "public/photon-fusion-2/l315-network-prefab-requirements.svg"
+    },
+    {
+      "front": "Network prefab registration and prefab table",
+      "diagram": "public/photon-fusion-2/l315-network-prefab-registration-and-prefab-table.svg"
+    },
+    {
+      "front": "Why must peers have compatible prefab configurations?",
+      "diagram": "public/photon-fusion-2/l315-why-must-peers-have-compatible-prefab-configurations.svg"
+    },
+    {
+      "front": "Network prefab Inspector",
+      "diagram": "public/photon-fusion-2/l315-network-prefab-inspector.svg"
+    },
+    {
+      "front": "public NetworkObject tankPrefab;",
+      "diagram": "public/photon-fusion-2/l315-public-networkobject-tankprefab.svg"
+    },
+    {
+      "front": "Instantiate() vs Runner.Spawn()",
+      "diagram": "public/photon-fusion-2/l315-instantiate-vs-runner-spawn.svg"
+    },
+    {
+      "front": "Prefab identity vs NetworkId",
+      "diagram": "public/photon-fusion-2/l315-prefab-identity-vs-networkid.svg"
+    },
+    {
+      "front": "Does every prefab need to be networked?",
+      "diagram": "public/photon-fusion-2/l315-does-every-prefab-need-to-be-networked.svg"
+    },
+    {
+      "front": "Why can health bar UI remain local while health is synchronized?",
+      "diagram": "public/photon-fusion-2/l315-why-can-health-bar-ui-remain-local-while-health-is-synchronized.svg"
+    },
+    {
+      "front": "How can all players see an explosion without networking the explosion prefab?",
+      "diagram": "public/photon-fusion-2/l315-how-can-all-players-see-an-explosion-without-networking-the-explosion-prefab.svg"
+    },
+    {
+      "front": "Synchronizing gameplay data vs synchronizing visual objects",
+      "diagram": "public/photon-fusion-2/l315-synchronizing-gameplay-data-vs-synchronizing-visual-objects.svg"
+    },
+    {
+      "front": "When should projectiles be networked?",
+      "diagram": "public/photon-fusion-2/l315-when-should-projectiles-be-networked.svg"
+    },
+    {
+      "front": "Time.deltaTime vs Runner.DeltaTime",
+      "diagram": "public/photon-fusion-2/l315-time-deltatime-vs-runner-deltatime.svg"
+    },
+    {
+      "front": "Why multiply movement speed by Runner.DeltaTime?",
+      "diagram": "public/photon-fusion-2/l315-why-multiply-movement-speed-by-runner-deltatime.svg"
+    },
+    {
+      "front": "Can computers have different FPS but the same network tick rate?",
+      "diagram": "public/photon-fusion-2/l315-can-computers-have-different-fps-but-the-same-network-tick-rate.svg"
+    },
+    {
+      "front": "Can FixedUpdateNetwork execute multiple times in one frame?",
+      "diagram": "public/photon-fusion-2/l315-can-fixedupdatenetwork-execute-multiple-times-in-one-frame.svg"
+    },
+    {
+      "front": "Does equal Runner.DeltaTime guarantee identical simulation results?",
+      "diagram": "public/photon-fusion-2/l315-does-equal-runner-deltatime-guarantee-identical-simulation-results.svg"
+    }
+  ],
+  "improvedExistingCards": [
+    "What is NetworkObject?",
+    "What is NetworkBehaviour?",
+    "What is NetworkManager?",
+    "What is Input Authority?",
+    "What is Runner.DeltaTime?"
+  ],
+  "replacedExistingDiagrams": [
+    "network-object",
+    "network-behaviour"
+  ],
+  "conceptMapRevision": "concept_map_v10",
+  "rollbackNote": "If requested, remove only this batch of exact tagged imported cards from local study collections and associated review records and daily turns. Keep all other IDs and schedules. Restore previous answer mappings and concept map from baseCommit if restoring the whole batch, using a new concept-map revision. The app imports add-only, so a Git revert alone will not remove already imported cards.",
+  "existingCoverage": [
+    {
+      "requested": "SDK",
+      "cards": [
+        "What is SDK (Software Development Kit)?"
+      ]
+    },
+    {
+      "requested": "App ID",
+      "cards": [
+        "What is App ID?"
+      ]
+    },
+    {
+      "requested": "App Version",
+      "cards": [
+        "What is App Version?"
+      ]
+    },
+    {
+      "requested": "Photon regions",
+      "cards": [
+        "What is Cloud Region?"
+      ]
+    },
+    {
+      "requested": "Network Project Config",
+      "cards": [
+        "What is Network Project Config?"
+      ]
+    },
+    {
+      "requested": "CCU",
+      "cards": [
+        "What is CCU (Concurrent Users)?"
+      ]
+    },
+    {
+      "requested": "Interest Management and AOI",
+      "cards": [
+        "What is Interest Management?",
+        "What is Area of Interest (AOI)?"
+      ]
+    },
+    {
+      "requested": "NetworkRunner",
+      "cards": [
+        "What is NetworkRunner?"
+      ]
+    },
+    {
+      "requested": "NetworkManager",
+      "cards": [
+        "What is NetworkManager?"
+      ]
+    },
+    {
+      "requested": "Does every game instance have its own NetworkRunner and NetworkManager?",
+      "cards": [
+        "Does every player have a separate NetworkManager?",
+        "Does every player have a separate NetworkRunner?"
+      ]
+    },
+    {
+      "requested": "StartGameArgs",
+      "cards": [
+        "What is StartGameArgs?"
+      ]
+    },
+    {
+      "requested": "StartGame()",
+      "cards": [
+        "What is StartGame()?"
+      ]
+    },
+    {
+      "requested": "async and await",
+      "cards": [
+        "What is async in C#?",
+        "What is await in C#?"
+      ]
+    },
+    {
+      "requested": "StartGameResult",
+      "cards": [
+        "What is StartGameResult?"
+      ]
+    },
+    {
+      "requested": "result.Ok",
+      "cards": [
+        "What is StartGameResult.Ok?"
+      ]
+    },
+    {
+      "requested": "ShutdownReason",
+      "cards": [
+        "What is ShutdownReason?"
+      ]
+    },
+    {
+      "requested": "GameMode.Client",
+      "cards": [
+        "GameMode.Client"
+      ]
+    },
+    {
+      "requested": "SessionName",
+      "cards": [
+        "What is Session Name?",
+        "Session name matching"
+      ]
+    },
+    {
+      "requested": "PlayerCount vs ActivePlayers",
+      "cards": [
+        "PlayerCount vs ActivePlayers"
+      ]
+    },
+    {
+      "requested": "EnableClientSessionCreation",
+      "cards": [
+        "What is EnableClientSessionCreation?"
+      ]
+    },
+    {
+      "requested": "Runner.IsRunning",
+      "cards": [
+        "What is Runner.IsRunning?"
+      ]
+    },
+    {
+      "requested": "Runner.IsServer",
+      "cards": [
+        "What is Runner.IsServer?"
+      ]
+    },
+    {
+      "requested": "Runner.ActivePlayers.Count()",
+      "cards": [
+        "LINQ Count()",
+        "What is Runner.ActivePlayers?"
+      ]
+    },
+    {
+      "requested": "Multiplayer Play Mode",
+      "cards": [
+        "Unity Multiplayer Play Mode"
+      ]
+    },
+    {
+      "requested": "Callback",
+      "cards": [
+        "Callback"
+      ]
+    },
+    {
+      "requested": "Polling vs callbacks",
+      "cards": [
+        "Polling vs callbacks"
+      ]
+    },
+    {
+      "requested": "INetworkRunnerCallbacks",
+      "cards": [
+        "INetworkRunnerCallbacks"
+      ]
+    },
+    {
+      "requested": "runner.AddCallbacks(this)",
+      "cards": [
+        "AddCallbacks()"
+      ]
+    },
+    {
+      "requested": "What does this mean in AddCallbacks(this)?",
+      "cards": [
+        "this keyword"
+      ]
+    },
+    {
+      "requested": "Is callback registration local or global?",
+      "cards": [
+        "Is runner.AddCallbacks(this) local or global?"
+      ]
+    },
+    {
+      "requested": "OnPlayerJoined",
+      "cards": [
+        "OnPlayerJoined"
+      ]
+    },
+    {
+      "requested": "OnPlayerLeft",
+      "cards": [
+        "OnPlayerLeft()"
+      ]
+    },
+    {
+      "requested": "Do all connected computers receive OnPlayerJoined?",
+      "cards": [
+        "Does OnPlayerJoined execute on every computer?"
+      ]
+    },
+    {
+      "requested": "runner.Shutdown()",
+      "cards": [
+        "Shutdown()"
+      ]
+    },
+    {
+      "requested": "OnShutdown",
+      "cards": [
+        "OnShutdown()"
+      ]
+    },
+    {
+      "requested": "OnDisconnectedFromServer",
+      "cards": [
+        "OnDisconnectedFromServer()"
+      ]
+    },
+    {
+      "requested": "OnShutdown vs OnDisconnectedFromServer",
+      "cards": [
+        "OnShutdown vs OnDisconnectedFromServer"
+      ]
+    },
+    {
+      "requested": "runner.RemoveCallbacks(this)",
+      "cards": [
+        "RemoveCallbacks()"
+      ]
+    },
+    {
+      "requested": "runner != null vs runner.IsRunning",
+      "cards": [
+        "runner != null vs runner.IsRunning"
+      ]
+    },
+    {
+      "requested": "GameMode.AutoHostOrClient",
+      "cards": [
+        "GameMode.AutoHostOrClient"
+      ]
+    },
+    {
+      "requested": "Host vs Client vs AutoHostOrClient",
+      "cards": [
+        "GameMode.Host vs Client vs AutoHostOrClient"
+      ]
+    },
+    {
+      "requested": "Photon Lobby",
+      "cards": [
+        "What is a Photon Lobby?"
+      ]
+    },
+    {
+      "requested": "Lobby vs Session",
+      "cards": [
+        "Lobby vs Session"
+      ]
+    },
+    {
+      "requested": "SessionLobby.ClientServer",
+      "cards": [
+        "SessionLobby.ClientServer"
+      ]
+    },
+    {
+      "requested": "SessionLobby.Shared",
+      "cards": [
+        "SessionLobby.Shared"
+      ]
+    },
+    {
+      "requested": "SessionLobby.Custom",
+      "cards": [
+        "SessionLobby.Custom"
+      ]
+    },
+    {
+      "requested": "JoinSessionLobby()",
+      "cards": [
+        "JoinSessionLobby()"
+      ]
+    },
+    {
+      "requested": "SessionInfo",
+      "cards": [
+        "What is SessionInfo?"
+      ]
+    },
+    {
+      "requested": "SessionInfo.Name",
+      "cards": [
+        "SessionInfo.Name"
+      ]
+    },
+    {
+      "requested": "IsOpen vs IsVisible",
+      "cards": [
+        "IsOpen vs IsVisible"
+      ]
+    },
+    {
+      "requested": "SessionInfo.Properties",
+      "cards": [
+        "SessionInfo.Properties"
+      ]
+    },
+    {
+      "requested": "OnSessionListUpdated()",
+      "cards": [
+        "OnSessionListUpdated()"
+      ]
+    },
+    {
+      "requested": "List<SessionInfo>",
+      "cards": [
+        "List&lt;SessionInfo&gt;"
+      ]
+    },
+    {
+      "requested": "Checking session availability",
+      "cards": [
+        "Checking session availability"
+      ]
+    },
+    {
+      "requested": "Joining a selected session using its name",
+      "cards": [
+        "Joining a selected session"
+      ]
+    },
+    {
+      "requested": "NetworkObject",
+      "cards": [
+        "What is NetworkObject?"
+      ]
+    },
+    {
+      "requested": "NetworkBehaviour",
+      "cards": [
+        "What is NetworkBehaviour?"
+      ]
+    },
+    {
+      "requested": "PlayerRef",
+      "cards": [
+        "What is PlayerRef?"
+      ]
+    },
+    {
+      "requested": "Runner.LocalPlayer",
+      "cards": [
+        "What is Runner.LocalPlayer?"
+      ]
+    },
+    {
+      "requested": "PlayerRef in OnPlayerJoined",
+      "cards": [
+        "OnPlayerJoined"
+      ]
+    },
+    {
+      "requested": "Introductory Input Authority",
+      "cards": [
+        "What is Input Authority?"
+      ]
+    }
+  ],
+  "totalBacklogConcepts": 124,
+  "documentation": {
+    "version": "2.1.4 Stable 2500",
+    "localDocumentation": "Fusion.Runtime.xml from the installed 2.1.4 SDK",
+    "officialReferences": [
+      "https://doc.photonengine.com/fusion/v2/manual/network-object",
+      "https://doc.photonengine.com/fusion/v2/manual/network-behaviour",
+      "https://doc.photonengine.com/fusion/v2/manual/spawning",
+      "https://doc.photonengine.com/fusion/v2/manual/playerref",
+      "https://doc.photonengine.com/fusion/v2/manual/network-project-config"
+    ]
+  }
+}
