@@ -157,3 +157,4 @@
 .pony-tile small{font-size:.7rem}
 .pony-locked{opacity:.72}
 .pony-reward{width:100%;border-color:#bca3dc;font-weight:700;background:#f0e3ff;color:#4c3269}
+.card-preview .concept-map-diagram,.study-card .concept-map-diagram{max-height:60dvh;overflow:auto}.card-preview .concept-map-diagram img,.study-card .concept-map-diagram img{min-width:740px;width:100%;max-height:none;height:auto;object-fit:initial}
