@@ -115,11 +115,14 @@ const diagrams = new Map([
  ["OnShutdown()","on-shutdown"],
  ["OnDisconnectedFromServer()","on-disconnected-from-server"],
  ["OnShutdown vs OnDisconnectedFromServer","shutdown-vs-disconnected"],
- ["RemoveCallbacks()","remove-callbacks"]
+ ["RemoveCallbacks()","remove-callbacks"],
+ ["GameMode.AutoHostOrClient","auto-host-or-client"],
+ ["Quick Play","quick-play"],
+ ["GameMode.Host vs Client vs AutoHostOrClient","host-client-auto-comparison"]
 ]);
 
 export function photonDiagram(deck, front){
  if(deck !== "Multiplayer Game Development::Photon Fusion 2") return null;
  const id = diagrams.get(front.trim());
- return id ? "photon-fusion-2/"+id+".svg?v=5" : null;
+ return id ? "photon-fusion-2/"+id+".svg?v=6" : null;
 }
