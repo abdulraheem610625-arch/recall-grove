@@ -56,7 +56,24 @@ export async function readRepoCards(text, clean) {
 export function mergeRepoCards(state, incoming, newId=()=>crypto.randomUUID()) {
  const seen = new Set(state.repoSeen??[]), existing = new Set(state.cards.map(key));
  const cards = state.cards.slice(), decks = new Set(state.decks);
+ let repaired=false;
  for (const {card,hash} of incoming) {
+  // The previous published generic type was shortened by HTML sanitization.
+  if(card.deck==='Multiplayer Game Development::Photon Fusion 2'&&card.front==='List&lt;SessionInfo&gt;'){
+   const oldBack=card.back.replaceAll('&lt;SessionInfo&gt;','');
+   const legacy=cards.find(c=>c.deck===card.deck&&c.front==='List'&&c.back===oldBack);
+   if(legacy){
+    const duplicate=cards.find(c=>c.id!==legacy.id&&key(c)===key(card));
+    if(!duplicate||(!duplicate.schedule&&!state.reviews.some(r=>r.cardId===duplicate.id))){
+     if(duplicate)cards.splice(cards.indexOf(duplicate),1);
+     cards[cards.indexOf(legacy)]={...legacy,front:card.front,back:card.back};
+     existing.add(key(card));
+     seen.add(hash);
+     repaired=true;
+     continue;
+    }
+   }
+  }
   if(seen.has(hash)) continue;
   seen.add(hash);
   const signature = key(card);
@@ -67,14 +84,14 @@ export function mergeRepoCards(state, incoming, newId=()=>crypto.randomUUID()) {
  const mapRevision=incoming.find(({card})=>card.deck==='Multiplayer Game Development::Photon Fusion 2'&&card.front==='Photon Fusion 2 evolving concept map')?.card.tags.find(tag=>/^concept_map_v\d+$/.test(tag));
  const mapIds=new Set(cards.filter(c=>c.deck==='Multiplayer Game Development::Photon Fusion 2'&&c.front==='Photon Fusion 2 evolving concept map').map(c=>c.id));
  const resetMap=mapRevision&&Number(mapRevision.slice(13))>Number(state.conceptMapRevision?.slice(13)??0)&&mapIds.size>0;
- const next=seen.size===(state.repoSeen?.length??0)&&!resetMap?state:{...state,cards,decks:[...decks],repoSeen:[...seen]};
+ const next=seen.size===(state.repoSeen?.length??0)&&!resetMap&&!repaired?state:{...state,cards,decks:[...decks],repoSeen:[...seen]};
  if(resetMap){
   next.conceptMapRevision=mapRevision;
   next.cards=cards.map(c=>mapIds.has(c.id)?{...c,schedule:null}:c);
   next.reviews=state.reviews.filter(r=>!mapIds.has(r.cardId));
   if(state.dailyStudy)next.dailyStudy={...state.dailyStudy,turns:(state.dailyStudy.turns??[]).filter(t=>!mapIds.has(t.id))};
  }
- return {state:next,added:cards.length-state.cards.length};
+ return {state:next,added:Math.max(0,cards.length-state.cards.length)};
 }
 function restoreDaily(raw){
  if(!record(raw)||!Number.isInteger(raw.minutes)||raw.minutes<1||raw.minutes>120)return null;
