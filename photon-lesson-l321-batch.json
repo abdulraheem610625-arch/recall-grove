@@ -1,0 +1,107 @@
+{
+  "batchTag": "photon_l321_combat_rpc",
+  "baseCommit": "17c8854",
+  "deck": "Multiplayer Game Development::Photon Fusion 2",
+  "newCards": [
+    {
+      "front": "State Authority in Host, Dedicated Server and Shared Mode",
+      "diagram": "public/photon-fusion-2/l321-state-authority-in-host-dedicated-server-and-shared-mode.svg"
+    },
+    {
+      "front": "Object.StateAuthority vs Object.HasStateAuthority",
+      "diagram": "public/photon-fusion-2/l321-object-stateauthority-vs-object-hasstateauthority.svg"
+    },
+    {
+      "front": "Why does Object.StateAuthority return PlayerRef.None even when the host is a player?",
+      "diagram": "public/photon-fusion-2/l321-why-does-object-stateauthority-return-playerref-none-even-when-the-host-is-a-player.svg"
+    },
+    {
+      "front": "What are the host's two separate roles?",
+      "diagram": "public/photon-fusion-2/l321-what-are-the-host-s-two-separate-roles.svg"
+    },
+    {
+      "front": "Runner.LocalPlayer vs Object.StateAuthority",
+      "diagram": "public/photon-fusion-2/l321-runner-localplayer-vs-object-stateauthority.svg"
+    },
+    {
+      "front": "Gameplay ownership vs State Authority",
+      "diagram": "public/photon-fusion-2/l321-gameplay-ownership-vs-state-authority.svg"
+    },
+    {
+      "front": "Why do a client's unauthorized local health changes not become official?",
+      "diagram": "public/photon-fusion-2/l321-why-do-a-client-s-unauthorized-local-health-changes-not-become-official.svg"
+    },
+    {
+      "front": "Raycast and hitscan",
+      "diagram": "public/photon-fusion-2/l321-raycast-and-hitscan.svg"
+    },
+    {
+      "front": "Client-side shot prediction",
+      "diagram": "public/photon-fusion-2/l321-client-side-shot-prediction.svg"
+    },
+    {
+      "front": "Predicted ammunition vs official ammunition",
+      "diagram": "public/photon-fusion-2/l321-predicted-ammunition-vs-official-ammunition.svg"
+    },
+    {
+      "front": "Why should enemy health prediction normally stay provisional local visual feedback?",
+      "diagram": "public/photon-fusion-2/l321-why-should-enemy-health-prediction-normally-stay-provisional-local-visual-feedback.svg"
+    },
+    {
+      "front": "Why send shooting input instead of trusted calculated damage?",
+      "diagram": "public/photon-fusion-2/l321-why-send-shooting-input-instead-of-trusted-calculated-damage.svg"
+    },
+    {
+      "front": "Server-side shot validation",
+      "diagram": "public/photon-fusion-2/l321-server-side-shot-validation.svg"
+    },
+    {
+      "front": "Where does lag compensation fit into shooting?",
+      "diagram": "public/photon-fusion-2/l321-where-does-lag-compensation-fit-into-shooting.svg"
+    },
+    {
+      "front": "Correct prediction: what happens when 100 - 30 = 70 HP is confirmed?",
+      "diagram": "public/photon-fusion-2/l321-correct-prediction-what-happens-when-hp-is-confirmed.svg"
+    },
+    {
+      "front": "Incorrect prediction: what if the server rejects my predicted hit?",
+      "diagram": "public/photon-fusion-2/l321-incorrect-prediction-what-if-the-server-rejects-my-predicted-hit.svg"
+    },
+    {
+      "front": "Simulation reconciliation vs correction of local visual feedback",
+      "diagram": "public/photon-fusion-2/l321-simulation-reconciliation-vs-correction-of-local-visual-feedback.svg"
+    },
+    {
+      "front": "RPC (Remote Procedure Call)",
+      "diagram": "public/photon-fusion-2/l321-rpc-remote-procedure-call.svg"
+    },
+    {
+      "front": "Normal methods vs RPC methods",
+      "diagram": "public/photon-fusion-2/l321-normal-methods-vs-rpc-methods.svg"
+    },
+    {
+      "front": "RPCs vs network input vs networked properties",
+      "diagram": "public/photon-fusion-2/l321-rpcs-vs-network-input-vs-networked-properties.svg"
+    },
+    {
+      "front": "RPC example: requesting a tank purchase",
+      "diagram": "public/photon-fusion-2/l321-rpc-example-requesting-a-tank-purchase.svg"
+    },
+    {
+      "front": "Why do RPCs not bypass State Authority?",
+      "diagram": "public/photon-fusion-2/l321-why-do-rpcs-not-bypass-state-authority.svg"
+    },
+    {
+      "front": "How can firing effects avoid repeating during resimulation?",
+      "diagram": "public/photon-fusion-2/l321-how-can-firing-effects-avoid-repeating-during-resimulation.svg"
+    }
+  ],
+  "improvedExistingCards": [
+    "What is State Authority?"
+  ],
+  "replacedExistingDiagrams": [
+    "state-authority"
+  ],
+  "conceptMapRevision": "concept_map_v11",
+  "rollbackNote": "If requested, remove only this batch of exact tagged imported cards from local study collections and associated review records and daily turns. Keep all other IDs and schedules. Restore previous answer mappings and concept map from baseCommit if restoring the whole batch, using a new concept-map revision. The app imports add-only, so a Git revert alone will not remove already imported cards."
+}

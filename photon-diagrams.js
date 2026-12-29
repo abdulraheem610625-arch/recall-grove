@@ -205,11 +205,34 @@ const diagrams = new Map([
  ["Why multiply movement speed by Runner.DeltaTime?","l315-why-multiply-movement-speed-by-runner-deltatime"],
  ["Can computers have different FPS but the same network tick rate?","l315-can-computers-have-different-fps-but-the-same-network-tick-rate"],
  ["Can FixedUpdateNetwork execute multiple times in one frame?","l315-can-fixedupdatenetwork-execute-multiple-times-in-one-frame"],
- ["Does equal Runner.DeltaTime guarantee identical simulation results?","l315-does-equal-runner-deltatime-guarantee-identical-simulation-results"]
+ ["Does equal Runner.DeltaTime guarantee identical simulation results?","l315-does-equal-runner-deltatime-guarantee-identical-simulation-results"],
+ ["State Authority in Host, Dedicated Server and Shared Mode","l321-state-authority-in-host-dedicated-server-and-shared-mode"],
+ ["Object.StateAuthority vs Object.HasStateAuthority","l321-object-stateauthority-vs-object-hasstateauthority"],
+ ["Why does Object.StateAuthority return PlayerRef.None even when the host is a player?","l321-why-does-object-stateauthority-return-playerref-none-even-when-the-host-is-a-player"],
+ ["What are the host's two separate roles?","l321-what-are-the-host-s-two-separate-roles"],
+ ["Runner.LocalPlayer vs Object.StateAuthority","l321-runner-localplayer-vs-object-stateauthority"],
+ ["Gameplay ownership vs State Authority","l321-gameplay-ownership-vs-state-authority"],
+ ["Why do a client's unauthorized local health changes not become official?","l321-why-do-a-client-s-unauthorized-local-health-changes-not-become-official"],
+ ["Raycast and hitscan","l321-raycast-and-hitscan"],
+ ["Client-side shot prediction","l321-client-side-shot-prediction"],
+ ["Predicted ammunition vs official ammunition","l321-predicted-ammunition-vs-official-ammunition"],
+ ["Why should enemy health prediction normally stay provisional local visual feedback?","l321-why-should-enemy-health-prediction-normally-stay-provisional-local-visual-feedback"],
+ ["Why send shooting input instead of trusted calculated damage?","l321-why-send-shooting-input-instead-of-trusted-calculated-damage"],
+ ["Server-side shot validation","l321-server-side-shot-validation"],
+ ["Where does lag compensation fit into shooting?","l321-where-does-lag-compensation-fit-into-shooting"],
+ ["Correct prediction: what happens when 100 - 30 = 70 HP is confirmed?","l321-correct-prediction-what-happens-when-hp-is-confirmed"],
+ ["Incorrect prediction: what if the server rejects my predicted hit?","l321-incorrect-prediction-what-if-the-server-rejects-my-predicted-hit"],
+ ["Simulation reconciliation vs correction of local visual feedback","l321-simulation-reconciliation-vs-correction-of-local-visual-feedback"],
+ ["RPC (Remote Procedure Call)","l321-rpc-remote-procedure-call"],
+ ["Normal methods vs RPC methods","l321-normal-methods-vs-rpc-methods"],
+ ["RPCs vs network input vs networked properties","l321-rpcs-vs-network-input-vs-networked-properties"],
+ ["RPC example: requesting a tank purchase","l321-rpc-example-requesting-a-tank-purchase"],
+ ["Why do RPCs not bypass State Authority?","l321-why-do-rpcs-not-bypass-state-authority"],
+ ["How can firing effects avoid repeating during resimulation?","l321-how-can-firing-effects-avoid-repeating-during-resimulation"]
 ]);
 
 export function photonDiagram(deck, front){
  if(deck !== "Multiplayer Game Development::Photon Fusion 2") return null;
  const id = diagrams.get(front.trim());
- return id ? "photon-fusion-2/"+id+".svg?v=11" : null;
+ return id ? "photon-fusion-2/"+id+".svg?v=12" : null;
 }
