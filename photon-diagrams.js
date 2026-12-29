@@ -228,11 +228,22 @@ const diagrams = new Map([
  ["RPCs vs network input vs networked properties","l321-rpcs-vs-network-input-vs-networked-properties"],
  ["RPC example: requesting a tank purchase","l321-rpc-example-requesting-a-tank-purchase"],
  ["Why do RPCs not bypass State Authority?","l321-why-do-rpcs-not-bypass-state-authority"],
- ["How can firing effects avoid repeating during resimulation?","l321-how-can-firing-effects-avoid-repeating-during-resimulation"]
+ ["How can firing effects avoid repeating during resimulation?","l321-how-can-firing-effects-avoid-repeating-during-resimulation"],
+ ["Why is Object.StateAuthority more useful in Shared Mode?","prediction-followup-why-is-object-stateauthority-more-useful-in-shared-mode"],
+ ["Why is PlayerRef.None not C# null?","prediction-followup-why-is-playerref-none-not-c-null"],
+ ["Object.HasStateAuthority vs Runner.IsServer","prediction-followup-object-hasstateauthority-vs-runner-isserver"],
+ ["Where do client prediction calculations actually happen in C#?","prediction-followup-where-do-client-prediction-calculations-actually-happen-in-c"],
+ ["Why do the client and server execute the same FixedUpdateNetwork movement code?","prediction-followup-why-do-the-client-and-server-execute-the-same-fixedupdatenetwork-movement-code"],
+ ["Where does authoritative gameplay validation happen in C#?","prediction-followup-where-does-authoritative-gameplay-validation-happen-in-c"],
+ ["How does Fusion communicate authoritative state automatically?","prediction-followup-how-does-fusion-communicate-authoritative-state-automatically"],
+ ["Where does reconciliation happen and which parts does Fusion handle internally?","prediction-followup-where-does-reconciliation-happen-and-which-parts-does-fusion-handle-internally"],
+ ["Predicting ammunition vs applying authoritative damage","prediction-followup-predicting-ammunition-vs-applying-authoritative-damage"],
+ ["What happens when a predicted firing action is rejected?","prediction-followup-what-happens-when-a-predicted-firing-action-is-rejected"],
+ ["What networking operations does Fusion handle versus the developer?","prediction-followup-what-networking-operations-does-fusion-handle-versus-the-developer"]
 ]);
 
 export function photonDiagram(deck, front){
  if(deck !== "Multiplayer Game Development::Photon Fusion 2") return null;
  const id = diagrams.get(front.trim());
- return id ? "photon-fusion-2/"+id+".svg?v=12" : null;
+ return id ? "photon-fusion-2/"+id+".svg?v=13" : null;
 }

@@ -1,0 +1,67 @@
+{
+  "batchTag": "photon_prediction_followup",
+  "baseCommit": "fccae97",
+  "deck": "Multiplayer Game Development::Photon Fusion 2",
+  "newCards": [
+    {
+      "front": "Why is Object.StateAuthority more useful in Shared Mode?",
+      "diagram": "public/photon-fusion-2/prediction-followup-why-is-object-stateauthority-more-useful-in-shared-mode.svg"
+    },
+    {
+      "front": "Why is PlayerRef.None not C# null?",
+      "diagram": "public/photon-fusion-2/prediction-followup-why-is-playerref-none-not-c-null.svg"
+    },
+    {
+      "front": "Object.HasStateAuthority vs Runner.IsServer",
+      "diagram": "public/photon-fusion-2/prediction-followup-object-hasstateauthority-vs-runner-isserver.svg"
+    },
+    {
+      "front": "Where do client prediction calculations actually happen in C#?",
+      "diagram": "public/photon-fusion-2/prediction-followup-where-do-client-prediction-calculations-actually-happen-in-c.svg"
+    },
+    {
+      "front": "Why do the client and server execute the same FixedUpdateNetwork movement code?",
+      "diagram": "public/photon-fusion-2/prediction-followup-why-do-the-client-and-server-execute-the-same-fixedupdatenetwork-movement-code.svg"
+    },
+    {
+      "front": "Where does authoritative gameplay validation happen in C#?",
+      "diagram": "public/photon-fusion-2/prediction-followup-where-does-authoritative-gameplay-validation-happen-in-c.svg"
+    },
+    {
+      "front": "How does Fusion communicate authoritative state automatically?",
+      "diagram": "public/photon-fusion-2/prediction-followup-how-does-fusion-communicate-authoritative-state-automatically.svg"
+    },
+    {
+      "front": "Where does reconciliation happen and which parts does Fusion handle internally?",
+      "diagram": "public/photon-fusion-2/prediction-followup-where-does-reconciliation-happen-and-which-parts-does-fusion-handle-internally.svg"
+    },
+    {
+      "front": "Predicting ammunition vs applying authoritative damage",
+      "diagram": "public/photon-fusion-2/prediction-followup-predicting-ammunition-vs-applying-authoritative-damage.svg"
+    },
+    {
+      "front": "What happens when a predicted firing action is rejected?",
+      "diagram": "public/photon-fusion-2/prediction-followup-what-happens-when-a-predicted-firing-action-is-rejected.svg"
+    },
+    {
+      "front": "What networking operations does Fusion handle versus the developer?",
+      "diagram": "public/photon-fusion-2/prediction-followup-what-networking-operations-does-fusion-handle-versus-the-developer.svg"
+    }
+  ],
+  "improvedExistingCards": [
+    "Why does Object.StateAuthority return PlayerRef.None even when the host is a player?",
+    "What is Resimulation?",
+    "What is Runner.IsForward?",
+    "What is Runner.IsResimulation?",
+    "What is Runner.Tick?"
+  ],
+  "replacedExistingDiagrams": [
+    "l321-why-does-object-stateauthority-return-playerref-none-even-when-the-host-is-a-player",
+    "resimulation",
+    "is-forward",
+    "is-resimulation",
+    "runner-tick"
+  ],
+  "conceptMapRevision": "concept_map_v12",
+  "rollbackNote": "If requested, remove only this batch of exact tagged imported cards from local study collections and associated review records and daily turns. Keep all other IDs and schedules. Restore previous answer mappings and concept map from baseCommit if restoring the whole batch, using a new concept-map revision. The app imports add-only, so a Git revert alone will not remove already imported cards."
+}
