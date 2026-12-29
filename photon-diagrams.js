@@ -110,11 +110,16 @@ const diagrams = new Map([
  ["Callback registration timing","callback-registration-timing"],
  ["OnPlayerLeft()","on-player-left"],
  ["Implementing INetworkRunnerCallbacks","implementing-runner-callbacks"],
- ["Automatic vs explicit callback registration","automatic-vs-explicit-registration"]
+ ["Automatic vs explicit callback registration","automatic-vs-explicit-registration"],
+ ["Shutdown()","shutdown-command"],
+ ["OnShutdown()","on-shutdown"],
+ ["OnDisconnectedFromServer()","on-disconnected-from-server"],
+ ["OnShutdown vs OnDisconnectedFromServer","shutdown-vs-disconnected"],
+ ["RemoveCallbacks()","remove-callbacks"]
 ]);
 
 export function photonDiagram(deck, front){
  if(deck !== "Multiplayer Game Development::Photon Fusion 2") return null;
  const id = diagrams.get(front.trim());
- return id ? "photon-fusion-2/"+id+".svg?v=4" : null;
+ return id ? "photon-fusion-2/"+id+".svg?v=5" : null;
 }
