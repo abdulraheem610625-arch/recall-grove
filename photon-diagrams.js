@@ -87,7 +87,15 @@ const diagrams = new Map([
  ["What is RunnerEnableVisibility?","runner-enable-visibility"],
  ["What is the NetworkRunner lifecycle?","network-runner-lifecycle"],
  ["What is StartGameResult.Ok?","start-game-result-ok"],
- ["What is ShutdownReason?","shutdown-reason"]
+ ["What is ShutdownReason?","shutdown-reason"],
+ ["Unity Multiplayer Play Mode","unity-multiplayer-play-mode"],
+ ["GameMode.Client","game-mode-client"],
+ ["GameIdAlreadyExists","game-id-already-exists"],
+ ["Session name matching","session-name-matching"],
+ ["PlayerCount vs ActivePlayers","player-count-vs-active-players"],
+ ["LINQ Count()","linq-count"],
+ ["Why prevent simultaneous NetworkRunner starts?","prevent-simultaneous-starts"],
+ ["Photon Fusion 2 evolving concept map","evolving-concept-map"]
 ]);
 
 export function photonDiagram(deck, front){
