@@ -133,11 +133,20 @@ const diagrams = new Map([
  ["IsOpen vs IsVisible","is-open-vs-is-visible"],
  ["SessionInfo.Properties","session-info-properties"],
  ["List<SessionInfo>","list-session-info"],
- ["Checking session availability","checking-session-availability"]
+ ["Checking session availability","checking-session-availability"],
+ ["OnSessionListUpdated()","on-session-list-updated"],
+ ["Joining a selected session","joining-selected-session"],
+ ["Does every player have a separate NetworkManager?","separate-network-manager"],
+ ["Does every player have a separate NetworkRunner?","separate-network-runner"],
+ ["Is runner.AddCallbacks(this) local or global?","local-callback-registration"],
+ ["Does OnPlayerJoined execute on every computer?","on-player-joined-each-computer"],
+ ["runner != null vs runner.IsRunning","runner-null-vs-running"],
+ ["IsRunning vs IsServer vs IsClient","running-vs-server-vs-client"],
+ ["Why check IsRunning before Shutdown()?","why-check-running-before-shutdown"]
 ]);
 
 export function photonDiagram(deck, front){
  if(deck !== "Multiplayer Game Development::Photon Fusion 2") return null;
  const id = diagrams.get(front.trim());
- return id ? "photon-fusion-2/"+id+".svg?v=9" : null;
+ return id ? "photon-fusion-2/"+id+".svg?v=10" : null;
 }
