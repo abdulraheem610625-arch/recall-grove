@@ -95,11 +95,20 @@ const diagrams = new Map([
  ["PlayerCount vs ActivePlayers","player-count-vs-active-players"],
  ["LINQ Count()","linq-count"],
  ["Why prevent simultaneous NetworkRunner starts?","prevent-simultaneous-starts"],
- ["Photon Fusion 2 evolving concept map","evolving-concept-map"]
+ ["Photon Fusion 2 evolving concept map","evolving-concept-map"],
+ ["Callback","callback"],
+ ["Polling","polling"],
+ ["Polling vs callbacks","polling-vs-callbacks"],
+ ["C# interface","csharp-interface"],
+ ["INetworkRunnerCallbacks","network-runner-callbacks"],
+ ["OnPlayerJoined","on-player-joined"],
+ ["Host and Client connection","host-client-connection"],
+ ["Direct connection","direct-connection"],
+ ["Missing scene warning","missing-scene-warning"]
 ]);
 
 export function photonDiagram(deck, front){
  if(deck !== "Multiplayer Game Development::Photon Fusion 2") return null;
  const id = diagrams.get(front.trim());
- return id ? "photon-fusion-2/"+id+".svg?v=2" : null;
+ return id ? "photon-fusion-2/"+id+".svg?v=3" : null;
 }

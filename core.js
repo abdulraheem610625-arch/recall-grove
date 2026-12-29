@@ -64,7 +64,17 @@ export function mergeRepoCards(state, incoming, newId=()=>crypto.randomUUID()) {
   existing.add(signature); decks.add(card.deck);
   cards.push({...card,id:newId()});
  }
- return {state:seen.size===(state.repoSeen?.length??0)?state:{...state,cards,decks:[...decks],repoSeen:[...seen]},added:cards.length-state.cards.length};
+ const mapRevision=incoming.find(({card})=>card.deck==='Multiplayer Game Development::Photon Fusion 2'&&card.front==='Photon Fusion 2 evolving concept map')?.card.tags.find(tag=>/^concept_map_v\d+$/.test(tag));
+ const mapIds=new Set(cards.filter(c=>c.deck==='Multiplayer Game Development::Photon Fusion 2'&&c.front==='Photon Fusion 2 evolving concept map').map(c=>c.id));
+ const resetMap=mapRevision&&state.conceptMapRevision!==mapRevision&&mapIds.size>0;
+ const next=seen.size===(state.repoSeen?.length??0)&&!resetMap?state:{...state,cards,decks:[...decks],repoSeen:[...seen]};
+ if(resetMap){
+  next.conceptMapRevision=mapRevision;
+  next.cards=cards.map(c=>mapIds.has(c.id)?{...c,schedule:null}:c);
+  next.reviews=state.reviews.filter(r=>!mapIds.has(r.cardId));
+  if(state.dailyStudy)next.dailyStudy={...state.dailyStudy,turns:(state.dailyStudy.turns??[]).filter(t=>!mapIds.has(t.id))};
+ }
+ return {state:next,added:cards.length-state.cards.length};
 }
 function restoreDaily(raw){
  if(!record(raw)||!Number.isInteger(raw.minutes)||raw.minutes<1||raw.minutes>120)return null;
@@ -111,7 +121,7 @@ export function parseBackup(raw,clean) {
  const laterCards=restoreLaterCards(s.laterCards);
  const dailyStudy=restoreDaily(s.dailyStudy), cardEdits=readCardEdits(s.cardEdits);
  const repoSeen=Array.isArray(s.repoSeen)?[...new Set(s.repoSeen.filter(x=>typeof x==='string' && /^[0-9a-f]{64}$/.test(x)))]:[];
-  return {schema:1,cards,decks:[...new Set(s.decks)],reviews,...(geography?{geography}:{}),...(geographyTrial?{geographyTrial}:{}),...(geographyPhotos?{geographyPhotos}:{}),...(brainAnatomy?{brainAnatomy}:{}),...(biologySociety?{biologySociety}:{}),...(repoSeen.length?{repoSeen}:{}),...(dailyStudy?{dailyStudy}:{}),...(Object.keys(laterCards).length?{laterCards}:{}),...(Object.keys(cardEdits).length?{cardEdits}:{})};
+  return {schema:1,cards,decks:[...new Set(s.decks)],reviews,...(geography?{geography}:{}),...(geographyTrial?{geographyTrial}:{}),...(geographyPhotos?{geographyPhotos}:{}),...(brainAnatomy?{brainAnatomy}:{}),...(biologySociety?{biologySociety}:{}),...(repoSeen.length?{repoSeen}:{}),...(/^concept_map_v\d+$/.test(s.conceptMapRevision??'')?{conceptMapRevision:s.conceptMapRevision}:{}),...(dailyStudy?{dailyStudy}:{}),...(Object.keys(laterCards).length?{laterCards}:{}),...(Object.keys(cardEdits).length?{cardEdits}:{})};
 }
-export const backup = (s) => JSON.stringify({format:'recall-rebuild',version:1,state:{schema:s.schema,cards:s.cards,decks:s.decks,reviews:s.reviews,...(s.geography?{geography:{unlocked:s.geography.unlocked,entries:s.geography.entries}}:{}),...(s.geographyTrial?{geographyTrial:{unlocked:s.geographyTrial.unlocked,entries:s.geographyTrial.entries}}:{}),...(s.geographyPhotos?{geographyPhotos:{unlocked:s.geographyPhotos.unlocked,entries:s.geographyPhotos.entries}}:{}),...(s.brainAnatomy?{brainAnatomy:{unlocked:1,entries:s.brainAnatomy.entries}}:{}),...(s.biologySociety?{biologySociety:{unlocked:1,entries:s.biologySociety.entries}}:{}),...(s.cardEdits?{cardEdits:s.cardEdits}:{}),...(s.laterCards?{laterCards:s.laterCards}:{}),...(s.dailyStudy?{dailyStudy:s.dailyStudy}:{}),...(s.repoSeen?.length?{repoSeen:s.repoSeen}:{})}},null,2);
+export const backup = (s) => JSON.stringify({format:'recall-rebuild',version:1,state:{schema:s.schema,cards:s.cards,decks:s.decks,reviews:s.reviews,...(s.geography?{geography:{unlocked:s.geography.unlocked,entries:s.geography.entries}}:{}),...(s.geographyTrial?{geographyTrial:{unlocked:s.geographyTrial.unlocked,entries:s.geographyTrial.entries}}:{}),...(s.geographyPhotos?{geographyPhotos:{unlocked:s.geographyPhotos.unlocked,entries:s.geographyPhotos.entries}}:{}),...(s.brainAnatomy?{brainAnatomy:{unlocked:1,entries:s.brainAnatomy.entries}}:{}),...(s.biologySociety?{biologySociety:{unlocked:1,entries:s.biologySociety.entries}}:{}),...(s.cardEdits?{cardEdits:s.cardEdits}:{}),...(s.laterCards?{laterCards:s.laterCards}:{}),...(s.dailyStudy?{dailyStudy:s.dailyStudy}:{}),...(s.repoSeen?.length?{repoSeen:s.repoSeen}:{}),...(s.conceptMapRevision?{conceptMapRevision:s.conceptMapRevision}:{})}},null,2);
 export const exportCSV = (s) => Papa.unparse(s.cards.map(c=>[c.front,c.back,c.tags.join(' '),c.deck,c.type]),{quotes:true,header:false,escapeFormulae:true}).replace(/^/,'"Front","Back","Tags","Deck","Type"\r\n');
