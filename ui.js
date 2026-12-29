@@ -234,6 +234,7 @@ function cardPictures(deck,card,back,lazy=false){
  if(diagram){
   const frame=studyImage(diagram,plain(card.front)+' — answer diagram',lazy);
   frame.classList.add('photon-diagram');
+  if(diagram.includes('evolving-concept-map'))frame.classList.add('concept-map-diagram');
   return [frame];
  }
  if(!IMAGE_DECKS.includes(deck))return [];
