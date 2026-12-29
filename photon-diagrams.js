@@ -104,11 +104,17 @@ const diagrams = new Map([
  ["OnPlayerJoined","on-player-joined"],
  ["Host and Client connection","host-client-connection"],
  ["Direct connection","direct-connection"],
- ["Missing scene warning","missing-scene-warning"]
+ ["Missing scene warning","missing-scene-warning"],
+ ["AddCallbacks()","add-callbacks"],
+ ["this keyword","this-keyword"],
+ ["Callback registration timing","callback-registration-timing"],
+ ["OnPlayerLeft()","on-player-left"],
+ ["Implementing INetworkRunnerCallbacks","implementing-runner-callbacks"],
+ ["Automatic vs explicit callback registration","automatic-vs-explicit-registration"]
 ]);
 
 export function photonDiagram(deck, front){
  if(deck !== "Multiplayer Game Development::Photon Fusion 2") return null;
  const id = diagrams.get(front.trim());
- return id ? "photon-fusion-2/"+id+".svg?v=3" : null;
+ return id ? "photon-fusion-2/"+id+".svg?v=4" : null;
 }

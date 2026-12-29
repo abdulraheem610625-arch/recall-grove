@@ -66,7 +66,7 @@ export function mergeRepoCards(state, incoming, newId=()=>crypto.randomUUID()) {
  }
  const mapRevision=incoming.find(({card})=>card.deck==='Multiplayer Game Development::Photon Fusion 2'&&card.front==='Photon Fusion 2 evolving concept map')?.card.tags.find(tag=>/^concept_map_v\d+$/.test(tag));
  const mapIds=new Set(cards.filter(c=>c.deck==='Multiplayer Game Development::Photon Fusion 2'&&c.front==='Photon Fusion 2 evolving concept map').map(c=>c.id));
- const resetMap=mapRevision&&state.conceptMapRevision!==mapRevision&&mapIds.size>0;
+ const resetMap=mapRevision&&Number(mapRevision.slice(13))>Number(state.conceptMapRevision?.slice(13)??0)&&mapIds.size>0;
  const next=seen.size===(state.repoSeen?.length??0)&&!resetMap?state:{...state,cards,decks:[...decks],repoSeen:[...seen]};
  if(resetMap){
   next.conceptMapRevision=mapRevision;
