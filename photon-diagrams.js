@@ -239,11 +239,21 @@ const diagrams = new Map([
  ["Where does reconciliation happen and which parts does Fusion handle internally?","prediction-followup-where-does-reconciliation-happen-and-which-parts-does-fusion-handle-internally"],
  ["Predicting ammunition vs applying authoritative damage","prediction-followup-predicting-ammunition-vs-applying-authoritative-damage"],
  ["What happens when a predicted firing action is rejected?","prediction-followup-what-happens-when-a-predicted-firing-action-is-rejected"],
- ["What networking operations does Fusion handle versus the developer?","prediction-followup-what-networking-operations-does-fusion-handle-versus-the-developer"]
+ ["What networking operations does Fusion handle versus the developer?","prediction-followup-what-networking-operations-does-fusion-handle-versus-the-developer"],
+ ["What is a modifier in C#?","async-followup-what-is-a-modifier-in-c"],
+ ["What is a method modifier?","async-followup-what-is-a-method-modifier"],
+ ["What is synchronous programming?","async-followup-what-is-synchronous-programming"],
+ ["What is asynchronous programming?","async-followup-what-is-asynchronous-programming"],
+ ["What is the difference between synchronous and asynchronous programming?","async-followup-what-is-the-difference-between-synchronous-and-asynchronous-programming"],
+ ["What is the difference between Thread.Sleep(5000) and await Task.Delay(5000)?","async-followup-what-is-the-difference-between-thread-sleep-and-await-task-delay-"],
+ ["Does session.ActivePlayerCount exist in Photon Fusion 2?","async-followup-does-session-activeplayercount-exist-in-photon-fusion-"],
+ ["What is the difference between session.PlayerCount and runner.ActivePlayers?","async-followup-what-is-the-difference-between-session-playercount-and-runner-activeplayers"],
+ ["Does a NetworkRunner belong to a player or a session?","async-followup-does-a-networkrunner-belong-to-a-player-or-a-session"],
+ ["What does foreach (PlayerRef player in runner.ActivePlayers) mean?","async-followup-what-does-foreach-playerref-player-in-runner-activeplayers-mean"]
 ]);
 
 export function photonDiagram(deck, front){
  if(deck !== "Multiplayer Game Development::Photon Fusion 2") return null;
  const id = diagrams.get(front.trim());
- return id ? "photon-fusion-2/"+id+".svg?v=13" : null;
+ return id ? "photon-fusion-2/"+id+".svg?v=14" : null;
 }

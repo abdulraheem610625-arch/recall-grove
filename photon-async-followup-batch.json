@@ -1,0 +1,54 @@
+{
+  "batchTag": "photon_async_followup",
+  "baseCommit": "516587d",
+  "deck": "Multiplayer Game Development::Photon Fusion 2",
+  "newCards": [
+    {
+      "front": "What is a modifier in C#?",
+      "diagram": "public/photon-fusion-2/async-followup-what-is-a-modifier-in-c.svg"
+    },
+    {
+      "front": "What is a method modifier?",
+      "diagram": "public/photon-fusion-2/async-followup-what-is-a-method-modifier.svg"
+    },
+    {
+      "front": "What is synchronous programming?",
+      "diagram": "public/photon-fusion-2/async-followup-what-is-synchronous-programming.svg"
+    },
+    {
+      "front": "What is asynchronous programming?",
+      "diagram": "public/photon-fusion-2/async-followup-what-is-asynchronous-programming.svg"
+    },
+    {
+      "front": "What is the difference between synchronous and asynchronous programming?",
+      "diagram": "public/photon-fusion-2/async-followup-what-is-the-difference-between-synchronous-and-asynchronous-programming.svg"
+    },
+    {
+      "front": "What is the difference between Thread.Sleep(5000) and await Task.Delay(5000)?",
+      "diagram": "public/photon-fusion-2/async-followup-what-is-the-difference-between-thread-sleep-and-await-task-delay-.svg"
+    },
+    {
+      "front": "Does session.ActivePlayerCount exist in Photon Fusion 2?",
+      "diagram": "public/photon-fusion-2/async-followup-does-session-activeplayercount-exist-in-photon-fusion-.svg"
+    },
+    {
+      "front": "What is the difference between session.PlayerCount and runner.ActivePlayers?",
+      "diagram": "public/photon-fusion-2/async-followup-what-is-the-difference-between-session-playercount-and-runner-activeplayers.svg"
+    },
+    {
+      "front": "Does a NetworkRunner belong to a player or a session?",
+      "diagram": "public/photon-fusion-2/async-followup-does-a-networkrunner-belong-to-a-player-or-a-session.svg"
+    },
+    {
+      "front": "What does foreach (PlayerRef player in runner.ActivePlayers) mean?",
+      "diagram": "public/photon-fusion-2/async-followup-what-does-foreach-playerref-player-in-runner-activeplayers-mean.svg"
+    }
+  ],
+  "improvedExistingCards": [
+    "What is async in C#?",
+    "What is await in C#?"
+  ],
+  "replacedExistingDiagrams": [],
+  "conceptMapRevision": "concept_map_v13",
+  "rollbackNote": "If requested, remove only this batch of exact tagged imported cards from local study collections and associated review records and daily turns. Keep all other IDs and schedules. Restore previous answer mappings and concept map from baseCommit if restoring the whole batch, using a new concept-map revision. The app imports add-only, so a Git revert alone will not remove already imported cards."
+}
