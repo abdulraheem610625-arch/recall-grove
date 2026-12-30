@@ -1,0 +1,91 @@
+{
+  "batchTag": "photon_task_iterator",
+  "baseCommit": "6a7dac6",
+  "deck": "Multiplayer Game Development::Photon Fusion 2",
+  "newCards": [
+    {
+      "front": "What is a Task?",
+      "diagram": "public/photon-fusion-2/task-iterator-what-is-a-task.svg"
+    },
+    {
+      "front": "Is Task a thread?",
+      "diagram": "public/photon-fusion-2/task-iterator-is-task-a-thread.svg"
+    },
+    {
+      "front": "What are generics? Compare C++ templates with C# generics.",
+      "diagram": "public/photon-fusion-2/task-iterator-what-are-generics-compare-c-templates-with-c-generics.svg"
+    },
+    {
+      "front": "Task vs Task&lt;T&gt;",
+      "diagram": "public/photon-fusion-2/task-iterator-task-vs-task-t.svg"
+    },
+    {
+      "front": "Calling an asynchronous method with and without await",
+      "diagram": "public/photon-fusion-2/task-iterator-calling-an-asynchronous-method-with-and-without-await.svg"
+    },
+    {
+      "front": "async void vs async Task vs async Task&lt;T&gt;",
+      "diagram": "public/photon-fusion-2/task-iterator-async-void-vs-async-task-vs-async-task-t.svg"
+    },
+    {
+      "front": "Why can't an async void method be awaited?",
+      "diagram": "public/photon-fusion-2/task-iterator-why-can-t-an-async-void-method-be-awaited.svg"
+    },
+    {
+      "front": "Why is async void commonly used for Unity button callbacks?",
+      "diagram": "public/photon-fusion-2/task-iterator-why-is-async-void-commonly-used-for-unity-button-callbacks.svg"
+    },
+    {
+      "front": "Explain Task&lt;StartGameResult&gt; and runner.StartGame(args).",
+      "diagram": "public/photon-fusion-2/task-iterator-explain-task-startgameresult-and-runner-startgame-args.svg"
+    },
+    {
+      "front": "Explain StartGameResult result = await runner.StartGame(args) using separate statements.",
+      "diagram": "public/photon-fusion-2/task-iterator-explain-startgameresult-result-await-runner-startgame-args-using-separate-statements.svg"
+    },
+    {
+      "front": "What is enumeration?",
+      "diagram": "public/photon-fusion-2/task-iterator-what-is-enumeration.svg"
+    },
+    {
+      "front": "What is IEnumerator?",
+      "diagram": "public/photon-fusion-2/task-iterator-what-is-ienumerator.svg"
+    },
+    {
+      "front": "IEnumerator.MoveNext(), Current and Reset().",
+      "diagram": "public/photon-fusion-2/task-iterator-ienumerator-movenext-current-and-reset.svg"
+    },
+    {
+      "front": "Why does MoveNext() return a boolean?",
+      "diagram": "public/photon-fusion-2/task-iterator-why-does-movenext-return-a-boolean.svg"
+    },
+    {
+      "front": "How does foreach use enumeration?",
+      "diagram": "public/photon-fusion-2/task-iterator-how-does-foreach-use-enumeration.svg"
+    },
+    {
+      "front": "IEnumerable vs IEnumerator.",
+      "diagram": "public/photon-fusion-2/task-iterator-ienumerable-vs-ienumerator.svg"
+    },
+    {
+      "front": "return vs yield return.",
+      "diagram": "public/photon-fusion-2/task-iterator-return-vs-yield-return.svg"
+    },
+    {
+      "front": "When does an iterator method's body start executing?",
+      "diagram": "public/photon-fusion-2/task-iterator-when-does-an-iterator-method-s-body-start-executing.svg"
+    },
+    {
+      "front": "How does a compiler-generated state machine remember local variables and execution position?",
+      "diagram": "public/photon-fusion-2/task-iterator-how-does-a-compiler-generated-state-machine-remember-local-variables-and-execution-position.svg"
+    },
+    {
+      "front": "Is IEnumerator a modifier or a return type?",
+      "diagram": "public/photon-fusion-2/task-iterator-is-ienumerator-a-modifier-or-a-return-type.svg"
+    }
+  ],
+  "improvedExistingCards": [],
+  "replacedExistingDiagrams": [],
+  "conceptMapRevision": "concept_map_v14",
+  "rollbackNote": "If requested, remove only this batch of exact tagged imported cards from local study collections and associated review records and daily turns. Keep all other IDs and schedules. Restore previous answer mappings and concept map from baseCommit if restoring the whole batch, using a new concept-map revision. The app imports add-only, so a Git revert alone will not remove already imported cards."
+}

@@ -249,11 +249,31 @@ const diagrams = new Map([
  ["Does session.ActivePlayerCount exist in Photon Fusion 2?","async-followup-does-session-activeplayercount-exist-in-photon-fusion-"],
  ["What is the difference between session.PlayerCount and runner.ActivePlayers?","async-followup-what-is-the-difference-between-session-playercount-and-runner-activeplayers"],
  ["Does a NetworkRunner belong to a player or a session?","async-followup-does-a-networkrunner-belong-to-a-player-or-a-session"],
- ["What does foreach (PlayerRef player in runner.ActivePlayers) mean?","async-followup-what-does-foreach-playerref-player-in-runner-activeplayers-mean"]
+ ["What does foreach (PlayerRef player in runner.ActivePlayers) mean?","async-followup-what-does-foreach-playerref-player-in-runner-activeplayers-mean"],
+ ["What is a Task?","task-iterator-what-is-a-task"],
+ ["Is Task a thread?","task-iterator-is-task-a-thread"],
+ ["What are generics? Compare C++ templates with C# generics.","task-iterator-what-are-generics-compare-c-templates-with-c-generics"],
+ ["Task vs Task<T>","task-iterator-task-vs-task-t"],
+ ["Calling an asynchronous method with and without await","task-iterator-calling-an-asynchronous-method-with-and-without-await"],
+ ["async void vs async Task vs async Task<T>","task-iterator-async-void-vs-async-task-vs-async-task-t"],
+ ["Why can't an async void method be awaited?","task-iterator-why-can-t-an-async-void-method-be-awaited"],
+ ["Why is async void commonly used for Unity button callbacks?","task-iterator-why-is-async-void-commonly-used-for-unity-button-callbacks"],
+ ["Explain Task<StartGameResult> and runner.StartGame(args).","task-iterator-explain-task-startgameresult-and-runner-startgame-args"],
+ ["Explain StartGameResult result = await runner.StartGame(args) using separate statements.","task-iterator-explain-startgameresult-result-await-runner-startgame-args-using-separate-statements"],
+ ["What is enumeration?","task-iterator-what-is-enumeration"],
+ ["What is IEnumerator?","task-iterator-what-is-ienumerator"],
+ ["IEnumerator.MoveNext(), Current and Reset().","task-iterator-ienumerator-movenext-current-and-reset"],
+ ["Why does MoveNext() return a boolean?","task-iterator-why-does-movenext-return-a-boolean"],
+ ["How does foreach use enumeration?","task-iterator-how-does-foreach-use-enumeration"],
+ ["IEnumerable vs IEnumerator.","task-iterator-ienumerable-vs-ienumerator"],
+ ["return vs yield return.","task-iterator-return-vs-yield-return"],
+ ["When does an iterator method's body start executing?","task-iterator-when-does-an-iterator-method-s-body-start-executing"],
+ ["How does a compiler-generated state machine remember local variables and execution position?","task-iterator-how-does-a-compiler-generated-state-machine-remember-local-variables-and-execution-position"],
+ ["Is IEnumerator a modifier or a return type?","task-iterator-is-ienumerator-a-modifier-or-a-return-type"]
 ]);
 
 export function photonDiagram(deck, front){
  if(deck !== "Multiplayer Game Development::Photon Fusion 2") return null;
  const id = diagrams.get(front.trim());
- return id ? "photon-fusion-2/"+id+".svg?v=14" : null;
+ return id ? "photon-fusion-2/"+id+".svg?v=15" : null;
 }
