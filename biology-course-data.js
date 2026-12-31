@@ -7747,5 +7747,785 @@ export const COURSE_CARDS = [
     "alt": "A shield over a bacterial group is supported by hygiene, professional care and vaccination icons.",
     "tier": 1,
     "videoId": "znnp-Ivj2ek"
+  },
+  {
+    "id": "bfc-113-plant-diversity",
+    "lesson": 113,
+    "index": 441,
+    "term": "Plant Diversity",
+    "question": "How do mosses, ferns and flowering plants differ?",
+    "definition": "Plants vary in transport and reproductive structures. Mosses lack true vascular tissues; ferns have vascular tissues and reproduce using spores; flowering plants make flowers and seeds.",
+    "examples": [
+      "Moss grows on moist rocks.",
+      "A fern releases spores from its leaf undersides."
+    ],
+    "alt": "Small moss shoots, fern frond and flowering plant, each labeled with distinctive features.",
+    "tier": 1,
+    "videoId": "A_DF246uVlU"
+  },
+  {
+    "id": "bfc-113-root-stem-leaf",
+    "lesson": 113,
+    "index": 442,
+    "term": "Root, Stem and Leaf",
+    "question": "What are the jobs of the root, stem and leaf?",
+    "definition": "Roots usually absorb water and minerals and anchor the plant. Stems support leaves and carry materials. Leaves are often the main site of photosynthesis.",
+    "examples": [
+      "Carrot roots store food.",
+      "A sunflower stem supports its leaves."
+    ],
+    "alt": "Plant silhouette with root, stem and leaf individually labeled.",
+    "tier": 1,
+    "videoId": "A_DF246uVlU"
+  },
+  {
+    "id": "bfc-113-adaptations",
+    "lesson": 113,
+    "index": 443,
+    "term": "Plant Adaptations",
+    "question": "What is a plant adaptation?",
+    "definition": "An adaptation is an inherited trait that helps a plant survive or reproduce under particular conditions. Different habitats favor different traits.",
+    "examples": [
+      "A cactus stores water in a thick stem.",
+      "Water lilies have floating leaves exposed to sunlight."
+    ],
+    "alt": "Dry habitat with thick succulent stem and wet habitat with floating leaf.",
+    "tier": 1,
+    "videoId": "A_DF246uVlU"
+  },
+  {
+    "id": "bfc-114-xylem",
+    "lesson": 114,
+    "index": 444,
+    "term": "Xylem",
+    "question": "What is xylem and what does it carry?",
+    "definition": "Xylem is vascular tissue that moves water and dissolved minerals from roots through the plant. Many water-conducting xylem cells are hollow and dead at maturity.",
+    "examples": [
+      "Xylem carries root water into a rose leaf.",
+      "Tree xylem forms wood and supplies leaves with water."
+    ],
+    "alt": "Blue arrows show water moving upward in a plant and enlarged hollow vessels.",
+    "tier": 1,
+    "videoId": "jtuX7H05tmQ"
+  },
+  {
+    "id": "bfc-114-phloem",
+    "lesson": 114,
+    "index": 445,
+    "term": "Phloem",
+    "question": "What is phloem and what does it carry?",
+    "definition": "Phloem is living transport tissue that distributes sugars and other molecules from sources to sinks. Transport direction depends on which tissues produce or need resources.",
+    "examples": [
+      "Leaves send sugar to growing roots.",
+      "Stored sugar can move from a potato tuber toward new shoots."
+    ],
+    "alt": "Plant sugar movement plus enlarged phloem sieve tube and companion cell.",
+    "tier": 1,
+    "videoId": "jtuX7H05tmQ"
+  },
+  {
+    "id": "bfc-114-vascular-bundles",
+    "lesson": 114,
+    "index": 446,
+    "term": "Vascular Bundles",
+    "question": "What are vascular bundles?",
+    "definition": "Vascular bundles are groups of transport tissues, including xylem and phloem. Their placement varies across stems, leaves and plant types.",
+    "examples": [
+      "Sunflower stems have bundles arranged roughly in a ring.",
+      "Grass stems have bundles distributed through ground tissue."
+    ],
+    "alt": "Stylized stem cross-section with transport bundles enlarged to identify phloem and xylem.",
+    "tier": 1,
+    "videoId": "jtuX7H05tmQ"
+  },
+  {
+    "id": "bfc-115-transpiration",
+    "lesson": 115,
+    "index": 447,
+    "term": "Transpiration",
+    "question": "What is transpiration, and why does it matter?",
+    "definition": "Transpiration is water vapor loss from plant surfaces, mainly through stomata in leaves. This evaporation helps create tension that pulls water upward through a connected xylem column.",
+    "examples": [
+      "A leafy plant loses water into dry air.",
+      "Roots supply water as leaves transpire during daylight."
+    ],
+    "alt": "Water moves from soil upward through a plant, and vapor arrows leave the leaves.",
+    "tier": 1,
+    "videoId": "Kv_0udatlh8"
+  },
+  {
+    "id": "bfc-115-stomata",
+    "lesson": 115,
+    "index": 448,
+    "term": "Stomata and Guard Cells",
+    "question": "How do stomata control water loss?",
+    "definition": "Stomata are pores, surrounded by guard cells. Guard cells regulate pore size, balancing carbon dioxide uptake against water loss. Closing the pores usually reduces transpiration.",
+    "examples": [
+      "A well-watered leaf may open its stomata in light.",
+      "A drought-stressed plant may close stomata to reduce water loss."
+    ],
+    "alt": "Open and closed guard-cell pairs contrasted with a gas exchange pore.",
+    "tier": 1,
+    "videoId": "Kv_0udatlh8"
+  },
+  {
+    "id": "bfc-115-transpiration-rate",
+    "lesson": 115,
+    "index": 449,
+    "term": "Factors Affecting Transpiration",
+    "question": "How can environmental conditions change transpiration?",
+    "definition": "Dry air, warmth and air movement often increase evaporation from leaves, if water is available. High humidity reduces the gradient for evaporation; extreme drought can trigger stomatal closure.",
+    "examples": [
+      "A breeze may dry leaves faster.",
+      "A humid greenhouse often slows water loss."
+    ],
+    "alt": "Conceptual curve of water loss increasing with wind speed, not measured data.",
+    "tier": 1,
+    "videoId": "Kv_0udatlh8"
+  },
+  {
+    "id": "bfc-115-root-uptake",
+    "lesson": 115,
+    "index": 450,
+    "term": "Root Water Uptake",
+    "question": "How do roots take up water?",
+    "definition": "Water moves into roots along water-potential gradients, including by osmosis across cell membranes. Root hairs extend the surface contacting soil, and water then moves toward xylem.",
+    "examples": [
+      "Bean root hairs absorb water from moist soil.",
+      "Very salty soil can make water uptake harder."
+    ],
+    "alt": "Root hair extends into soil and arrows indicate water entering the hair and root.",
+    "tier": 1,
+    "videoId": "Kv_0udatlh8"
+  },
+  {
+    "id": "bfc-116-plant-hormone",
+    "lesson": 116,
+    "index": 451,
+    "term": "Plant Hormones",
+    "question": "What are plant hormones?",
+    "definition": "Plant hormones are signaling molecules that influence growth, development and responses to conditions. Small quantities can coordinate important changes in tissues.",
+    "examples": [
+      "Auxin influences shoot growth.",
+      "Ethylene helps regulate ripening in many fruits."
+    ],
+    "alt": "Two chemical signal labels point to a growing plant and ripening fruit.",
+    "tier": 1,
+    "videoId": "rKHIfsHX1aA"
+  },
+  {
+    "id": "bfc-116-phototropism",
+    "lesson": 116,
+    "index": 452,
+    "term": "Phototropism",
+    "question": "Why do shoots grow toward light?",
+    "definition": "Phototropism is directional growth in response to light. In many shoots, light triggers an unequal auxin distribution; cells on the shaded side grow more, curving the shoot toward light.",
+    "examples": [
+      "A houseplant bends toward a window.",
+      "A seedling curves toward a lamp."
+    ],
+    "alt": "Sunlight comes from the left; shoot curves left and shaded side is labeled auxin-rich.",
+    "tier": 1,
+    "videoId": "rKHIfsHX1aA"
+  },
+  {
+    "id": "bfc-116-gravitropism",
+    "lesson": 116,
+    "index": 453,
+    "term": "Gravitropism",
+    "question": "How do roots and shoots respond to gravity?",
+    "definition": "Gravitropism is directional growth in response to gravity. Most primary roots grow toward gravity, whereas most shoots grow away from it. Hormone redistribution helps coordinate the response.",
+    "examples": [
+      "A sideways seedling develops a downward root.",
+      "A young stem bends upward after a pot tips."
+    ],
+    "alt": "Seed and gravity arrow lead to a root growing down and shoot growing up.",
+    "tier": 1,
+    "videoId": "rKHIfsHX1aA"
+  },
+  {
+    "id": "bfc-116-thigmotropism",
+    "lesson": 116,
+    "index": 454,
+    "term": "Thigmotropism",
+    "question": "What is thigmotropism?",
+    "definition": "Thigmotropism is directional growth influenced by touch. Contact can create unequal growth on opposite sides of plant organs, allowing a structure to bend around a support.",
+    "examples": [
+      "Pea tendrils wrap around a stake.",
+      "A cucumber tendril coils around a wire."
+    ],
+    "alt": "A growing tendril curls around a vertical support.",
+    "tier": 1,
+    "videoId": "rKHIfsHX1aA"
+  },
+  {
+    "id": "bfc-117-flower-structure",
+    "lesson": 117,
+    "index": 455,
+    "term": "Flower Structure",
+    "question": "What are the main reproductive parts of a flower?",
+    "definition": "Stamens have anthers that produce pollen. A carpel includes the stigma that receives pollen, a style and an ovary containing ovules. Flowers may have one or both reproductive organ types.",
+    "examples": [
+      "Lily anthers release visible pollen.",
+      "The ovules inside a pea flower ovary can become seeds."
+    ],
+    "alt": "Flower cutaway showing anther, stigma, style, ovary and ovules.",
+    "tier": 1,
+    "videoId": "QMBGMUgAqCs"
+  },
+  {
+    "id": "bfc-117-pollination",
+    "lesson": 117,
+    "index": 456,
+    "term": "Pollination",
+    "question": "What is pollination?",
+    "definition": "Pollination is the movement of pollen from an anther to a stigma. It can happen by animals, wind or other means, and may occur within the same plant or between plants.",
+    "examples": [
+      "Bees carry pollen between apple flowers.",
+      "Wind transports grass pollen."
+    ],
+    "alt": "Bee and dotted arrow transfer pollen between two flowers.",
+    "tier": 1,
+    "videoId": "QMBGMUgAqCs"
+  },
+  {
+    "id": "bfc-117-fertilization",
+    "lesson": 117,
+    "index": 457,
+    "term": "Flower Fertilization",
+    "question": "How does a flowering plant achieve fertilization?",
+    "definition": "After compatible pollen reaches a stigma, it can grow a tube toward an ovule. In flowering plants, one sperm fuses with the egg to make a zygote, and another contributes to the food-supporting endosperm.",
+    "examples": [
+      "Pollen tubes grow in a lily style.",
+      "Fertilized ovules in a bean pod become seeds."
+    ],
+    "alt": "Pollen grain on stigma, tube growing toward the inside of a cutaway ovule.",
+    "tier": 1,
+    "videoId": "QMBGMUgAqCs"
+  },
+  {
+    "id": "bfc-117-seed-fruit",
+    "lesson": 117,
+    "index": 458,
+    "term": "Seed and Fruit Formation",
+    "question": "What becomes a seed and what becomes a fruit?",
+    "definition": "After fertilization, an ovule normally develops into a seed with an embryo, while the ovary develops into the fruit. Some fruits include additional flower tissues.",
+    "examples": [
+      "Peas are seeds inside a fruit called a pod.",
+      "A peach contains a seed within a hard inner fruit layer."
+    ],
+    "alt": "Flower, enlarged ovary with seed, and mature fruit containing seed.",
+    "tier": 1,
+    "videoId": "QMBGMUgAqCs"
+  },
+  {
+    "id": "bfc-117-germination",
+    "lesson": 117,
+    "index": 459,
+    "term": "Seed Germination",
+    "question": "What happens during seed germination?",
+    "definition": "Germination begins when a viable seed resumes growth under suitable conditions. Water activates the seed, oxygen supports respiration, and the first root normally emerges before the shoot.",
+    "examples": [
+      "A soaked bean produces a small root.",
+      "A wheat seed can sprout in moist soil."
+    ],
+    "alt": "Four stages show seed swelling, root emerging, seedling and growing plant.",
+    "tier": 1,
+    "videoId": "QMBGMUgAqCs"
+  },
+  {
+    "id": "bfc-118-food-chain",
+    "lesson": 118,
+    "index": 460,
+    "term": "Food Chain",
+    "question": "What does a food chain show?",
+    "definition": "A food chain shows one path by which organisms obtain food and energy. Arrows point from the organism being eaten toward the organism that consumes it.",
+    "examples": [
+      "Grass → rabbit → fox.",
+      "Algae → small fish → large fish."
+    ],
+    "alt": "Producer leaf, rabbit and predatory bird connected by feeding-energy arrows.",
+    "tier": 1,
+    "videoId": "-oVavgmveyY"
+  },
+  {
+    "id": "bfc-118-food-web",
+    "lesson": 118,
+    "index": 461,
+    "term": "Food Web",
+    "question": "How is a food web different from a food chain?",
+    "definition": "A food web combines several feeding chains into a network. It shows that most species have multiple food sources and may be eaten by several other organisms.",
+    "examples": [
+      "Owls may eat both rodents and insects.",
+      "A pond fish may eat several kinds of aquatic invertebrates."
+    ],
+    "alt": "Multiple producer and consumer paths lead toward a predator.",
+    "tier": 1,
+    "videoId": "-oVavgmveyY"
+  },
+  {
+    "id": "bfc-118-trophic-level",
+    "lesson": 118,
+    "index": 462,
+    "term": "Trophic Levels",
+    "question": "What is a trophic level?",
+    "definition": "A trophic level is a feeding position in an ecosystem. Producers make organic food, primary consumers eat producers, and secondary or higher consumers eat other consumers. Omnivores can occupy several levels.",
+    "examples": [
+      "A grasshopper eating grass is a primary consumer.",
+      "A frog eating grasshoppers is a secondary consumer."
+    ],
+    "alt": "Four stacked tiers from producers to tertiary consumers.",
+    "tier": 1,
+    "videoId": "-oVavgmveyY"
+  },
+  {
+    "id": "bfc-118-energy-pyramid",
+    "lesson": 118,
+    "index": 463,
+    "term": "Energy Pyramid",
+    "question": "Why is an energy pyramid narrower at higher levels?",
+    "definition": "Only a fraction of energy taken in at one trophic level becomes biomass available to the next. Organisms use energy in respiration, which releases heat, and some material is not eaten or digested.",
+    "examples": [
+      "Grass captures more energy than rabbits store in their bodies.",
+      "A top predator needs energy gathered across many prey organisms."
+    ],
+    "alt": "Illustrative values 10000, 1000, 100, 10 with arrows for heat loss.",
+    "tier": 1,
+    "videoId": "-oVavgmveyY"
+  },
+  {
+    "id": "bfc-118-decomposer",
+    "lesson": 118,
+    "index": 464,
+    "term": "Decomposers",
+    "question": "Why are decomposers important?",
+    "definition": "Decomposers such as many bacteria and fungi break down dead organisms and waste. They release nutrients into soil or water, where producers can reuse them.",
+    "examples": [
+      "Fungi break down a fallen log.",
+      "Soil bacteria break down dead leaves."
+    ],
+    "alt": "Dead leaf leads to a fungus and recycled soil nutrients.",
+    "tier": 1,
+    "videoId": "-oVavgmveyY"
+  },
+  {
+    "id": "bfc-119-mutualism",
+    "lesson": 119,
+    "index": 465,
+    "term": "Mutualism",
+    "question": "What is mutualism?",
+    "definition": "Mutualism is a relationship between different species in which both receive a benefit. The exact benefits and dependence vary among organisms.",
+    "examples": [
+      "A bee gets nectar while helping a flower reproduce.",
+      "Mycorrhizal fungi obtain plant sugars and can improve mineral uptake."
+    ],
+    "alt": "Bee and flower exchange nectar and pollination; both partners marked positive.",
+    "tier": 1,
+    "videoId": "rNjPI84sApQ"
+  },
+  {
+    "id": "bfc-119-commensalism",
+    "lesson": 119,
+    "index": 466,
+    "term": "Commensalism",
+    "question": "What is commensalism?",
+    "definition": "Commensalism is a relationship where one species benefits and the other has no measurable benefit or harm in that situation. In nature, effects can change with circumstances.",
+    "examples": [
+      "Some epiphytic plants grow on trees for better light.",
+      "A remora can gain transportation from a large shark with little effect on the shark."
+    ],
+    "alt": "A small remora attached beneath a shark with positive and neutral signs.",
+    "tier": 1,
+    "videoId": "rNjPI84sApQ"
+  },
+  {
+    "id": "bfc-119-parasitism",
+    "lesson": 119,
+    "index": 467,
+    "term": "Parasitism",
+    "question": "How does a parasite interact with its host?",
+    "definition": "A parasite benefits by living in or on a host and taking resources, while the host suffers a cost. Harm ranges from mild to severe.",
+    "examples": [
+      "A tick takes blood from a mammal.",
+      "A tapeworm absorbs nutrients inside an animal intestine."
+    ],
+    "alt": "Host receives a negative sign; parasite receives resources and a positive sign.",
+    "tier": 1,
+    "videoId": "rNjPI84sApQ"
+  },
+  {
+    "id": "bfc-119-competition",
+    "lesson": 119,
+    "index": 468,
+    "term": "Competition",
+    "question": "What is biological competition?",
+    "definition": "Competition occurs when organisms need the same limited resource. It may happen between individuals of one species or between different species.",
+    "examples": [
+      "Two plants compete for light.",
+      "Two bird species may compete for nesting cavities."
+    ],
+    "alt": "Two rabbits direct feeding toward one limited plant.",
+    "tier": 1,
+    "videoId": "rNjPI84sApQ"
+  },
+  {
+    "id": "bfc-119-predation",
+    "lesson": 119,
+    "index": 469,
+    "term": "Predation",
+    "question": "What is predation?",
+    "definition": "Predation occurs when one organism captures and eats another organism. Predators gain energy and prey are harmed or killed.",
+    "examples": [
+      "An owl catches a mouse.",
+      "A ladybird eats an aphid."
+    ],
+    "alt": "Predatory bird and rabbit with labeled predator and prey.",
+    "tier": 1,
+    "videoId": "rNjPI84sApQ"
+  },
+  {
+    "id": "bfc-120-population-growth",
+    "lesson": 120,
+    "index": 470,
+    "term": "Exponential Population Growth",
+    "question": "What is exponential population growth?",
+    "definition": "If individuals reproduce at a constant per-capita rate under ideal conditions, population growth can accelerate as the population becomes larger. Real populations usually encounter limits.",
+    "examples": [
+      "Bacteria can initially multiply quickly in fresh nutrient broth.",
+      "A newly introduced species may grow rapidly before food becomes limiting."
+    ],
+    "alt": "Conceptual J-shaped graph of population size versus time.",
+    "tier": 1,
+    "videoId": "KyAKEisg2PQ"
+  },
+  {
+    "id": "bfc-120-carrying-capacity",
+    "lesson": 120,
+    "index": 471,
+    "term": "Carrying Capacity",
+    "question": "What is carrying capacity?",
+    "definition": "Carrying capacity is the approximate population size that an environment can sustain over time with its available resources. It is often represented by K and can change as conditions change.",
+    "examples": [
+      "A pond can sustain only a limited number of fish.",
+      "A drought can lower a grassland’s carrying capacity for herbivores."
+    ],
+    "alt": "Conceptual S-shaped curve approaching a dashed carrying capacity line K.",
+    "tier": 1,
+    "videoId": "KyAKEisg2PQ"
+  },
+  {
+    "id": "bfc-120-limiting-factor",
+    "lesson": 120,
+    "index": 472,
+    "term": "Limiting Factors",
+    "question": "What limits a population’s growth?",
+    "definition": "A limiting factor is any condition or resource that restricts survival, reproduction or growth. Population size depends on the combined effects of many factors.",
+    "examples": [
+      "Low food supply limits deer numbers.",
+      "A hard freeze may kill insects regardless of their density."
+    ],
+    "alt": "Rabbit populations with abundant versus scarce plant resources.",
+    "tier": 1,
+    "videoId": "KyAKEisg2PQ"
+  },
+  {
+    "id": "bfc-120-density-dependence",
+    "lesson": 120,
+    "index": 473,
+    "term": "Density-dependent Limits",
+    "question": "How can population density affect a limiting factor?",
+    "definition": "A density-dependent effect becomes stronger or changes systematically as individuals become more crowded. Food competition and some infectious disease transmission are common examples.",
+    "examples": [
+      "Crowded plants may compete more for sunlight.",
+      "Close contact can make some diseases spread faster."
+    ],
+    "alt": "Identical-size panels show low density and high density, with fewer versus more contacts.",
+    "tier": 1,
+    "videoId": "KyAKEisg2PQ"
+  },
+  {
+    "id": "bfc-121-carbon-cycle",
+    "lesson": 121,
+    "index": 474,
+    "term": "Carbon Cycle",
+    "question": "How does carbon move through ecosystems?",
+    "definition": "Carbon moves among the atmosphere, water, organisms, soil and rocks. Photosynthesis takes up carbon dioxide; feeding transfers organic carbon; respiration and decomposition return some carbon to the environment. Burning fuels also releases carbon.",
+    "examples": [
+      "Trees absorb CO₂ during photosynthesis.",
+      "Animals return CO₂ to air by respiration."
+    ],
+    "alt": "Atmospheric carbon dioxide, tree, animal and soil carbon linked with directional flow arrows.",
+    "tier": 1,
+    "videoId": "NHqEthRCqQ4"
+  },
+  {
+    "id": "bfc-121-nitrogen-cycle",
+    "lesson": 121,
+    "index": 475,
+    "term": "Nitrogen Cycle",
+    "question": "Why do plants rely on the nitrogen cycle?",
+    "definition": "Most plants cannot use atmospheric nitrogen gas directly. Microorganisms convert nitrogen into usable forms, such as ammonium and nitrate, and return nitrogen to the atmosphere through processes including denitrification.",
+    "examples": [
+      "Plants absorb nitrate from soil.",
+      "Decomposers release ammonium from organic matter."
+    ],
+    "alt": "Atmospheric nitrogen, ammonium, nitrite and nitrate linked by fixation, nitrification, uptake and denitrification.",
+    "tier": 1,
+    "videoId": "NHqEthRCqQ4"
+  },
+  {
+    "id": "bfc-121-nitrogen-fixation",
+    "lesson": 121,
+    "index": 476,
+    "term": "Nitrogen Fixation",
+    "question": "What is nitrogen fixation?",
+    "definition": "Nitrogen fixation converts stable nitrogen gas into reactive nitrogen compounds. Certain bacteria and archaea perform biological fixation, sometimes in close association with plant roots.",
+    "examples": [
+      "Rhizobium bacteria in legume root nodules fix nitrogen.",
+      "Certain cyanobacteria fix nitrogen in aquatic habitats."
+    ],
+    "alt": "Atmospheric nitrogen enters a root-nodule microbe pathway and becomes ammonia or ammonium.",
+    "tier": 1,
+    "videoId": "NHqEthRCqQ4"
+  },
+  {
+    "id": "bfc-122-water-cycle",
+    "lesson": 122,
+    "index": 477,
+    "term": "Water Cycle",
+    "question": "How does water cycle through the environment?",
+    "definition": "Water changes location and sometimes phase through evaporation, condensation, precipitation, surface runoff, infiltration and plant transpiration. Solar energy and gravity help drive this cycle.",
+    "examples": [
+      "Water evaporates from the sea and forms clouds.",
+      "Rain flows down hills into rivers."
+    ],
+    "alt": "Mountain, cloud, pond and sun with arrows for evaporation, rain and runoff.",
+    "tier": 1,
+    "videoId": "al-do-HGuIk"
+  },
+  {
+    "id": "bfc-122-infiltration",
+    "lesson": 122,
+    "index": 478,
+    "term": "Infiltration and Runoff",
+    "question": "What is the difference between infiltration and runoff?",
+    "definition": "Infiltration is water entering soil. Runoff is water moving along the surface. Some infiltrated water reaches groundwater; rates depend on soil and land cover.",
+    "examples": [
+      "Rain can soak into garden soil.",
+      "Water may run quickly across paved roads."
+    ],
+    "alt": "Rain reaches ground, with arrows down into groundwater and horizontally across the surface.",
+    "tier": 1,
+    "videoId": "al-do-HGuIk"
+  },
+  {
+    "id": "bfc-122-evapotranspiration",
+    "lesson": 122,
+    "index": 479,
+    "term": "Evapotranspiration",
+    "question": "What does evapotranspiration mean?",
+    "definition": "Evapotranspiration is the combined transfer of water to the atmosphere by evaporation from surfaces and transpiration by plants. It helps return water from land to the air.",
+    "examples": [
+      "A lake loses water to evaporation.",
+      "A forest returns water vapor through leaf transpiration."
+    ],
+    "alt": "Water surface and tree both send vapor arrows upward.",
+    "tier": 1,
+    "videoId": "al-do-HGuIk"
+  },
+  {
+    "id": "bfc-123-primary-succession",
+    "lesson": 123,
+    "index": 480,
+    "term": "Primary Succession",
+    "question": "What is primary ecological succession?",
+    "definition": "Primary succession is community development on a surface without developed soil. Initial colonizers can help break down rock and accumulate organic material; conditions gradually allow other species to establish.",
+    "examples": [
+      "Lichens colonize newly exposed rock.",
+      "Plants gradually establish on new volcanic lava."
+    ],
+    "alt": "Four conceptual stages from bare rock to lichens, grasses and trees.",
+    "tier": 1,
+    "videoId": "uqEUzgVAF6g"
+  },
+  {
+    "id": "bfc-123-secondary-succession",
+    "lesson": 123,
+    "index": 481,
+    "term": "Secondary Succession",
+    "question": "What is secondary ecological succession?",
+    "definition": "Secondary succession is ecological change after disturbance in a place with existing soil and often surviving organisms or seeds. Recovery paths differ according to local conditions and disturbances.",
+    "examples": [
+      "A field becomes overgrown after farming stops.",
+      "A forest may regrow after a fire if soil remains."
+    ],
+    "alt": "Four conceptual recovery stages from disturbed soil through grasses, shrubs and trees.",
+    "tier": 1,
+    "videoId": "uqEUzgVAF6g"
+  },
+  {
+    "id": "bfc-124-biomagnification",
+    "lesson": 124,
+    "index": 482,
+    "term": "Biomagnification",
+    "question": "What is biomagnification?",
+    "definition": "Biomagnification is an increase in concentration of some persistent contaminants at higher trophic levels. Predators can receive contaminants accumulated in many prey. Not all chemicals biomagnify.",
+    "examples": [
+      "Mercury compounds can become concentrated in large predatory fish.",
+      "Persistent organic pollutants can build up in fish-eating birds."
+    ],
+    "alt": "Increasing red contaminant dots along plant, fish and bird food chain.",
+    "tier": 1,
+    "videoId": "TZk6vcmLcKw"
+  },
+  {
+    "id": "bfc-124-bioaccumulation",
+    "lesson": 124,
+    "index": 483,
+    "term": "Bioaccumulation",
+    "question": "How is bioaccumulation different from biomagnification?",
+    "definition": "Bioaccumulation is the buildup of a chemical inside an individual over time when uptake exceeds elimination. Biomagnification compares chemical concentration across feeding levels.",
+    "examples": [
+      "A fish absorbs mercury from food and water over time.",
+      "A mussel can accumulate certain contaminants while filtering water."
+    ],
+    "alt": "Food and water exposure arrows point into an individual fish retaining contaminant particles.",
+    "tier": 1,
+    "videoId": "TZk6vcmLcKw"
+  },
+  {
+    "id": "bfc-125-biodiversity",
+    "lesson": 125,
+    "index": 484,
+    "term": "Biodiversity",
+    "question": "What are the main kinds of biodiversity?",
+    "definition": "Biodiversity is the variety of living organisms and their environments. It includes genetic diversity within species, species diversity in communities and the variety of ecosystems.",
+    "examples": [
+      "Rice varieties show genetic diversity.",
+      "A coral reef contains many different species."
+    ],
+    "alt": "Three panels depict variation among flowers, multiple organism types and a habitat with land and water.",
+    "tier": 1,
+    "videoId": "GK_vRtHJZu4"
+  },
+  {
+    "id": "bfc-125-species-richness",
+    "lesson": 125,
+    "index": 485,
+    "term": "Species Richness",
+    "question": "What is species richness?",
+    "definition": "Species richness is the number of different species present in an area. It is different from abundance, which counts individuals, and does not by itself show how evenly species are represented.",
+    "examples": [
+      "A pond with five fish species has richness five for fish.",
+      "A plot containing only one species of grass, one rose species and one tulip species has plant richness three."
+    ],
+    "alt": "Three distinct organisms versus three of one organism type, with richness values.",
+    "tier": 1,
+    "videoId": "GK_vRtHJZu4"
+  },
+  {
+    "id": "bfc-125-habitat-loss",
+    "lesson": 125,
+    "index": 486,
+    "term": "Habitat Loss and Fragmentation",
+    "question": "How does habitat fragmentation threaten biodiversity?",
+    "definition": "Habitat fragmentation breaks a continuous habitat into smaller separated patches. It can reduce available resources, restrict movement and isolate breeding populations.",
+    "examples": [
+      "Roads divide a forest into separated patches.",
+      "Wetland drainage removes habitat for many aquatic species."
+    ],
+    "alt": "Continuous habitat compares with patches divided by a road.",
+    "tier": 1,
+    "videoId": "GK_vRtHJZu4"
+  },
+  {
+    "id": "bfc-126-smog",
+    "lesson": 126,
+    "index": 487,
+    "term": "Photochemical Smog",
+    "question": "How does photochemical smog form?",
+    "definition": "Photochemical smog forms when sunlight drives reactions involving pollutants such as nitrogen oxides and volatile organic compounds. Ground-level ozone and other pollutants can form, harming lungs and vegetation.",
+    "examples": [
+      "Vehicle emissions react under sunny urban conditions.",
+      "Hot sunny days can contribute to ozone episodes."
+    ],
+    "alt": "Urban emissions, sunlight and chemical-reaction arrow leading to ground-level ozone.",
+    "tier": 1,
+    "videoId": "CdbBwIgq4rs"
+  },
+  {
+    "id": "bfc-127-greenhouse-effect",
+    "lesson": 127,
+    "index": 488,
+    "term": "Greenhouse Effect",
+    "question": "Why do greenhouse gases warm Earth?",
+    "definition": "Sunlight warms Earth’s surface, which emits infrared radiation. Greenhouse gases absorb and re-emit some infrared energy, reducing the rate heat escapes to space. Human emissions can strengthen this natural effect.",
+    "examples": [
+      "Carbon dioxide absorbs particular infrared wavelengths.",
+      "Methane released by some human activities contributes to warming."
+    ],
+    "alt": "Sunlight reaches surface; infrared is emitted upward and some energy is re-emitted downward by greenhouse gases.",
+    "tier": 1,
+    "videoId": "yiw6_JakZFc"
+  },
+  {
+    "id": "bfc-127-climate-change",
+    "lesson": 127,
+    "index": 489,
+    "term": "Climate Change",
+    "question": "How is climate change different from daily weather?",
+    "definition": "Climate change is a persistent change in long-term weather patterns, including average temperature and precipitation. Individual hot days or cold days do not alone establish a long-term trend.",
+    "examples": [
+      "A long-term rise in global average temperature is climate change.",
+      "A rainy afternoon is a weather event."
+    ],
+    "alt": "Conceptual temperature-versus-decades graph with fluctuations and a rising long-term trend.",
+    "tier": 1,
+    "videoId": "yiw6_JakZFc"
+  },
+  {
+    "id": "bfc-127-climate-impact",
+    "lesson": 127,
+    "index": 490,
+    "term": "Climate Change and Ecosystems",
+    "question": "How can climate change affect living organisms?",
+    "definition": "Changing temperatures, rainfall, oceans and extreme events alter habitats and resources. Species may shift ranges, change their seasonal timing, adapt or decline when conditions become unsuitable.",
+    "examples": [
+      "Warm seawater can contribute to coral bleaching.",
+      "Changing rainfall can affect flowering times and food availability."
+    ],
+    "alt": "Two panels show warming ocean with fish and changed rain reaching a plant habitat.",
+    "tier": 1,
+    "videoId": "yiw6_JakZFc"
+  },
+  {
+    "id": "bfc-128-ecological-levels",
+    "lesson": 128,
+    "index": 491,
+    "term": "Ecological Levels",
+    "question": "How do organism, population, community and ecosystem differ?",
+    "definition": "An organism is one individual. A population is individuals of one species in an area. A community includes interacting populations of different species. An ecosystem also includes the nonliving environment.",
+    "examples": [
+      "Rabbits in one field form a population.",
+      "A pond ecosystem includes fish, algae, water and dissolved minerals."
+    ],
+    "alt": "Individual rabbit, group of rabbits, mixed community and ecosystem with water.",
+    "tier": 1,
+    "videoId": "srpl5YRw-_U"
+  },
+  {
+    "id": "bfc-128-energy-vs-matter",
+    "lesson": 128,
+    "index": 492,
+    "term": "Energy Flow vs Matter Cycling",
+    "question": "Why is energy flow different from matter cycling?",
+    "definition": "Energy enters most ecosystems as sunlight, travels through feeding relationships and leaves mainly as heat. Atoms such as carbon and nitrogen can be transferred and reused repeatedly within ecosystems and the wider environment.",
+    "examples": [
+      "Sunlight becomes chemical energy in leaves and eventually heat.",
+      "Nitrogen from dead organisms may return to soil and be taken up by roots."
+    ],
+    "alt": "Energy moves from sun through producer toward heat, while matter circulates between environment and organisms.",
+    "tier": 1,
+    "videoId": "srpl5YRw-_U"
   }
 ];
