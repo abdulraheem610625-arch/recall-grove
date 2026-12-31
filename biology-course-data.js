@@ -8527,5 +8527,740 @@ export const COURSE_CARDS = [
     "alt": "Energy moves from sun through producer toward heat, while matter circulates between environment and organisms.",
     "tier": 1,
     "videoId": "srpl5YRw-_U"
+  },
+  {
+    "id": "bfc-129-systems",
+    "lesson": 129,
+    "index": 493,
+    "term": "Organ systems",
+    "question": "What is an organ system?",
+    "definition": "Several organs cooperating to perform important body functions.",
+    "examples": [
+      "Heart and blood vessels move blood.",
+      "Stomach and intestines process food."
+    ],
+    "alt": "Body silhouette links heart and lung to circulation and breathing.",
+    "tier": 1,
+    "videoId": "0JDCViWGn-0"
+  },
+  {
+    "id": "bfc-129-levels",
+    "lesson": 129,
+    "index": 494,
+    "term": "From cells to organs",
+    "question": "How are body structures organized?",
+    "definition": "Similar cells form tissues; different tissues cooperate in an organ; organs work together in systems.",
+    "examples": [
+      "Muscle cells make cardiac muscle tissue.",
+      "Heart, arteries and veins form the circulatory system."
+    ],
+    "alt": "Cell, sheet of muscle tissue, heart and vessel network increase in scale.",
+    "tier": 1,
+    "videoId": "0JDCViWGn-0"
+  },
+  {
+    "id": "bfc-129-integration",
+    "lesson": 129,
+    "index": 495,
+    "term": "Systems cooperate",
+    "question": "How do organs cooperate when you exercise?",
+    "definition": "Lungs bring oxygen into blood, heart increases delivery, muscles use oxygen and nutrients, and waste products return to lungs and other organs.",
+    "examples": [
+      "Running raises muscle oxygen demand.",
+      "Breathing increases during cycling."
+    ],
+    "alt": "Lung, heart, and muscle linked by oxygen delivery arrows.",
+    "tier": 1,
+    "videoId": "0JDCViWGn-0"
+  },
+  {
+    "id": "bfc-130-epithelial",
+    "lesson": 130,
+    "index": 496,
+    "term": "Epithelial tissue",
+    "question": "What does epithelial tissue do?",
+    "definition": "It covers surfaces and lines organs; it can protect, absorb or secrete.",
+    "examples": [
+      "Skin surface forms a protective covering.",
+      "Intestinal lining absorbs nutrients."
+    ],
+    "alt": "Tightly packed epithelial cells form a protective sheet above a basement layer.",
+    "tier": 1,
+    "videoId": "5j8j7BhCCEg"
+  },
+  {
+    "id": "bfc-130-connective",
+    "lesson": 130,
+    "index": 497,
+    "term": "Connective tissue",
+    "question": "Why is connective tissue important?",
+    "definition": "It supports, connects, protects or transports substances in the body; its cells are often embedded in extracellular material.",
+    "examples": [
+      "Bone supports the body.",
+      "Blood transports oxygen and nutrients."
+    ],
+    "alt": "Fiber-rich connective tissue, bone and blood illustrating varied matrix.",
+    "tier": 1,
+    "videoId": "5j8j7BhCCEg"
+  },
+  {
+    "id": "bfc-130-muscular",
+    "lesson": 130,
+    "index": 498,
+    "term": "Muscle tissue",
+    "question": "What are the three major muscle tissue types?",
+    "definition": "Skeletal muscle usually moves bones voluntarily; cardiac muscle pumps the heart; smooth muscle moves contents through hollow organs.",
+    "examples": [
+      "Skeletal muscle bends the elbow.",
+      "Smooth muscle moves food through the gut."
+    ],
+    "alt": "Striped skeletal cells, branched cardiac muscle and tapered smooth muscle.",
+    "tier": 1,
+    "videoId": "5j8j7BhCCEg"
+  },
+  {
+    "id": "bfc-130-nervous",
+    "lesson": 130,
+    "index": 499,
+    "term": "Nervous tissue",
+    "question": "What does nervous tissue do?",
+    "definition": "Neurons transmit electrical and chemical signals; supporting glial cells help maintain normal function.",
+    "examples": [
+      "Sensory neurons carry touch information.",
+      "Motor neurons signal muscles."
+    ],
+    "alt": "Neuron branches, cell body, axon and terminals; small glial cells alongside.",
+    "tier": 1,
+    "videoId": "5j8j7BhCCEg"
+  },
+  {
+    "id": "bfc-131-layers",
+    "lesson": 131,
+    "index": 500,
+    "term": "Skin layers",
+    "question": "What are the main layers beneath the skin surface?",
+    "definition": "The epidermis is the outer skin layer; dermis contains vessels, nerves and glands; subcutaneous tissue beneath stores fat and cushions.",
+    "examples": [
+      "Epidermis acts as a barrier.",
+      "Dermal vessels help regulate temperature."
+    ],
+    "alt": "Skin cross-section with epidermis, dermis, hair and yellow subcutaneous adipose tissue.",
+    "tier": 1,
+    "videoId": "t1iQHHJ0YyE"
+  },
+  {
+    "id": "bfc-131-barrier",
+    "lesson": 131,
+    "index": 501,
+    "term": "Skin barrier",
+    "question": "How does skin protect the body?",
+    "definition": "The outer layer limits water loss and blocks many external hazards, while immune defenses help respond to breaches.",
+    "examples": [
+      "Intact skin blocks many microbes.",
+      "Skin helps reduce dehydration."
+    ],
+    "alt": "Microbes above packed skin surface, droplets retained beneath it.",
+    "tier": 1,
+    "videoId": "t1iQHHJ0YyE"
+  },
+  {
+    "id": "bfc-131-sweat",
+    "lesson": 131,
+    "index": 502,
+    "term": "Sweat and temperature",
+    "question": "How can sweating cool the body?",
+    "definition": "Sweat takes heat from the skin as water evaporates. Cooling depends on evaporation, not simply producing sweat.",
+    "examples": [
+      "Sweat evaporates during a run.",
+      "High humidity can slow evaporation."
+    ],
+    "alt": "Coiled sweat gland and duct reaching skin, water drops and rising vapor arrows.",
+    "tier": 1,
+    "videoId": "t1iQHHJ0YyE"
+  },
+  {
+    "id": "bfc-132-functions",
+    "lesson": 132,
+    "index": 503,
+    "term": "Skeletal system",
+    "question": "What does the skeleton do?",
+    "definition": "It supports the body, protects organs, enables movement with muscles, stores minerals and houses marrow.",
+    "examples": [
+      "Skull shelters the brain.",
+      "Rib cage surrounds heart and lungs."
+    ],
+    "alt": "Simplified skeleton with skull rib cage and long limb bones highlighted.",
+    "tier": 1,
+    "videoId": "m26gr04HIVE"
+  },
+  {
+    "id": "bfc-132-bone-structure",
+    "lesson": 132,
+    "index": 504,
+    "term": "Bone structure",
+    "question": "How is bone built?",
+    "definition": "Dense compact bone provides strength, while internal spongy bone has a porous structure. Marrow in bone can produce blood cells.",
+    "examples": [
+      "Femur carries body weight.",
+      "Red marrow produces red blood cells."
+    ],
+    "alt": "Long bone cross-section shows compact shell, spongy end and marrow cavity.",
+    "tier": 1,
+    "videoId": "m26gr04HIVE"
+  },
+  {
+    "id": "bfc-132-joints",
+    "lesson": 132,
+    "index": 505,
+    "term": "Joints and cartilage",
+    "question": "What is a joint?",
+    "definition": "A place where bones meet. Many movable joints have smooth cartilage and fluid that reduce friction.",
+    "examples": [
+      "Knee bends and straightens.",
+      "Shoulder allows arm rotation."
+    ],
+    "alt": "Simplified knee joint with bone ends separated by blue cartilage and joint space.",
+    "tier": 1,
+    "videoId": "m26gr04HIVE"
+  },
+  {
+    "id": "bfc-133-sarcomere",
+    "lesson": 133,
+    "index": 506,
+    "term": "Sarcomere",
+    "question": "What is a sarcomere?",
+    "definition": "The repeating contractile unit between two Z discs in skeletal and cardiac muscle; actin and myosin are arranged within it.",
+    "examples": [
+      "A skeletal muscle fiber contains many sarcomeres.",
+      "Cardiac muscle also uses sarcomeres."
+    ],
+    "alt": "Two Z discs delimit blue thin and red thick filaments with overlap.",
+    "tier": 1,
+    "videoId": "dpxalWACO7k"
+  },
+  {
+    "id": "bfc-133-slide",
+    "lesson": 133,
+    "index": 507,
+    "term": "Sliding filament theory",
+    "question": "How does a muscle fiber shorten?",
+    "definition": "Myosin pulls actin toward the center of each sarcomere; filaments slide past each other without themselves becoming shorter.",
+    "examples": [
+      "A biceps muscle contracts.",
+      "Heart muscle contracts to pump blood."
+    ],
+    "alt": "Relaxed wide Z discs and contracted closer discs; same filament lengths.",
+    "tier": 1,
+    "videoId": "dpxalWACO7k"
+  },
+  {
+    "id": "bfc-133-calcium",
+    "lesson": 133,
+    "index": 508,
+    "term": "Calcium and contraction",
+    "question": "Why are calcium ions important in skeletal muscle contraction?",
+    "definition": "A nerve signal triggers calcium release inside the fiber. Calcium binds troponin, shifting tropomyosin so myosin can bind actin. ATP supports the cross-bridge cycle.",
+    "examples": [
+      "Calcium rises when a motor neuron activates muscle.",
+      "Calcium is pumped back during relaxation."
+    ],
+    "alt": "Actin binding sites concealed then exposed after calcium binds troponin, myosin head reaches.",
+    "tier": 1,
+    "videoId": "dpxalWACO7k"
+  },
+  {
+    "id": "bfc-134-hypertrophy",
+    "lesson": 134,
+    "index": 509,
+    "term": "Muscle hypertrophy",
+    "question": "What is muscle hypertrophy?",
+    "definition": "An increase in muscle fiber size, often resulting from repeated mechanical loading and net accumulation of muscle proteins over time.",
+    "examples": [
+      "Consistent resistance training can enlarge fibers.",
+      "A recovering muscle may rebuild lost tissue."
+    ],
+    "alt": "Cross-sectional muscle fiber bundles before and after hypertrophy with individual fibers larger.",
+    "tier": 1,
+    "videoId": "2tM1LFFxeKg"
+  },
+  {
+    "id": "bfc-134-balance",
+    "lesson": 134,
+    "index": 510,
+    "term": "Muscle protein balance",
+    "question": "How does muscle tissue gain or lose protein?",
+    "definition": "Muscle protein synthesis builds proteins, and breakdown removes them. Persistent synthesis exceeding breakdown produces net gain.",
+    "examples": [
+      "Training and recovery may favor synthesis.",
+      "Prolonged disuse can favor loss."
+    ],
+    "alt": "Balance beam compares building vs breakdown with muscle protein chain icons.",
+    "tier": 1,
+    "videoId": "2tM1LFFxeKg"
+  },
+  {
+    "id": "bfc-134-adaptation",
+    "lesson": 134,
+    "index": 511,
+    "term": "Training adaptation",
+    "question": "Why does recovery matter for muscle adaptation?",
+    "definition": "An exercise stimulus raises demand; recovery enables repair and remodeling. Repeated stimuli and recovery can improve strength and sometimes size.",
+    "examples": [
+      "Rest after a resistance session allows remodeling.",
+      "Early strength gains can also reflect improved nervous-system coordination."
+    ],
+    "alt": "Three muscle illustrations loading, recovery and adaptation with curved arrows.",
+    "tier": 1,
+    "videoId": "2tM1LFFxeKg"
+  },
+  {
+    "id": "bfc-135-balanced",
+    "lesson": 135,
+    "index": 512,
+    "term": "Balanced diet",
+    "question": "What is a balanced diet?",
+    "definition": "A pattern of eating that supplies needed energy, protein, fats, carbohydrates, vitamins, minerals and water in appropriate amounts.",
+    "examples": [
+      "A meal with grains, vegetables and beans provides varied nutrients.",
+      "Fruit and yogurt can supply different nutrients."
+    ],
+    "alt": "Plate with illustrated grain, vegetables, beans and fruit; water glass.",
+    "tier": 1,
+    "videoId": "Ws7qOur3Tr0"
+  },
+  {
+    "id": "bfc-135-macronutrients",
+    "lesson": 135,
+    "index": 513,
+    "term": "Macronutrients",
+    "question": "What are the main energy-yielding macronutrients?",
+    "definition": "Carbohydrate, fat and protein are needed in larger amounts; they supply energy and diverse building functions. Water is also needed in large amounts but does not provide calories.",
+    "examples": [
+      "Rice contains starch.",
+      "Eggs supply protein and fat."
+    ],
+    "alt": "Glucose rings, triglyceride and folded protein chain labelled.",
+    "tier": 1,
+    "videoId": "Ws7qOur3Tr0"
+  },
+  {
+    "id": "bfc-135-micronutrients",
+    "lesson": 135,
+    "index": 514,
+    "term": "Micronutrients",
+    "question": "Why do small amounts of vitamins and minerals matter?",
+    "definition": "They support enzymes, tissue maintenance, signaling and many other functions. Unlike energy-yielding nutrients, they do not supply calories directly.",
+    "examples": [
+      "Iron is needed for hemoglobin.",
+      "Vitamin C helps collagen formation."
+    ],
+    "alt": "Red blood cell with iron in hemoglobin and collagen fibers with vitamin C support.",
+    "tier": 1,
+    "videoId": "Ws7qOur3Tr0"
+  },
+  {
+    "id": "bfc-136-tract",
+    "lesson": 136,
+    "index": 515,
+    "term": "Digestive tract",
+    "question": "Which organs does food pass through?",
+    "definition": "Food travels through mouth, esophagus, stomach, small intestine and large intestine; remaining waste leaves through rectum and anus.",
+    "examples": [
+      "Swallowing sends food into the esophagus.",
+      "Most nutrients enter the body through the small intestine."
+    ],
+    "alt": "Simplified GI tract with numbered organs in order.",
+    "tier": 1,
+    "videoId": "1UvuBYUbFk0"
+  },
+  {
+    "id": "bfc-136-digestion",
+    "lesson": 136,
+    "index": 516,
+    "term": "Mechanical and chemical digestion",
+    "question": "How does food become smaller usable molecules?",
+    "definition": "Mechanical digestion breaks food physically; chemical digestion uses enzymes and other digestive substances to break molecules apart.",
+    "examples": [
+      "Chewing breaks a bite into pieces.",
+      "Amylase splits starch into smaller carbohydrates."
+    ],
+    "alt": "Food chunks break into pieces, starch chain separates into sugar units.",
+    "tier": 1,
+    "videoId": "1UvuBYUbFk0"
+  },
+  {
+    "id": "bfc-136-absorption",
+    "lesson": 136,
+    "index": 517,
+    "term": "Nutrient absorption",
+    "question": "Where do most digested nutrients enter the body?",
+    "definition": "The small intestine absorbs most nutrients. Villi and microvilli enlarge the absorbing surface; blood and lymph vessels carry nutrients onward.",
+    "examples": [
+      "Glucose enters intestinal blood vessels.",
+      "Many dietary fat products travel through lymph first."
+    ],
+    "alt": "Intestinal villus with surface, blood capillary and central lacteal.",
+    "tier": 1,
+    "videoId": "1UvuBYUbFk0"
+  },
+  {
+    "id": "bfc-136-accessory",
+    "lesson": 136,
+    "index": 518,
+    "term": "Accessory digestive organs",
+    "question": "What do the liver, gallbladder and pancreas contribute?",
+    "definition": "Liver produces bile, gallbladder stores and releases bile, pancreas supplies digestive enzymes and bicarbonate to the small intestine.",
+    "examples": [
+      "Bile helps fats disperse.",
+      "Pancreatic enzymes break down proteins."
+    ],
+    "alt": "Liver, small gallbladder, pancreas and duodenum with ducts.",
+    "tier": 1,
+    "videoId": "1UvuBYUbFk0"
+  },
+  {
+    "id": "bfc-137-carbs",
+    "lesson": 137,
+    "index": 519,
+    "term": "Carbohydrate types",
+    "question": "How are sugars, starch and fiber different?",
+    "definition": "Sugars are small carbohydrates; starch is a digestible glucose polymer; many fibers resist human digestive enzymes and reach the colon.",
+    "examples": [
+      "Fruit contains natural sugars.",
+      "Whole grains contain starch and fiber."
+    ],
+    "alt": "Single sugar ring, linked starch rings and long fiber chain labeled.",
+    "tier": 1,
+    "videoId": "wxzc_2c6GMg"
+  },
+  {
+    "id": "bfc-137-glycemia",
+    "lesson": 137,
+    "index": 520,
+    "term": "Carbohydrates and blood glucose",
+    "question": "Why may foods differ in their blood glucose effects?",
+    "definition": "Digestible carbohydrate becomes absorbed sugars; food structure, amount, processing and the rest of a meal can change how quickly glucose arrives in blood.",
+    "examples": [
+      "Sugary drink may be absorbed rapidly.",
+      "Beans usually contain fiber and digest slowly."
+    ],
+    "alt": "Conceptual glucose response time curves; not a quantitative prediction.",
+    "tier": 1,
+    "videoId": "wxzc_2c6GMg"
+  },
+  {
+    "id": "bfc-137-fiber",
+    "lesson": 137,
+    "index": 521,
+    "term": "Dietary fiber",
+    "question": "What does dietary fiber do?",
+    "definition": "Fiber is carbohydrate that humans do not fully digest; some fibers aid stool bulk and some are fermented by gut microbes.",
+    "examples": [
+      "Oats contain fermentable fiber.",
+      "Wheat bran can add stool bulk."
+    ],
+    "alt": "Fiber reaches colon, microbes ferment a portion, other material remains.",
+    "tier": 1,
+    "videoId": "wxzc_2c6GMg"
+  },
+  {
+    "id": "bfc-138-vitamin-role",
+    "lesson": 138,
+    "index": 522,
+    "term": "Vitamins",
+    "question": "What are vitamins?",
+    "definition": "Organic compounds needed in small amounts for normal function. Different vitamins help distinct processes; they do not directly supply energy.",
+    "examples": [
+      "Vitamin A supports normal vision.",
+      "Vitamin C supports collagen formation."
+    ],
+    "alt": "Simple eye cross-section and collagen strands with their vitamin symbols.",
+    "tier": 1,
+    "videoId": "ISZLTJH5lYg"
+  },
+  {
+    "id": "bfc-138-coenzymes",
+    "lesson": 138,
+    "index": 523,
+    "term": "Vitamins as coenzyme precursors",
+    "question": "How can B vitamins support metabolism?",
+    "definition": "Several B vitamins form parts of coenzymes that help enzymes carry out reactions; vitamins are not themselves a major fuel source.",
+    "examples": [
+      "Niacin is used to make NAD.",
+      "Riboflavin is used to make FAD."
+    ],
+    "alt": "Enzyme active-site catalytic shape with coenzyme and substrate, labelled NAD or FAD examples.",
+    "tier": 1,
+    "videoId": "ISZLTJH5lYg"
+  },
+  {
+    "id": "bfc-138-solubility",
+    "lesson": 138,
+    "index": 524,
+    "term": "Water- and fat-soluble vitamins",
+    "question": "How are vitamins classified by solubility?",
+    "definition": "Vitamins B and C are water-soluble; A, D, E and K are fat-soluble. Absorption and storage patterns differ among vitamins.",
+    "examples": [
+      "Vitamin C dissolves in water.",
+      "Vitamin D is absorbed alongside dietary fat."
+    ],
+    "alt": "Blue water droplet containing B/C and golden lipid droplet containing A/D/E/K.",
+    "tier": 1,
+    "videoId": "ISZLTJH5lYg"
+  },
+  {
+    "id": "bfc-140-diet-microbes",
+    "lesson": 140,
+    "index": 525,
+    "term": "Food and gut microbes",
+    "question": "How can the foods we eat influence gut microbes?",
+    "definition": "Food provides nutrients to gut microbes. Different fibers and other compounds can support different microbial populations and their products.",
+    "examples": [
+      "Oats supply fermentable carbohydrates.",
+      "Legumes provide fibers that some microbes use."
+    ],
+    "alt": "Fiber fragments enter colon and feed selected microbes.",
+    "tier": 1,
+    "videoId": "1sISguPDlhY"
+  },
+  {
+    "id": "bfc-140-scfa",
+    "lesson": 140,
+    "index": 526,
+    "term": "Short-chain fatty acids",
+    "question": "What are short-chain fatty acids in the gut?",
+    "definition": "Microbes can ferment some dietary fibers into small fatty acids, including acetate, propionate and butyrate. These compounds can interact with host cells.",
+    "examples": [
+      "Colon cells can use butyrate as fuel.",
+      "Acetate is one product of microbial fermentation."
+    ],
+    "alt": "Gut bacteria convert fiber chain to small fatty acid molecule fragments near colon cell.",
+    "tier": 1,
+    "videoId": "1sISguPDlhY"
+  },
+  {
+    "id": "bfc-140-diets",
+    "lesson": 140,
+    "index": 527,
+    "term": "Diet and microbial diversity",
+    "question": "Why is the gut microbiome not identical in everyone?",
+    "definition": "Microbiome composition differs with diet, age, environment, medicines and other influences. No single species mixture defines health for everyone.",
+    "examples": [
+      "People eating different fibers may have different microbial profiles.",
+      "Antibiotics can alter community composition."
+    ],
+    "alt": "Two colon cross-sections with intentionally different microbe mixtures.",
+    "tier": 1,
+    "videoId": "1sISguPDlhY"
+  },
+  {
+    "id": "bfc-141-microbiome",
+    "lesson": 141,
+    "index": 528,
+    "term": "Gut microbiome",
+    "question": "What is the gut microbiome?",
+    "definition": "The community of microorganisms and their genetic material in the digestive tract, including bacteria and other microbes.",
+    "examples": [
+      "Colon contains diverse bacteria.",
+      "Some gut microbes metabolize compounds humans cannot fully digest."
+    ],
+    "alt": "Human intestine enlarged to a diverse microscopic community.",
+    "tier": 1,
+    "videoId": "F4zTyZRdRpY"
+  },
+  {
+    "id": "bfc-141-colonization",
+    "lesson": 141,
+    "index": 529,
+    "term": "Gut microbial functions",
+    "question": "How can gut microbes affect the host?",
+    "definition": "Microbes interact with mucus, immune cells and nutrients. Some produce metabolites; others compete for resources and can help limit pathogen expansion.",
+    "examples": [
+      "Certain bacteria ferment fiber.",
+      "Resident microbes compete with invading bacteria for space and nutrients."
+    ],
+    "alt": "Epithelial barrier with mucus and resident microbes, competing pathogen above.",
+    "tier": 1,
+    "videoId": "F4zTyZRdRpY"
+  },
+  {
+    "id": "bfc-141-microbiota",
+    "lesson": 141,
+    "index": 530,
+    "term": "Microbiota vs microbiome",
+    "question": "What is the difference between microbiota and microbiome?",
+    "definition": "Microbiota refers to living microbial organisms in a habitat; microbiome often includes those organisms and their genetic material and environment. Terms sometimes overlap.",
+    "examples": [
+      "Gut microbiota includes many bacterial species.",
+      "Microbiome research can analyze DNA from those organisms."
+    ],
+    "alt": "Microbial cell community beside sample DNA sequencing schematic.",
+    "tier": 1,
+    "videoId": "F4zTyZRdRpY"
+  },
+  {
+    "id": "bfc-142-circulation",
+    "lesson": 142,
+    "index": 531,
+    "term": "Circulatory system",
+    "question": "How does the circulatory system move substances?",
+    "definition": "The heart pumps blood through arteries, capillaries and veins, delivering oxygen and nutrients and transporting wastes and signals.",
+    "examples": [
+      "Blood delivers oxygen to muscle.",
+      "Blood carries carbon dioxide to lungs."
+    ],
+    "alt": "Heart links to branching vessels and tissue capillary.",
+    "tier": 1,
+    "videoId": "_vZ0lefPg_0"
+  },
+  {
+    "id": "bfc-142-vessels",
+    "lesson": 142,
+    "index": 532,
+    "term": "Arteries, veins and capillaries",
+    "question": "How do the main vessel types differ?",
+    "definition": "Arteries carry blood away from the heart; veins return it; capillaries are tiny exchange vessels. Direction, not oxygen content, defines arteries and veins.",
+    "examples": [
+      "Pulmonary artery carries blood toward lungs.",
+      "Veins return blood from leg muscles."
+    ],
+    "alt": "Wall sections show thick artery, vein with valve, narrow capillary.",
+    "tier": 1,
+    "videoId": "_vZ0lefPg_0"
+  },
+  {
+    "id": "bfc-142-circuits",
+    "lesson": 142,
+    "index": 533,
+    "term": "Pulmonary and systemic circulation",
+    "question": "What are the two major blood circulation loops?",
+    "definition": "Pulmonary circulation sends blood between heart and lungs. Systemic circulation sends blood between heart and the rest of the body.",
+    "examples": [
+      "Lungs add oxygen to blood.",
+      "Body tissues receive oxygenated blood."
+    ],
+    "alt": "Two closed circuits connect heart to lung and body tissues, blue and red arrows.",
+    "tier": 1,
+    "videoId": "_vZ0lefPg_0"
+  },
+  {
+    "id": "bfc-142-blood",
+    "lesson": 142,
+    "index": 534,
+    "term": "Blood components",
+    "question": "What are the major components of blood?",
+    "definition": "Plasma is liquid; red cells carry oxygen, white cells help defend the body, and platelets contribute to clotting.",
+    "examples": [
+      "Red cells deliver oxygen.",
+      "Platelets help form plugs at damaged vessels."
+    ],
+    "alt": "Tube of blood with plasma, red cells, white cell and platelets.",
+    "tier": 1,
+    "videoId": "_vZ0lefPg_0"
+  },
+  {
+    "id": "bfc-143-conduction",
+    "lesson": 143,
+    "index": 535,
+    "term": "Heart conduction pathway",
+    "question": "How does the heart coordinate each heartbeat?",
+    "definition": "Electrical activity starts in the sinoatrial (SA) node, spreads through atria, pauses at the AV node, then travels through the His bundle, bundle branches and Purkinje fibers.",
+    "examples": [
+      "Atrial contraction fills the ventricles.",
+      "Ventricular contraction pumps blood."
+    ],
+    "alt": "Heart outline with named SA, AV, His bundle and ventricular branches.",
+    "tier": 1,
+    "videoId": "bzZdJn7elaU"
+  },
+  {
+    "id": "bfc-143-ecg",
+    "lesson": 143,
+    "index": 536,
+    "term": "Electrocardiogram (ECG)",
+    "question": "What does an ECG record?",
+    "definition": "An ECG records voltage differences produced by the heart electrical activity at the body surface. A tracing includes electrical events, not direct images of muscle contraction.",
+    "examples": [
+      "P wave reflects atrial depolarization.",
+      "QRS reflects ventricular depolarization."
+    ],
+    "alt": "Simplified ECG waveform with P, QRS and T marked.",
+    "tier": 1,
+    "videoId": "bzZdJn7elaU"
+  },
+  {
+    "id": "bfc-143-node",
+    "lesson": 143,
+    "index": 537,
+    "term": "SA node and AV delay",
+    "question": "Why does the AV node delay the signal?",
+    "definition": "The SA node usually sets the rhythm; slowing conduction at the AV node lets atrial contraction help complete ventricular filling before ventricles contract.",
+    "examples": [
+      "Atria contract before ventricles.",
+      "The AV delay contributes to coordinated filling."
+    ],
+    "alt": "Heart top atria highlighted first, then ventricles highlighted with filling delay.",
+    "tier": 1,
+    "videoId": "bzZdJn7elaU"
+  },
+  {
+    "id": "bfc-144-cholesterol",
+    "lesson": 144,
+    "index": 538,
+    "term": "Cholesterol",
+    "question": "What does cholesterol do in the body?",
+    "definition": "Cholesterol is a lipid used in cell membranes and as a starting material for steroid hormones, bile acids and vitamin D. It is transported in blood within lipoproteins.",
+    "examples": [
+      "Cell membranes contain cholesterol.",
+      "The body uses cholesterol to make bile acids."
+    ],
+    "alt": "Steroid four-ring schematic beside membrane bilayer and bile droplet.",
+    "tier": 1,
+    "videoId": "EixIyh1gshM"
+  },
+  {
+    "id": "bfc-144-ldl-hdl",
+    "lesson": 144,
+    "index": 539,
+    "term": "LDL and HDL",
+    "question": "How do LDL and HDL differ?",
+    "definition": "Both are lipoprotein particles that transport lipids in blood. LDL delivers cholesterol to tissues; HDL participates in returning excess cholesterol toward the liver. These are particles, not different types of cholesterol molecules.",
+    "examples": [
+      "LDL carries cholesterol through blood.",
+      "HDL helps transport cholesterol toward the liver."
+    ],
+    "alt": "Liver and tissue with LDL outbound and HDL return arrows.",
+    "tier": 1,
+    "videoId": "EixIyh1gshM"
+  },
+  {
+    "id": "bfc-144-atherosclerosis",
+    "lesson": 144,
+    "index": 540,
+    "term": "Atherosclerosis",
+    "question": "How can cholesterol-containing lipoproteins contribute to plaque?",
+    "definition": "LDL and other apoB-containing particles can enter artery walls. Retention and inflammatory responses can promote plaque growth over time, sometimes narrowing the vessel.",
+    "examples": [
+      "A plaque can narrow a coronary artery.",
+      "Plaque disruption can trigger clotting."
+    ],
+    "alt": "Artery cross-section normal vs plaque buildup within wall, lumen narrows.",
+    "tier": 1,
+    "videoId": "EixIyh1gshM"
+  },
+  {
+    "id": "bfc-144-risk",
+    "lesson": 144,
+    "index": 541,
+    "term": "Blood cholesterol and risk",
+    "question": "Why do cholesterol levels matter for cardiovascular health?",
+    "definition": "Persistently elevated LDL cholesterol generally contributes to atherosclerotic disease risk. Risk also depends on many other factors and cannot be determined from one number alone.",
+    "examples": [
+      "High LDL can contribute to artery plaque over time.",
+      "Blood pressure and smoking are also cardiovascular risk factors."
+    ],
+    "alt": "Artery with particles approaching vessel wall, plus heart and blood-pressure gauge symbols.",
+    "tier": 1,
+    "videoId": "EixIyh1gshM"
   }
 ];
