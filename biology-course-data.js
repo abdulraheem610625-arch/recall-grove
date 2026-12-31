@@ -4867,5 +4867,275 @@ export const COURSE_CARDS = [
     "alt": "Inactive caspases become active enzymes that cleave cellular proteins.",
     "tier": 1,
     "videoId": "qjjHKDn12qI"
+  },
+  {
+    "id": "bfc-062-allele",
+    "lesson": 62,
+    "index": 249,
+    "term": "Allele",
+    "question": "What is an allele?",
+    "definition": "An allele is one possible sequence version at a gene location. Diploid cells generally carry two alleles at an autosomal locus.",
+    "examples": [
+      "Purple versus white pea flower alleles.",
+      "A versus O versions of the ABO gene."
+    ],
+    "alt": "Two homologous chromosome positions and distinct DNA sequences.",
+    "tier": 1,
+    "videoId": "pv3Kj0UjiLE"
+  },
+  {
+    "id": "bfc-062-homozygous",
+    "lesson": 62,
+    "index": 250,
+    "term": "Homozygous vs Heterozygous",
+    "question": "What is the difference between homozygous and heterozygous?",
+    "definition": "At a chosen gene location, homozygous means both alleles are the same, while heterozygous means the two versions differ.",
+    "examples": [
+      "PP is homozygous.",
+      "Pp is heterozygous."
+    ],
+    "alt": "Three chromosome pairs marked PP, pp and Pp.",
+    "tier": 1,
+    "videoId": "pv3Kj0UjiLE"
+  },
+  {
+    "id": "bfc-062-genotype",
+    "lesson": 62,
+    "index": 251,
+    "term": "Genotype vs Phenotype",
+    "question": "How does genotype differ from phenotype?",
+    "definition": "Genotype describes genetic variants or their combinations. Phenotype describes observable or measurable characteristics influenced by genes and their environments.",
+    "examples": [
+      "A Pp pea may have purple flowers.",
+      "Identical plant varieties can grow to different heights under different light."
+    ],
+    "alt": "Alleles paired with flowers and a separate environmental comparison.",
+    "tier": 1,
+    "videoId": "pv3Kj0UjiLE"
+  },
+  {
+    "id": "bfc-063-dominance",
+    "lesson": 63,
+    "index": 252,
+    "term": "Dominant and Recessive Alleles",
+    "question": "What does complete dominance mean?",
+    "definition": "In a simple complete-dominance model, one copy of a dominant allele is sufficient for its corresponding phenotype. A recessive phenotype requires two recessive alleles at a simple autosomal locus. Dominance does not imply strength or commonness.",
+    "examples": [
+      "PP or Pp pea flowers are purple.",
+      "pp pea flowers are white."
+    ],
+    "alt": "Three genotype and flower combinations.",
+    "tier": 1,
+    "videoId": "TtQYc1jmEWA"
+  },
+  {
+    "id": "bfc-063-segregation",
+    "lesson": 63,
+    "index": 253,
+    "term": "Mendel's Law of Segregation",
+    "question": "Why does a heterozygous parent usually pass one allele per gamete?",
+    "definition": "Alleles at a gene position generally separate during meiosis as homologous chromosomes segregate. A gamete receives one member of a pair.",
+    "examples": [
+      "Pp plants can produce P or p pollen.",
+      "Bb plants can produce B or b eggs."
+    ],
+    "alt": "P/p homologs separate into four haploid products.",
+    "tier": 1,
+    "videoId": "TtQYc1jmEWA"
+  },
+  {
+    "id": "bfc-063-assortment",
+    "lesson": 63,
+    "index": 254,
+    "term": "Mendel's Independent Assortment",
+    "question": "When do two genes assort independently?",
+    "definition": "Alleles at unlinked genes assort independently during meiosis. Genes that are close together on the same chromosome may be inherited together instead.",
+    "examples": [
+      "An RrYy parent with unlinked loci may make RY, Ry, rY or ry gametes.",
+      "Two genes on separate chromosome pairs generally assort independently."
+    ],
+    "alt": "Different alignments of R/r and Y/y homolog pairs.",
+    "tier": 1,
+    "videoId": "TtQYc1jmEWA"
+  },
+  {
+    "id": "bfc-064-monohybrid",
+    "lesson": 64,
+    "index": 255,
+    "term": "Monohybrid Cross",
+    "question": "What is a monohybrid cross?",
+    "definition": "A genetic cross tracks the inheritance of one gene or trait in a simplified model. A Punnett square displays possible parental allele combinations.",
+    "examples": [
+      "Pp × Pp describes a pea flower color cross.",
+      "Tt × tt models a plant height cross."
+    ],
+    "alt": "A 2 by 2 Punnett square showing Pp crosses.",
+    "tier": 1,
+    "videoId": "i-0rSv6oxSY"
+  },
+  {
+    "id": "bfc-064-ratio",
+    "lesson": 64,
+    "index": 256,
+    "term": "Genotype and Phenotype Ratios",
+    "question": "What does Aa × Aa predict with complete dominance?",
+    "definition": "Expected genotypes are 1 AA to 2 Aa to 1 aa. Expected phenotypes are three dominant to one recessive. These are probabilities, not guaranteed counts in a small family.",
+    "examples": [
+      "Pp × Pp predicts 75% purple flowers.",
+      "Tt × Tt predicts 25% short plants in a simple model."
+    ],
+    "alt": "A 2 by 2 square with colors and separate ratios.",
+    "tier": 1,
+    "videoId": "i-0rSv6oxSY"
+  },
+  {
+    "id": "bfc-064-testcross",
+    "lesson": 64,
+    "index": 257,
+    "term": "Test Cross",
+    "question": "How can a test cross distinguish AA from Aa?",
+    "definition": "Cross the unknown dominant-phenotype parent with aa. Under a complete dominance model, AA produces only Aa, while Aa produces expected 50% Aa and 50% aa. Small samples can be inconclusive.",
+    "examples": [
+      "AA × aa predicts all Aa.",
+      "Aa × aa predicts half Aa and half aa."
+    ],
+    "alt": "Two different Punnett squares comparing offspring predictions.",
+    "tier": 1,
+    "videoId": "i-0rSv6oxSY"
+  },
+  {
+    "id": "bfc-065-dihybrid",
+    "lesson": 65,
+    "index": 258,
+    "term": "Dihybrid Cross",
+    "question": "What does a dihybrid cross track?",
+    "definition": "A dihybrid cross tracks two genes or traits. An AaBb parent with unlinked genes can produce four equally likely gamete combinations.",
+    "examples": [
+      "A pea cross can track seed shape and color.",
+      "A hypothetical animal cross can track two independent coat traits."
+    ],
+    "alt": "Two pairs of homologs lead to four gamete types.",
+    "tier": 1,
+    "videoId": "qIGXTJLrLf8"
+  },
+  {
+    "id": "bfc-065-square",
+    "lesson": 65,
+    "index": 259,
+    "term": "Dihybrid Punnett Square",
+    "question": "What does AaBb × AaBb predict?",
+    "definition": "For unlinked loci with complete dominance and no gene interaction, the expected phenotype ratio is 9:3:3:1 for A_B_, A_bb, aaB_ and aabb. Each of sixteen outcomes is equally probable in the model.",
+    "examples": [
+      "Round yellow peas can occur in nine of sixteen expected combinations.",
+      "Double recessive offspring have probability 1/16."
+    ],
+    "alt": "Full four-by-four Punnett square with phenotype-coded cells.",
+    "tier": 1,
+    "videoId": "qIGXTJLrLf8"
+  },
+  {
+    "id": "bfc-065-product",
+    "lesson": 65,
+    "index": 260,
+    "term": "Product Rule for Inheritance",
+    "question": "How can two independent genetic probabilities be combined?",
+    "definition": "For independent events, multiply their probabilities. In AaBb × AaBb, each recessive phenotype has a probability of ¼, so both occurring has probability 1/16.",
+    "examples": [
+      "Probability of aa and bb is 1/16.",
+      "Probability of an A-dominant phenotype and bb is ¾ × ¼ = 3/16."
+    ],
+    "alt": "Two 2 by 2 squares with selected outcomes and multiplication.",
+    "tier": 1,
+    "videoId": "qIGXTJLrLf8"
+  },
+  {
+    "id": "bfc-066-xlinked",
+    "lesson": 66,
+    "index": 261,
+    "term": "X-Linked Recessive Inheritance",
+    "question": "Why can X-linked recessive traits be more common in people with one X?",
+    "definition": "An XY individual usually has one copy of most X-linked genes. A relevant recessive allele may affect phenotype without a second copy.",
+    "examples": [
+      "Some red-green color vision deficiencies are X-linked.",
+      "Hemophilia A usually follows X-linked recessive inheritance."
+    ],
+    "alt": "Two X chromosomes compared with X and Y and a highlighted locus.",
+    "tier": 1,
+    "videoId": "dN9SZHO6Wjg"
+  },
+  {
+    "id": "bfc-066-xcross",
+    "lesson": 66,
+    "index": 262,
+    "term": "X-Linked Punnett Square",
+    "question": "What can a carrier mother and unaffected father pass on?",
+    "definition": "Under a typical X-linked recessive model, XᴺXⁿ and XᴺY parents may have XᴺXᴺ, XᴺXⁿ, XᴺY or XⁿY children. Half of sons are expected affected; one quarter of all children assuming equal sex probabilities.",
+    "examples": [
+      "XⁿY son can be affected.",
+      "XᴺXⁿ daughter can be a carrier."
+    ],
+    "alt": "Four Punnett square outcomes with carrier and affected labels.",
+    "tier": 1,
+    "videoId": "dN9SZHO6Wjg"
+  },
+  {
+    "id": "bfc-066-father",
+    "lesson": 66,
+    "index": 263,
+    "term": "X-Linked Transmission",
+    "question": "Why does a father not usually pass an X-linked allele to an XY son?",
+    "definition": "A typical XY son receives Y from the father and X from the mother, while an XX daughter receives one X from each parent.",
+    "examples": [
+      "An affected father may pass the relevant X allele to daughters.",
+      "His XY sons usually receive his Y instead."
+    ],
+    "alt": "Family inheritance arrows tracking paternal X or Y.",
+    "tier": 1,
+    "videoId": "dN9SZHO6Wjg"
+  },
+  {
+    "id": "bfc-067-multiple",
+    "lesson": 67,
+    "index": 264,
+    "term": "Multiple Alleles",
+    "question": "How can a gene have more than two alleles?",
+    "definition": "A population may contain many sequence versions at a gene location, even though an individual with two copies of that location usually carries no more than two.",
+    "examples": [
+      "The ABO gene has A, B and O versions.",
+      "Some rabbit coat-color genes have multiple alleles."
+    ],
+    "alt": "Several individuals with different pairs of A, B and O alleles.",
+    "tier": 1,
+    "videoId": "9O5JQqlngFY"
+  },
+  {
+    "id": "bfc-067-abo",
+    "lesson": 67,
+    "index": 265,
+    "term": "ABO Blood Groups",
+    "question": "How do ABO alleles predict ordinary blood group types?",
+    "definition": "Iᴬ and Iᴮ are codominant and i is usually recessive. IᴬIᴬ or Iᴬi is A; IᴮIᴮ or Iᴮi is B; IᴬIᴮ is AB; ii is O.",
+    "examples": [
+      "Iᴬi usually produces type A.",
+      "IᴬIᴮ usually produces AB."
+    ],
+    "alt": "Four red blood cells with antigens A, B, both or neither.",
+    "tier": 1,
+    "videoId": "9O5JQqlngFY"
+  },
+  {
+    "id": "bfc-067-abocross",
+    "lesson": 67,
+    "index": 266,
+    "term": "ABO Parent Cross",
+    "question": "What blood groups can Iᴬi × Iᴮi parents have children with?",
+    "definition": "In the ordinary ABO model, these parents have expected 25% probabilities of AB, A, B and O children.",
+    "examples": [
+      "A-type and B-type parents carrying i may have an O-type child.",
+      "The same parents may have an AB-type child."
+    ],
+    "alt": "A 2 by 2 ABO Punnett square with each blood group antigen symbol.",
+    "tier": 1,
+    "videoId": "9O5JQqlngFY"
   }
 ];
