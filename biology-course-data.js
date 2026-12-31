@@ -3607,5 +3607,845 @@ export const COURSE_CARDS = [
     "alt": "Chloroplast and mitochondrion connected by carbohydrate/oxygen and carbon dioxide/water arrows, with light and ATP output.",
     "tier": 1,
     "videoId": "CMiPYHNNg28"
+  },
+  {
+    "id": "bfc-040-membrane",
+    "lesson": 40,
+    "index": 165,
+    "term": "Plasma membrane",
+    "question": "What does the plasma membrane do?",
+    "definition": "It is a flexible barrier around a cell that separates its contents from its surroundings. Its selective permeability helps regulate what enters and leaves, while proteins in it receive signals and connect the cell to its environment.",
+    "examples": [
+      "Oxygen can cross into a cell.",
+      "Insulin binds to a receptor on certain cell membranes."
+    ],
+    "alt": "A cell cross-section with a highlighted outer membrane and enlarged lipid bilayer.",
+    "tier": 1,
+    "videoId": "qBCVVszQQNs"
+  },
+  {
+    "id": "bfc-040-phospholipid",
+    "lesson": 40,
+    "index": 166,
+    "term": "Phospholipid",
+    "question": "Why does a phospholipid have two different ends?",
+    "definition": "A phospholipid has a water-attracting polar head and two water-avoiding fatty-acid tails. Because these regions behave differently in water, phospholipids naturally form membrane structures.",
+    "examples": [
+      "The outer surface of the membrane faces body fluid.",
+      "The membrane’s interior contains tails that avoid water."
+    ],
+    "alt": "A phospholipid with blue hydrophilic head, two yellow hydrophobic tails, and surrounding water.",
+    "tier": 1,
+    "videoId": "qBCVVszQQNs"
+  },
+  {
+    "id": "bfc-040-bilayer",
+    "lesson": 40,
+    "index": 167,
+    "term": "Phospholipid bilayer",
+    "question": "Why do membrane lipids form two layers?",
+    "definition": "In water, phospholipid heads point toward water and tails point away. Two rows with tails facing each other make a stable barrier with watery surfaces on both sides.",
+    "examples": [
+      "Animal cells have a lipid bilayer.",
+      "Internal membranes around many organelles also contain bilayers."
+    ],
+    "alt": "Two rows of phospholipids with blue heads pointing to water and yellow tails meeting inside.",
+    "tier": 1,
+    "videoId": "qBCVVszQQNs"
+  },
+  {
+    "id": "bfc-040-fluid-mosaic",
+    "lesson": 40,
+    "index": 168,
+    "term": "Fluid mosaic model",
+    "question": "What does fluid mosaic mean?",
+    "definition": "Membrane lipids and many proteins can move sideways in a flexible layer. The membrane is called a mosaic because different proteins, sugars and lipids are mixed together rather than arranged in one rigid pattern.",
+    "examples": [
+      "Membrane proteins can move to join signaling complexes.",
+      "A cell membrane bends during transport of vesicles."
+    ],
+    "alt": "A flexible bilayer populated with moving phospholipids, channels and sugar chains.",
+    "tier": 1,
+    "videoId": "qBCVVszQQNs"
+  },
+  {
+    "id": "bfc-040-selective",
+    "lesson": 40,
+    "index": 169,
+    "term": "Selective permeability",
+    "question": "Why can some molecules cross freely but others cannot?",
+    "definition": "Small nonpolar molecules usually dissolve in the membrane’s lipid interior and cross it. Ions and most large or strongly polar molecules need special transport proteins. Water can cross lipid slowly and much faster through aquaporins.",
+    "examples": [
+      "Oxygen and carbon dioxide diffuse directly.",
+      "Na⁺ needs a channel or transporter."
+    ],
+    "alt": "Oxygen crosses lipids directly, an ion is blocked by lipid, and an ion crosses a protein channel.",
+    "tier": 1,
+    "videoId": "qBCVVszQQNs"
+  },
+  {
+    "id": "bfc-040-cholesterol",
+    "lesson": 40,
+    "index": 170,
+    "term": "Membrane cholesterol",
+    "question": "How does cholesterol affect animal cell membranes?",
+    "definition": "Cholesterol sits among phospholipid tails. It helps regulate fluidity: it can reduce excessive movement at warm temperatures and prevent very tight packing at cooler temperatures. It also influences permeability.",
+    "examples": [
+      "Animal membranes often contain cholesterol.",
+      "Temperature changes can affect membrane flexibility."
+    ],
+    "alt": "Small ring-shaped cholesterol molecules among fatty-acid tails, compared at warm and cool temperatures.",
+    "tier": 1,
+    "videoId": "qBCVVszQQNs"
+  },
+  {
+    "id": "bfc-041-diffusion",
+    "lesson": 41,
+    "index": 171,
+    "term": "Diffusion",
+    "question": "Why do particles spread out by diffusion?",
+    "definition": "Particles move randomly because of thermal energy. When they begin crowded in one place, more usually leave the crowded area than return. Over time they become more evenly distributed.",
+    "examples": [
+      "Perfume spreads through a room.",
+      "A drop of dye spreads through still water."
+    ],
+    "alt": "Dye molecules start clustered in one beaker and become evenly distributed in another.",
+    "tier": 1,
+    "videoId": "jhszFBtBPoI"
+  },
+  {
+    "id": "bfc-041-gradient",
+    "lesson": 41,
+    "index": 172,
+    "term": "Concentration gradient",
+    "question": "What is a concentration gradient?",
+    "definition": "A concentration gradient is a difference in the amount of a substance per volume between two places. Diffusion has a net direction from higher concentration toward lower concentration, as long as movement is possible.",
+    "examples": [
+      "Oxygen is more concentrated in blood than in active tissue.",
+      "Sugar diffuses from a concentrated solution toward a less concentrated one."
+    ],
+    "alt": "More particles on one side and fewer on the other, with a long arrow pointing down the concentration gradient.",
+    "tier": 1,
+    "videoId": "jhszFBtBPoI"
+  },
+  {
+    "id": "bfc-041-equilibrium",
+    "lesson": 41,
+    "index": 173,
+    "term": "Dynamic equilibrium",
+    "question": "Do molecules stop moving at equilibrium?",
+    "definition": "No. At equilibrium, individual particles still move randomly in both directions. With equal conditions and concentrations, the opposite flows balance so there is no net change in concentration.",
+    "examples": [
+      "Dye particles still move after water looks uniformly colored.",
+      "Oxygen can move both ways across a membrane."
+    ],
+    "alt": "Balanced particle counts across a permeable divider with equal arrows in both directions.",
+    "tier": 1,
+    "videoId": "jhszFBtBPoI"
+  },
+  {
+    "id": "bfc-041-rate",
+    "lesson": 41,
+    "index": 174,
+    "term": "Factors affecting diffusion",
+    "question": "What changes how quickly substances diffuse?",
+    "definition": "A steeper concentration gradient generally increases net diffusion. Higher temperature increases molecular motion, and a shorter distance or larger surface area can increase transfer. Particle size and the material also matter.",
+    "examples": [
+      "Gas moves efficiently across thin air sacs in lungs.",
+      "A dye tends to spread faster in warm water than cold water."
+    ],
+    "alt": "Two diffusion examples: particles traveling a narrow or wide distance, and faster motion in warm solution.",
+    "tier": 1,
+    "videoId": "jhszFBtBPoI"
+  },
+  {
+    "id": "bfc-042-osmosis",
+    "lesson": 42,
+    "index": 175,
+    "term": "Osmosis",
+    "question": "What is osmosis?",
+    "definition": "Osmosis is the net movement of water across a selectively permeable membrane. If dissolved substances cannot cross, water tends to move toward the side containing more dissolved particles, until opposing forces balance it.",
+    "examples": [
+      "Water enters plant cells from a suitable soil solution.",
+      "A red blood cell can gain water in dilute surroundings."
+    ],
+    "alt": "Water crosses a divider toward the side with more trapped solute dots.",
+    "tier": 1,
+    "videoId": "L-osEc07vMs"
+  },
+  {
+    "id": "bfc-042-tonicity",
+    "lesson": 42,
+    "index": 176,
+    "term": "Tonicity",
+    "question": "How does tonicity predict a cell’s change in size?",
+    "definition": "Tonicity compares the effects of a surrounding solution on cell volume. It depends on solutes that do not easily cross the membrane. A hypotonic solution tends to swell a cell, a hypertonic one shrinks it, and an isotonic one keeps its volume relatively stable.",
+    "examples": [
+      "Red cells swell in sufficiently hypotonic fluid.",
+      "Red cells retain normal size in a suitable isotonic solution."
+    ],
+    "alt": "Three red cells shown swollen, unchanged and shrunken with arrows showing water flow.",
+    "tier": 1,
+    "videoId": "L-osEc07vMs"
+  },
+  {
+    "id": "bfc-042-hypotonic",
+    "lesson": 42,
+    "index": 177,
+    "term": "Hypotonic solution",
+    "question": "What happens to animal cells in a hypotonic solution?",
+    "definition": "A hypotonic solution has fewer effective dissolved particles outside than inside the cell. Water enters by osmosis, so an animal cell swells. If the difference is large enough, the cell may burst.",
+    "examples": [
+      "A red blood cell can swell in very dilute fluid.",
+      "Some freshwater microorganisms use contractile vacuoles to expel excess water."
+    ],
+    "alt": "Normal red cell gains water and swells; an extremely swollen cell can rupture.",
+    "tier": 1,
+    "videoId": "L-osEc07vMs"
+  },
+  {
+    "id": "bfc-042-hypertonic",
+    "lesson": 42,
+    "index": 178,
+    "term": "Hypertonic solution",
+    "question": "Why does an animal cell shrink in a hypertonic solution?",
+    "definition": "A hypertonic surrounding solution contains more effective dissolved particles than the cell. Water leaves the cell by osmosis, which reduces its volume.",
+    "examples": [
+      "A red blood cell can wrinkle in concentrated salt solution.",
+      "A cell loses water when surrounding non-crossing solutes become sufficiently concentrated."
+    ],
+    "alt": "A normal red cell and a crinkled shrunken cell in concentrated solution, with water arrows outward.",
+    "tier": 1,
+    "videoId": "L-osEc07vMs"
+  },
+  {
+    "id": "bfc-042-plant-turgor",
+    "lesson": 42,
+    "index": 179,
+    "term": "Turgor and plasmolysis",
+    "question": "How do plant cells respond to water gain or loss?",
+    "definition": "The rigid cell wall limits swelling when water enters, creating turgor pressure that supports plant tissue. When water leaves a cell in a strongly hypertonic solution, the membrane can pull away from the wall. That is plasmolysis.",
+    "examples": [
+      "A well-watered leaf is firm.",
+      "A plant cell in concentrated salt solution may lose turgor and plasmolyze."
+    ],
+    "alt": "Plant cells with rigid wall, turgid vacuole and a shrunken membrane pulling away from the wall.",
+    "tier": 1,
+    "videoId": "L-osEc07vMs"
+  },
+  {
+    "id": "bfc-043-passive",
+    "lesson": 43,
+    "index": 180,
+    "term": "Passive transport",
+    "question": "What is passive transport?",
+    "definition": "Passive transport moves substances across a membrane along their concentration or electrochemical gradient without the cell supplying energy directly. It includes simple diffusion, facilitated diffusion and osmosis.",
+    "examples": [
+      "Oxygen diffuses into a cell.",
+      "Glucose can move through a GLUT carrier down its gradient."
+    ],
+    "alt": "A membrane with many particles above and fewer below, showing direct diffusion and a channel.",
+    "tier": 1,
+    "videoId": "Ptmlvtei8hw"
+  },
+  {
+    "id": "bfc-043-active",
+    "lesson": 43,
+    "index": 181,
+    "term": "Active transport",
+    "question": "What makes a transport process active?",
+    "definition": "Active transport uses an energy source to move substances against a gradient. Some pumps directly use ATP; others use energy stored in an ion gradient. This allows cells to build and maintain concentration differences.",
+    "examples": [
+      "The sodium-potassium pump consumes ATP.",
+      "Intestinal sodium–glucose cotransport uses the sodium gradient."
+    ],
+    "alt": "ATP-powered carrier moves a particle from lower to higher concentration against the gradient.",
+    "tier": 1,
+    "videoId": "Ptmlvtei8hw"
+  },
+  {
+    "id": "bfc-043-facilitated",
+    "lesson": 43,
+    "index": 182,
+    "term": "Facilitated diffusion",
+    "question": "How does a protein help a substance diffuse?",
+    "definition": "Facilitated diffusion uses a channel or a carrier to move molecules or ions down their electrochemical gradient. Channels provide a pathway; carriers bind their cargo and change shape. Neither needs a direct input of ATP for passive movement.",
+    "examples": [
+      "An aquaporin increases water movement.",
+      "GLUT proteins let glucose move down its concentration gradient."
+    ],
+    "alt": "Water passes a channel and a glucose molecule binds to a carrier that flips open.",
+    "tier": 1,
+    "videoId": "Ptmlvtei8hw"
+  },
+  {
+    "id": "bfc-043-channel-carrier",
+    "lesson": 43,
+    "index": 183,
+    "term": "Channel vs carrier",
+    "question": "What is the difference between a channel and a carrier protein?",
+    "definition": "A channel forms a selective pore through which suitable particles can travel. A carrier binds the transported substance and changes shape to release it on the other side. Both can be passive, and some carriers are active transporters.",
+    "examples": [
+      "Potassium channels let suitable ions cross.",
+      "A GLUT carrier transports glucose."
+    ],
+    "alt": "A pore allowing several ions through compared with a carrier binding one glucose and changing shape.",
+    "tier": 1,
+    "videoId": "Ptmlvtei8hw"
+  },
+  {
+    "id": "bfc-043-endocytosis",
+    "lesson": 43,
+    "index": 184,
+    "term": "Endocytosis",
+    "question": "How can a cell take in material too large for a channel?",
+    "definition": "In endocytosis, the plasma membrane bends around material outside the cell and pinches off a small membrane bag called a vesicle inside. This requires cellular energy and involves membrane remodeling.",
+    "examples": [
+      "A white blood cell can engulf a microorganism.",
+      "Cells can take up selected substances by receptor-mediated endocytosis."
+    ],
+    "alt": "Membrane curves inward around a particle, pinches closed, then forms an internal vesicle.",
+    "tier": 1,
+    "videoId": "Ptmlvtei8hw"
+  },
+  {
+    "id": "bfc-043-exocytosis",
+    "lesson": 43,
+    "index": 185,
+    "term": "Exocytosis",
+    "question": "How can a cell release material from a vesicle?",
+    "definition": "In exocytosis, a vesicle inside the cell joins the plasma membrane and opens toward the outside. The vesicle’s contents are released, and the vesicle membrane becomes part of the plasma membrane.",
+    "examples": [
+      "Neurons release neurotransmitters.",
+      "Pancreatic cells release certain digestive enzymes."
+    ],
+    "alt": "A vesicle carrying cargo joins the membrane, opens, and releases particles outside the cell.",
+    "tier": 1,
+    "videoId": "Ptmlvtei8hw"
+  },
+  {
+    "id": "bfc-044-pump",
+    "lesson": 44,
+    "index": 186,
+    "term": "Sodium-potassium pump",
+    "question": "What does the sodium-potassium pump transport?",
+    "definition": "For each full cycle, the pump uses one ATP molecule to move three sodium ions out of the cell and two potassium ions into it. Both substances move against their concentration gradients, helping maintain the differences.",
+    "examples": [
+      "Nerve cells maintain sodium and potassium gradients.",
+      "Heart cells use the pump to help maintain electrical conditions."
+    ],
+    "alt": "A membrane pump moves exactly three Na⁺ outward and two K⁺ inward using one ATP.",
+    "tier": 1,
+    "videoId": "7NY6XdPBhxo"
+  },
+  {
+    "id": "bfc-044-atp-cycle",
+    "lesson": 44,
+    "index": 187,
+    "term": "ATP powers pump cycle",
+    "question": "How does ATP help the sodium-potassium pump?",
+    "definition": "Inside the cell, sodium binds and ATP supplies a phosphate to the pump, shifting its shape so sodium is released outside. Potassium then binds and removal of phosphate returns the pump to its original shape, releasing potassium inside.",
+    "examples": [
+      "Sodium ions bind when the pump opens toward cytoplasm.",
+      "Potassium ions bind after the pump opens toward the outside."
+    ],
+    "alt": "Three-step cartoon of sodium binding inside, phosphorylation, and potassium binding outside before release.",
+    "tier": 1,
+    "videoId": "7NY6XdPBhxo"
+  },
+  {
+    "id": "bfc-044-electrochemical",
+    "lesson": 44,
+    "index": 188,
+    "term": "Electrochemical gradient",
+    "question": "Why do electrical charge and concentration both matter to ions?",
+    "definition": "Ions are electrically charged. They respond to differences in concentration and to electrical attraction or repulsion. The combined driving force is an electrochemical gradient; an open ion channel can allow movement in its favored direction.",
+    "examples": [
+      "Positive sodium tends to be drawn into a cell with a negative interior.",
+      "Potassium’s concentration gradient often favors outward movement."
+    ],
+    "alt": "A membrane separating a positive outside from a negative inside, showing Na⁺ attracted toward the negative region.",
+    "tier": 1,
+    "videoId": "7NY6XdPBhxo"
+  },
+  {
+    "id": "bfc-044-why-pump",
+    "lesson": 44,
+    "index": 189,
+    "term": "Why ion gradients matter",
+    "question": "How does the sodium-potassium pump help nerves and other cells?",
+    "definition": "It maintains high sodium outside and high potassium inside. These ion gradients help create the resting membrane voltage, support electrical signaling and power some other transport processes. Ion channels, especially potassium leak channels, also contribute to resting voltage.",
+    "examples": [
+      "Nerve signaling depends on ion gradients.",
+      "Intestinal cells can use a sodium gradient to help absorb glucose."
+    ],
+    "alt": "Cell with Na⁺ outside, K⁺ inside, an active pump, and a separate K⁺ leak channel.",
+    "tier": 1,
+    "videoId": "7NY6XdPBhxo"
+  },
+  {
+    "id": "bfc-045-cell-signaling",
+    "lesson": 45,
+    "index": 190,
+    "term": "Cell signaling",
+    "question": "How do cells send instructions to one another?",
+    "definition": "Cells release or display signals that other cells can detect. A receiving cell with the matching receptor recognizes the signal, relays it through internal processes and changes its activity in response.",
+    "examples": [
+      "Insulin signals many cells to change glucose handling.",
+      "A nerve cell signals another cell with a neurotransmitter."
+    ],
+    "alt": "A sending cell releases signal molecules, a matching receptor detects one, and a target cell activates a response.",
+    "tier": 1,
+    "videoId": "-dbRterutHY"
+  },
+  {
+    "id": "bfc-045-receptor",
+    "lesson": 45,
+    "index": 191,
+    "term": "Ligand and receptor",
+    "question": "Why do only certain cells respond to a signal molecule?",
+    "definition": "A ligand is a molecule able to bind a specific receptor. A cell responds when it has a suitable receptor and the internal machinery needed for that response. Cells without that receptor usually do not directly detect that particular signal.",
+    "examples": [
+      "Insulin binds its receptor on many body cells.",
+      "A hormone may not affect a cell lacking the appropriate receptor."
+    ],
+    "alt": "A five-sided signal fits one receptor but not an differently shaped receptor.",
+    "tier": 1,
+    "videoId": "-dbRterutHY"
+  },
+  {
+    "id": "bfc-045-signal-relay",
+    "lesson": 45,
+    "index": 192,
+    "term": "Signal transduction",
+    "question": "What happens after a cell receptor detects a signal?",
+    "definition": "The activated receptor can change other proteins or chemical messengers in the cell. This chain transfers information from the receptor to internal targets that control cell behavior. Some signals activate targets; others inhibit them.",
+    "examples": [
+      "Growth-factor receptors can activate a protein signaling chain.",
+      "A hormone receptor can trigger formation of an internal messenger."
+    ],
+    "alt": "Signal binds receptor, then phosphorylated proteins relay the signal to a cellular target.",
+    "tier": 1,
+    "videoId": "-dbRterutHY"
+  },
+  {
+    "id": "bfc-045-local-distance",
+    "lesson": 45,
+    "index": 193,
+    "term": "Short- and long-distance signaling",
+    "question": "How do signals reach nearby or distant cells?",
+    "definition": "Paracrine signals act locally on nearby cells. Endocrine signals such as hormones can travel in blood to distant target cells. The target still needs an appropriate receptor.",
+    "examples": [
+      "A growth factor may act on neighboring cells.",
+      "Insulin travels through the bloodstream to distant tissues."
+    ],
+    "alt": "Local signals cross a short gap; endocrine hormones travel along a blood vessel to a distant target.",
+    "tier": 1,
+    "videoId": "-dbRterutHY"
+  },
+  {
+    "id": "bfc-045-response",
+    "lesson": 45,
+    "index": 194,
+    "term": "Cellular response",
+    "question": "What kinds of changes can cell signaling produce?",
+    "definition": "A response is the effect triggered inside a target cell. A signal might open an ion channel, change enzyme activity, change which genes are used, or modify movement and secretion. Different target cells can respond differently to the same signal.",
+    "examples": [
+      "A nerve impulse opens gated ion channels.",
+      "A growth signal can alter gene expression."
+    ],
+    "alt": "A receptor signal branches toward a membrane channel, enzyme, and nucleus with gene activity.",
+    "tier": 1,
+    "videoId": "-dbRterutHY"
+  },
+  {
+    "id": "bfc-046-homeostasis",
+    "lesson": 46,
+    "index": 195,
+    "term": "Homeostasis",
+    "question": "Why do organisms regulate internal conditions?",
+    "definition": "Homeostasis is active regulation of conditions within a workable range. Sensors detect a change; control systems coordinate a response. The conditions fluctuate but do not usually drift far from the required range.",
+    "examples": [
+      "Body temperature remains near a regulated range.",
+      "Blood glucose is regulated across meals and fasting."
+    ],
+    "alt": "A graph of mild fluctuations within an acceptable shaded range and a labeled sensor-control-response loop.",
+    "tier": 1,
+    "videoId": "Iz0Q9nTZCw4"
+  },
+  {
+    "id": "bfc-046-negative-feedback",
+    "lesson": 46,
+    "index": 196,
+    "term": "Negative feedback",
+    "question": "How does negative feedback oppose a change?",
+    "definition": "A negative feedback system senses a change and produces a response that reduces that change. It tends to return the regulated variable toward a normal range rather than allowing it to drift farther away.",
+    "examples": [
+      "Sweating cools the body when temperature rises.",
+      "Insulin helps lower blood glucose when it rises after food."
+    ],
+    "alt": "Heat causes sweating, cooling returns temperature toward the target; feedback arrows show correction.",
+    "tier": 1,
+    "videoId": "Iz0Q9nTZCw4"
+  },
+  {
+    "id": "bfc-046-positive-feedback",
+    "lesson": 46,
+    "index": 197,
+    "term": "Positive feedback",
+    "question": "Why does positive feedback amplify a change?",
+    "definition": "Positive feedback creates a response that increases the original change rather than opposing it. These systems usually need a separate stopping event so the amplification does not continue forever.",
+    "examples": [
+      "During childbirth, contractions can stimulate oxytocin release, strengthening contractions until birth.",
+      "Activated platelets can recruit more platelets during clot formation."
+    ],
+    "alt": "A vessel injury recruits platelets, recruited platelets signal more arrivals, and the growing clot ends at repair.",
+    "tier": 1,
+    "videoId": "Iz0Q9nTZCw4"
+  },
+  {
+    "id": "bfc-046-glucose-control",
+    "lesson": 46,
+    "index": 198,
+    "term": "Blood glucose feedback",
+    "question": "How do insulin and glucagon help regulate blood glucose?",
+    "definition": "When blood glucose rises, beta cells in the pancreas release insulin, encouraging glucose uptake in certain tissues and storage. When glucose falls, alpha cells release glucagon, signaling the liver to release more glucose. Together these responses help limit changes.",
+    "examples": [
+      "After a meal, insulin helps bring glucose down.",
+      "Between meals, glucagon helps maintain blood glucose."
+    ],
+    "alt": "Pancreas sits centrally with opposite arrows: insulin lowers high blood glucose and glucagon raises low glucose.",
+    "tier": 1,
+    "videoId": "Iz0Q9nTZCw4"
+  },
+  {
+    "id": "bfc-047-dna",
+    "lesson": 47,
+    "index": 199,
+    "term": "DNA",
+    "question": "What is DNA and why is it important?",
+    "definition": "DNA, or deoxyribonucleic acid, stores inherited instructions in the sequence of its chemical bases. Cells copy and use parts of this information to make RNA and proteins. DNA is passed to new cells and from parents to offspring.",
+    "examples": [
+      "DNA in a skin cell carries inherited instructions.",
+      "DNA is copied before most cells divide."
+    ],
+    "alt": "A cell nucleus contains a chromosome that uncoils into a DNA double helix and labeled base sequence.",
+    "tier": 1,
+    "videoId": "zwibgNGe4aY"
+  },
+  {
+    "id": "bfc-047-nucleotide",
+    "lesson": 47,
+    "index": 200,
+    "term": "DNA nucleotide",
+    "question": "What three parts form a DNA nucleotide?",
+    "definition": "Each DNA nucleotide contains a phosphate group, a deoxyribose sugar and one nitrogenous base. Sugar and phosphate form the backbone of DNA, while the order of bases stores information.",
+    "examples": [
+      "One nucleotide may contain the base adenine.",
+      "A different nucleotide can contain guanine."
+    ],
+    "alt": "A large nucleotide shows a blue phosphate linked to yellow deoxyribose and a green adenine base, plus an example with guanine.",
+    "tier": 1,
+    "videoId": "zwibgNGe4aY"
+  },
+  {
+    "id": "bfc-047-basepair",
+    "lesson": 47,
+    "index": 201,
+    "term": "DNA base pairs",
+    "question": "Which bases pair together in DNA?",
+    "definition": "Adenine pairs with thymine (A–T), and cytosine pairs with guanine (C–G). Complementary bases form hydrogen bonds between the two DNA strands. This pairing lets each strand serve as a template when DNA is copied.",
+    "examples": [
+      "A template A attracts a complementary T.",
+      "A template G attracts a complementary C."
+    ],
+    "alt": "A four-rung DNA ladder labeled A-T and C-G, highlighting two and three hydrogen bonds.",
+    "tier": 1,
+    "videoId": "zwibgNGe4aY"
+  },
+  {
+    "id": "bfc-047-sequence",
+    "lesson": 47,
+    "index": 202,
+    "term": "Base sequence",
+    "question": "How does DNA store information?",
+    "definition": "DNA uses four bases, A, T, C and G. Their order acts like a code. Different sequences can give cells different instructions, even when they use exactly the same four kinds of chemical building blocks.",
+    "examples": [
+      "A sequence can help specify the order of amino acids in a protein.",
+      "A change in sequence can produce a genetic variant."
+    ],
+    "alt": "Two DNA strands have the same chemical alphabet but different base orders, with a variant highlighted.",
+    "tier": 1,
+    "videoId": "zwibgNGe4aY"
+  },
+  {
+    "id": "bfc-048-gene",
+    "lesson": 48,
+    "index": 203,
+    "term": "Gene",
+    "question": "What is a gene?",
+    "definition": "A gene is a section of DNA that contains instructions for making a functional RNA or a protein through RNA. Genes influence traits and cell activities; nearby regulatory sequences help determine when a gene is used.",
+    "examples": [
+      "The HBB gene gives instructions for a hemoglobin protein subunit.",
+      "A ribosomal RNA gene produces RNA used in ribosomes."
+    ],
+    "alt": "One segment of a long DNA strand is highlighted as a gene, with two possible outcomes RNA or protein.",
+    "tier": 1,
+    "videoId": "5MQdXjRPHmQ"
+  },
+  {
+    "id": "bfc-048-allele",
+    "lesson": 48,
+    "index": 204,
+    "term": "Allele",
+    "question": "How can different versions of the same gene exist?",
+    "definition": "An allele is a version of a DNA sequence at a particular location in the genome. In a diploid cell, the two copies of a gene may carry the same version or different versions. Some versions influence traits.",
+    "examples": [
+      "Different alleles of a gene can affect flower color.",
+      "A person may inherit two different alleles of a blood-group gene."
+    ],
+    "alt": "Two homologous chromosomes carry versions of the same gene at the same location, with different base sequences.",
+    "tier": 1,
+    "videoId": "5MQdXjRPHmQ"
+  },
+  {
+    "id": "bfc-048-expression",
+    "lesson": 48,
+    "index": 205,
+    "term": "Gene expression",
+    "question": "What happens when a cell uses a gene?",
+    "definition": "During gene expression, information in DNA is copied into RNA. Some RNAs carry coding information that ribosomes translate into proteins. Other RNAs perform functions themselves without becoming proteins.",
+    "examples": [
+      "A muscle cell uses genes for contractile proteins.",
+      "Cells produce transfer RNA that helps build proteins."
+    ],
+    "alt": "Highlighted DNA gene is copied to RNA; RNA may fold and function or be translated by a ribosome into a protein.",
+    "tier": 1,
+    "videoId": "5MQdXjRPHmQ"
+  },
+  {
+    "id": "bfc-049-chromosome",
+    "lesson": 49,
+    "index": 206,
+    "term": "Chromosome",
+    "question": "What is a chromosome?",
+    "definition": "A chromosome is a long DNA molecule packaged with proteins. Packaging compacts the DNA and helps cells organize and separate genetic information during division. The familiar X-shape is a replicated chromosome made of two sister chromatids.",
+    "examples": [
+      "A typical human somatic cell contains 46 chromosomes.",
+      "A bacterial chromosome is often circular."
+    ],
+    "alt": "A DNA helix winds around histone proteins, forms chromatin, and condenses into a replicated chromosome.",
+    "tier": 1,
+    "videoId": "8m6hHRlKwxY"
+  },
+  {
+    "id": "bfc-049-dna-gene-chromosome",
+    "lesson": 49,
+    "index": 207,
+    "term": "DNA, gene and chromosome",
+    "question": "How are DNA, genes and chromosomes related?",
+    "definition": "DNA is the genetic information molecule. A gene is a functional section of that molecule, and a chromosome packages a long DNA molecule with proteins. A chromosome contains many genes as well as other DNA regions.",
+    "examples": [
+      "One human chromosome contains many different genes.",
+      "A gene occupies one specific region along a DNA molecule."
+    ],
+    "alt": "Zoom from chromosome to DNA ladder; a green bracket marks the gene section.",
+    "tier": 1,
+    "videoId": "8m6hHRlKwxY"
+  },
+  {
+    "id": "bfc-049-genotype-trait",
+    "lesson": 49,
+    "index": 208,
+    "term": "Genes and traits",
+    "question": "Why are traits not always determined by a single gene?",
+    "definition": "Genes can influence traits through their effects on RNAs and proteins. Many traits depend on multiple genes and environmental conditions together. A gene variant can change one aspect of a trait, but usually does not determine every outcome by itself.",
+    "examples": [
+      "Height depends on many genes as well as nutrition and other conditions.",
+      "A plant’s growth depends on inherited factors and light availability."
+    ],
+    "alt": "Several gene segments and sunlight/water contribute to the growth of two plants.",
+    "tier": 1,
+    "videoId": "8m6hHRlKwxY"
+  },
+  {
+    "id": "bfc-050-genome",
+    "lesson": 50,
+    "index": 209,
+    "term": "Genome",
+    "question": "What is a genome?",
+    "definition": "A genome is the complete set of genetic material in a cell or organism, including genes and non-gene regions. For humans it includes nuclear DNA and mitochondrial DNA. Different species have genomes of different sizes.",
+    "examples": [
+      "A human genome includes DNA across all chromosome types.",
+      "A bacterium often has a much smaller circular genome."
+    ],
+    "alt": "A eukaryotic cell shows nuclear chromosomes and mitochondrial DNA, next to a bacterium with circular DNA.",
+    "tier": 1,
+    "videoId": "3fr4jBFs25s"
+  },
+  {
+    "id": "bfc-050-genome-size",
+    "lesson": 50,
+    "index": 210,
+    "term": "Genome size",
+    "question": "Does a larger genome mean a more complex organism?",
+    "definition": "Not necessarily. Genomes contain many regions that do not encode proteins, and repeat sequences can make genomes larger. The amount of DNA is not a simple measure of how complex or intelligent an organism is.",
+    "examples": [
+      "Some plants have much larger genomes than humans.",
+      "Many bacterial genomes are smaller than typical animal genomes."
+    ],
+    "alt": "Schematic DNA lengths for bacterium, human and a plant, explicitly showing that length does not rank complexity.",
+    "tier": 1,
+    "videoId": "3fr4jBFs25s"
+  },
+  {
+    "id": "bfc-051-dna-rna",
+    "lesson": 51,
+    "index": 211,
+    "term": "DNA vs RNA",
+    "question": "How do DNA and RNA differ?",
+    "definition": "DNA generally forms two complementary strands, contains deoxyribose sugar and uses thymine. RNA usually forms one strand, contains ribose sugar and uses uracil instead of thymine. RNA can fold and serve several roles.",
+    "examples": [
+      "DNA stores inherited genetic information.",
+      "Messenger RNA carries a copy of coding instructions to ribosomes."
+    ],
+    "alt": "DNA double ladder and single RNA strand with base and sugar differences labeled.",
+    "tier": 1,
+    "videoId": "JQByjprj_mA"
+  },
+  {
+    "id": "bfc-051-ribose",
+    "lesson": 51,
+    "index": 212,
+    "term": "Ribose vs deoxyribose",
+    "question": "What chemical difference separates the sugars in RNA and DNA?",
+    "definition": "Ribose in RNA has a hydroxyl group (–OH) on its 2′ carbon. Deoxyribose in DNA has H at that position instead. This small difference contributes to the different chemical behavior of DNA and RNA.",
+    "examples": [
+      "RNA nucleotides contain ribose.",
+      "DNA nucleotides contain deoxyribose."
+    ],
+    "alt": "Two numbered pentose ring diagrams highlight the 2′ carbon, with OH for RNA and H for DNA.",
+    "tier": 1,
+    "videoId": "JQByjprj_mA"
+  },
+  {
+    "id": "bfc-051-uracil",
+    "lesson": 51,
+    "index": 213,
+    "term": "Thymine vs uracil",
+    "question": "Which base usually appears in RNA instead of thymine?",
+    "definition": "Uracil (U) is used in ordinary RNA where DNA uses thymine (T). Both uracil and thymine form complementary pairs with adenine. RNA base pairing is important in transcription and in folded RNA molecules.",
+    "examples": [
+      "An A in a DNA template can be copied as U in RNA.",
+      "An A in DNA pairs with T on the opposite DNA strand."
+    ],
+    "alt": "The same A base pairs with T in DNA and U in RNA, using color labels and dotted hydrogen bonds.",
+    "tier": 1,
+    "videoId": "JQByjprj_mA"
+  },
+  {
+    "id": "bfc-051-rna-types",
+    "lesson": 51,
+    "index": 214,
+    "term": "mRNA, tRNA and rRNA",
+    "question": "What are the main roles of these three RNA types?",
+    "definition": "Messenger RNA (mRNA) carries a coding message. Transfer RNA (tRNA) delivers matching amino acids during protein synthesis. Ribosomal RNA (rRNA) helps form a ribosome and participates in the process of joining amino acids.",
+    "examples": [
+      "mRNA can carry a protein-coding sequence.",
+      "tRNA brings an amino acid to a ribosome containing rRNA."
+    ],
+    "alt": "Three distinct RNA shapes: linear message, tRNA folded adaptor with attached amino acid, and rRNA within a ribosome.",
+    "tier": 1,
+    "videoId": "JQByjprj_mA"
+  },
+  {
+    "id": "bfc-052-replication",
+    "lesson": 52,
+    "index": 215,
+    "term": "DNA replication",
+    "question": "Why must DNA be copied before most cells divide?",
+    "definition": "DNA replication makes a second copy of the cell’s genetic material. This duplication occurs before most cell divisions so newly formed cells can receive the information they need.",
+    "examples": [
+      "A skin cell copies DNA before dividing.",
+      "A growing plant copies DNA before forming new cells."
+    ],
+    "alt": "One DNA ladder divides into two, each containing an original strand and a new strand, leading to two daughter cells.",
+    "tier": 1,
+    "videoId": "Qqe4thU-os8"
+  },
+  {
+    "id": "bfc-052-semi-conservative",
+    "lesson": 52,
+    "index": 216,
+    "term": "Semiconservative replication",
+    "question": "What does semiconservative DNA copying mean?",
+    "definition": "Each daughter DNA molecule receives one strand from the original double helix and one newly made complementary strand. The original two strands separate and act as templates, so each copy keeps one old strand.",
+    "examples": [
+      "After one round of replication, each new double helix contains old and new DNA.",
+      "The original adenine base can guide addition of a new thymine."
+    ],
+    "alt": "Original DNA with two blue strands separates into two daughter DNA ladders: blue old strand and green new strand in each.",
+    "tier": 1,
+    "videoId": "Qqe4thU-os8"
+  },
+  {
+    "id": "bfc-052-helicase",
+    "lesson": 52,
+    "index": 217,
+    "term": "Helicase",
+    "question": "What role does helicase play in DNA replication?",
+    "definition": "Helicase uses energy to unwind DNA and separate the paired strands near a replication fork. Breaking the base-pair interactions exposes each template so new complementary DNA can be made. Other proteins help keep the separated strands available.",
+    "examples": [
+      "Helicase opens a replication fork.",
+      "The exposed strand allows DNA polymerase to copy bases."
+    ],
+    "alt": "Close-up Y-shaped DNA fork, a yellow helicase separates strands, and short exposed bases project from them.",
+    "tier": 1,
+    "videoId": "Qqe4thU-os8"
+  },
+  {
+    "id": "bfc-052-polymerase",
+    "lesson": 52,
+    "index": 218,
+    "term": "DNA polymerase",
+    "question": "How does DNA polymerase build a new strand?",
+    "definition": "DNA polymerase reads an existing template and adds complementary nucleotides to the 3′ end of the growing strand. Because it adds at that end, new DNA grows from 5′ to 3′. It needs an existing primer to begin.",
+    "examples": [
+      "A template A specifies a new T.",
+      "A primer provides the starting 3′ end for a polymerase."
+    ],
+    "alt": "Antiparallel template and newly growing DNA strands with a polymerase enzyme adding the next nucleotide at the 3′ end.",
+    "tier": 1,
+    "videoId": "Qqe4thU-os8"
+  },
+  {
+    "id": "bfc-052-leading-lagging",
+    "lesson": 52,
+    "index": 219,
+    "term": "Leading and lagging strands",
+    "question": "Why is one new DNA strand copied continuously and the other in pieces?",
+    "definition": "DNA strands run in opposite directions, while polymerase can build DNA only 5′ to 3′. At a fork, the leading strand can be copied continuously toward the opening. The lagging strand is copied in shorter Okazaki fragments away from it.",
+    "examples": [
+      "The leading strand follows the replication fork.",
+      "Okazaki fragments on the lagging strand are later connected."
+    ],
+    "alt": "Y-shaped fork opening right; leading new strand arrow points toward fork and lagging fragments have separate arrows away.",
+    "tier": 1,
+    "videoId": "Qqe4thU-os8"
+  },
+  {
+    "id": "bfc-052-primer-ligase",
+    "lesson": 52,
+    "index": 220,
+    "term": "Primase, ligase and proofreading",
+    "question": "How do other enzymes start, finish and check DNA copying?",
+    "definition": "Primase makes short RNA primers that supply starting ends for polymerase. After the DNA fragments are made, primers are removed and replaced with DNA; ligase joins gaps in the backbone. Many DNA polymerases also proofread to correct mismatched bases.",
+    "examples": [
+      "A lagging fragment begins at a new primer.",
+      "Ligase seals a nick between adjoining DNA fragments."
+    ],
+    "alt": "Three scenes: RNA primer starts a new strand, ligase joins a nick, and proofreading removes a mismatched base.",
+    "tier": 1,
+    "videoId": "Qqe4thU-os8"
   }
 ];
