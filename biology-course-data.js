@@ -4447,5 +4447,425 @@ export const COURSE_CARDS = [
     "alt": "Three scenes: RNA primer starts a new strand, ligase joins a nick, and proofreading removes a mismatched base.",
     "tier": 1,
     "videoId": "Qqe4thU-os8"
+  },
+  {
+    "id": "bfc-053-cycle",
+    "lesson": 53,
+    "index": 221,
+    "term": "Cell Cycle",
+    "question": "What is the cell cycle?",
+    "definition": "The cell cycle is a regulated series of events in which a cell grows, copies its DNA and divides. Not all cells keep dividing.",
+    "examples": [
+      "Skin cells replace worn cells.",
+      "Intestinal lining cells replenish tissue."
+    ],
+    "alt": "A cycle of cells showing growth, DNA copy, preparation and division.",
+    "tier": 1,
+    "videoId": "QVCjdNxJreE"
+  },
+  {
+    "id": "bfc-053-interphase",
+    "lesson": 53,
+    "index": 222,
+    "term": "Interphase",
+    "question": "What happens before mitosis?",
+    "definition": "During G1 a cell grows. During S it copies its DNA. During G2 it checks and prepares for division. Together these stages are interphase.",
+    "examples": [
+      "A skin cell builds proteins in G1.",
+      "A root tip cell copies DNA in S phase."
+    ],
+    "alt": "Three successive cells with single, duplicated and prepared chromosomes.",
+    "tier": 1,
+    "videoId": "QVCjdNxJreE"
+  },
+  {
+    "id": "bfc-053-checkpoints",
+    "lesson": 53,
+    "index": 223,
+    "term": "Cell-Cycle Checkpoints",
+    "question": "Why do cells use checkpoints?",
+    "definition": "Regulatory systems may pause the cell cycle if DNA is damaged, DNA copying is unfinished or chromosomes are incorrectly attached. Repair or cell death may follow.",
+    "examples": [
+      "A DNA break can pause division.",
+      "An unattached chromosome can delay separation."
+    ],
+    "alt": "A damaged DNA strand and a spindle attachment checkpoint.",
+    "tier": 1,
+    "videoId": "QVCjdNxJreE"
+  },
+  {
+    "id": "bfc-054-haploid",
+    "lesson": 54,
+    "index": 224,
+    "term": "Haploid (n)",
+    "question": "What does haploid mean?",
+    "definition": "A haploid cell has one complete set of chromosomes. Human gametes normally have 23 chromosomes.",
+    "examples": [
+      "A sperm cell has 23 chromosomes.",
+      "An egg cell has 23 chromosomes."
+    ],
+    "alt": "A model cell with one long and one short chromosome.",
+    "tier": 1,
+    "videoId": "iE4KFuzu5WQ"
+  },
+  {
+    "id": "bfc-054-diploid",
+    "lesson": 54,
+    "index": 225,
+    "term": "Diploid (2n)",
+    "question": "What does diploid mean?",
+    "definition": "A diploid cell has two sets of chromosomes, normally one inherited from each parent. Most nucleated human body cells contain 46 chromosomes.",
+    "examples": [
+      "A typical skin cell has 46 chromosomes.",
+      "A typical bone marrow cell has 46 chromosomes."
+    ],
+    "alt": "Two differently colored chromosome sets, with matching shapes.",
+    "tier": 1,
+    "videoId": "iE4KFuzu5WQ"
+  },
+  {
+    "id": "bfc-054-homologs",
+    "lesson": 54,
+    "index": 226,
+    "term": "Homologs vs Sister Chromatids",
+    "question": "How do homologous chromosomes differ from sister chromatids?",
+    "definition": "Homologs carry corresponding gene positions but may have different alleles. Sister chromatids are copies of one chromosome formed during DNA copying; they begin nearly identical.",
+    "examples": [
+      "Maternal and paternal chromosome 1 are homologs.",
+      "The two newly copied maternal chromosome 1 chromatids are sisters."
+    ],
+    "alt": "Two X-shaped homologs with a sister-chromatid brace.",
+    "tier": 1,
+    "videoId": "iE4KFuzu5WQ"
+  },
+  {
+    "id": "bfc-055-mitosis",
+    "lesson": 55,
+    "index": 227,
+    "term": "Mitosis",
+    "question": "What does mitosis accomplish?",
+    "definition": "Mitosis partitions duplicated chromosomes into two nuclei with corresponding sets. Cytokinesis usually separates the cell into two daughter cells.",
+    "examples": [
+      "Skin cells divide during wound repair.",
+      "Plant root cells divide during growth."
+    ],
+    "alt": "Parent cell with duplicated chromosomes divides into two identical-set daughters.",
+    "tier": 1,
+    "videoId": "ShEzlXZPpPM"
+  },
+  {
+    "id": "bfc-055-prophase",
+    "lesson": 55,
+    "index": 228,
+    "term": "Prophase and Prometaphase",
+    "question": "What happens at the beginning of mitosis?",
+    "definition": "Chromosomes condense and the spindle begins to form. During prometaphase the nuclear envelope breaks down and spindle microtubules attach to chromosomes.",
+    "examples": [
+      "A root tip cell condenses chromosomes.",
+      "A dividing epithelial cell develops a spindle."
+    ],
+    "alt": "Two cells showing condensed chromosomes and spindle attachment.",
+    "tier": 1,
+    "videoId": "ShEzlXZPpPM"
+  },
+  {
+    "id": "bfc-055-metaphase",
+    "lesson": 55,
+    "index": 229,
+    "term": "Metaphase",
+    "question": "What happens during metaphase?",
+    "definition": "Duplicated chromosomes align individually at the cell equator. Sister chromatids are attached toward opposite spindle poles.",
+    "examples": [
+      "Chromosomes align in dividing animal cells.",
+      "Chromosomes align in a plant root tip."
+    ],
+    "alt": "Spindle fibers connecting aligned X chromosomes to opposite poles.",
+    "tier": 1,
+    "videoId": "ShEzlXZPpPM"
+  },
+  {
+    "id": "bfc-055-anaphase",
+    "lesson": 55,
+    "index": 230,
+    "term": "Anaphase",
+    "question": "What separates in mitotic anaphase?",
+    "definition": "Sister chromatids separate and travel toward opposite spindle poles. After separating, each is an individual chromosome.",
+    "examples": [
+      "A dividing skin cell sends each copy to a different side.",
+      "Bone marrow cells distribute chromosome copies."
+    ],
+    "alt": "Matching chromatids move away from the equator.",
+    "tier": 1,
+    "videoId": "ShEzlXZPpPM"
+  },
+  {
+    "id": "bfc-055-telophase",
+    "lesson": 55,
+    "index": 231,
+    "term": "Telophase and Cytokinesis",
+    "question": "How does cell division end?",
+    "definition": "New nuclear envelopes form around chromosome sets in telophase. Cytokinesis divides the cytoplasm: many animal cells pinch inward, while plant cells build a cell plate.",
+    "examples": [
+      "A cleavage furrow divides an animal cell.",
+      "A cell plate forms in an onion root cell."
+    ],
+    "alt": "Animal furrow and plant cell plate shown side by side.",
+    "tier": 1,
+    "videoId": "ShEzlXZPpPM"
+  },
+  {
+    "id": "bfc-056-meiosis",
+    "lesson": 56,
+    "index": 232,
+    "term": "Meiosis",
+    "question": "Why is meiosis needed?",
+    "definition": "DNA is copied once, followed by two cell divisions. This produces haploid products. Joining two haploid gametes typically restores diploidy.",
+    "examples": [
+      "Sperm development involves meiosis.",
+      "Human egg development involves meiosis and polar body formation."
+    ],
+    "alt": "Two stages from a diploid parent to four haploid products.",
+    "tier": 1,
+    "videoId": "I-sucvMV0Ng"
+  },
+  {
+    "id": "bfc-056-pairing",
+    "lesson": 56,
+    "index": 233,
+    "term": "Crossing Over",
+    "question": "What happens during crossing over in prophase I?",
+    "definition": "Homologous chromosomes pair. Two non-sister chromatids may exchange corresponding DNA segments, creating new allele combinations.",
+    "examples": [
+      "A chromosome may have maternal and paternal segments.",
+      "Different gametes can carry different allele combinations."
+    ],
+    "alt": "Two homologous chromosomes exchange part of two non-sister chromatids.",
+    "tier": 1,
+    "videoId": "I-sucvMV0Ng"
+  },
+  {
+    "id": "bfc-056-independent",
+    "lesson": 56,
+    "index": 234,
+    "term": "Independent Assortment",
+    "question": "How does metaphase I generate variation?",
+    "definition": "Pairs of homologous chromosomes can orient independently at the cell equator. This allows different mixtures of parental chromosomes in gametes.",
+    "examples": [
+      "A gamete may inherit maternal chromosome 1 and paternal chromosome 2.",
+      "Another may inherit paternal chromosome 1 and maternal chromosome 2."
+    ],
+    "alt": "Two possible arrangements of a long and short homolog pair.",
+    "tier": 1,
+    "videoId": "I-sucvMV0Ng"
+  },
+  {
+    "id": "bfc-056-meiosis1",
+    "lesson": 56,
+    "index": 235,
+    "term": "Meiosis I",
+    "question": "What separates in meiosis I?",
+    "definition": "Homologous chromosomes move apart. Sister chromatids usually remain joined, so each product is haploid but contains duplicated chromosomes.",
+    "examples": [
+      "A product may receive maternal chromosome 1.",
+      "Another product may receive paternal chromosome 1."
+    ],
+    "alt": "Two homolog pairs segregate to separate cells.",
+    "tier": 1,
+    "videoId": "I-sucvMV0Ng"
+  },
+  {
+    "id": "bfc-056-meiosis2",
+    "lesson": 56,
+    "index": 236,
+    "term": "Meiosis II",
+    "question": "What separates in meiosis II?",
+    "definition": "Sister chromatids separate without another round of DNA copying. Each final haploid product has unduplicated chromosomes.",
+    "examples": [
+      "Developing human sperm receive 23 chromosomes.",
+      "In humans, meiosis II in the egg ordinarily finishes after fertilization."
+    ],
+    "alt": "Two haploid cells with duplicated chromosomes divide into four.",
+    "tier": 1,
+    "videoId": "I-sucvMV0Ng"
+  },
+  {
+    "id": "bfc-057-chromatid-count",
+    "lesson": 57,
+    "index": 237,
+    "term": "Chromosome vs Chromatid Count",
+    "question": "Why does copying DNA not double the chromosome count?",
+    "definition": "Before sister separation, duplicated sister chromatids count as one chromosome unit. S phase doubles DNA and the chromatid number while chromosome number stays the same.",
+    "examples": [
+      "A human G1 cell has 46 single-chromatid chromosomes.",
+      "After S phase, the cell has 46 chromosomes with 92 chromatids."
+    ],
+    "alt": "Four rod chromosomes become four X chromosomes.",
+    "tier": 1,
+    "videoId": "Al7FueXTCKs"
+  },
+  {
+    "id": "bfc-057-mitosis-count",
+    "lesson": 57,
+    "index": 238,
+    "term": "Mitosis Chromosome Count",
+    "question": "How many chromosomes do daughter cells receive after normal human mitosis?",
+    "definition": "A typical diploid parent with 46 chromosomes produces daughter nuclei with 46 chromosomes each. Duplicated copies are distributed equally.",
+    "examples": [
+      "Skin cells can divide from 46 into two sets of 46.",
+      "A marrow precursor can yield two 46-chromosome cells."
+    ],
+    "alt": "Representative model and human counts before and after division.",
+    "tier": 1,
+    "videoId": "Al7FueXTCKs"
+  },
+  {
+    "id": "bfc-057-meiosis-count",
+    "lesson": 57,
+    "index": 239,
+    "term": "Meiosis Chromosome Count",
+    "question": "What are the chromosome and chromatid counts during human meiosis?",
+    "definition": "After S phase a primary meiotic cell has 46 chromosomes and 92 chromatids. After meiosis I each product has 23 chromosomes and 46 chromatids. After meiosis II each has 23 chromosomes and 23 chromatids.",
+    "examples": [
+      "Haploid sperm develop after meiosis.",
+      "A haploid egg and sperm can form a diploid zygote."
+    ],
+    "alt": "Three cell models with per-cell human chromosome counts.",
+    "tier": 1,
+    "videoId": "Al7FueXTCKs"
+  },
+  {
+    "id": "bfc-058-compare",
+    "lesson": 58,
+    "index": 240,
+    "term": "Mitosis vs Meiosis",
+    "question": "How do the products of mitosis and meiosis differ?",
+    "definition": "Mitosis generally produces two daughter cells preserving chromosome-set number. Meiosis has two divisions and makes haploid, genetically varied products.",
+    "examples": [
+      "Skin cells divide by mitosis.",
+      "Sperm development uses meiosis."
+    ],
+    "alt": "One mitotic division versus two meiotic divisions.",
+    "tier": 1,
+    "videoId": "zrKdz93WlVk"
+  },
+  {
+    "id": "bfc-059-karyotype",
+    "lesson": 59,
+    "index": 241,
+    "term": "Karyotype",
+    "question": "What can a karyotype show?",
+    "definition": "A karyotype displays chromosomes arranged by size, band patterns and centromere positions. It can reveal some large structural or numerical chromosome changes.",
+    "examples": [
+      "A typical human karyotype has 46 chromosomes.",
+      "Trisomy 21 involves an extra chromosome 21."
+    ],
+    "alt": "Schematic arranged chromosome pairs with an extra 21 highlighted.",
+    "tier": 1,
+    "videoId": "c57rjL-30rs"
+  },
+  {
+    "id": "bfc-059-nondisjunction",
+    "lesson": 59,
+    "index": 242,
+    "term": "Nondisjunction",
+    "question": "What happens if chromosomes fail to separate properly?",
+    "definition": "When homologs or sister chromatids do not segregate properly, a product cell may gain or lose a chromosome.",
+    "examples": [
+      "A gamete may contain 24 instead of 23 chromosomes.",
+      "A gamete with an extra chromosome can contribute to trisomy after fertilization."
+    ],
+    "alt": "Homologs fail to separate in meiosis I, resulting in unequal products.",
+    "tier": 1,
+    "videoId": "c57rjL-30rs"
+  },
+  {
+    "id": "bfc-060-asexual",
+    "lesson": 60,
+    "index": 243,
+    "term": "Asexual Reproduction",
+    "question": "What is asexual reproduction?",
+    "definition": "One parent produces offspring without fusion of gametes. Offspring are often genetically similar except for mutations and other sources of variation.",
+    "examples": [
+      "Bacteria reproduce by binary fission.",
+      "Strawberries can form daughter plants from runners."
+    ],
+    "alt": "Bacterial fission and a strawberry runner.",
+    "tier": 1,
+    "videoId": "fcGDUcGjcyk"
+  },
+  {
+    "id": "bfc-060-sexual",
+    "lesson": 60,
+    "index": 244,
+    "term": "Sexual Reproduction",
+    "question": "How does sexual reproduction generate genetic variety?",
+    "definition": "Haploid gametes combine to form a zygote. Meiosis and random fertilization bring different allele combinations together.",
+    "examples": [
+      "Human egg and sperm can combine.",
+      "Pollen plants can deliver sperm to an egg cell."
+    ],
+    "alt": "Sperm and egg chromosome sets join in a zygote.",
+    "tier": 1,
+    "videoId": "fcGDUcGjcyk"
+  },
+  {
+    "id": "bfc-060-tradeoff",
+    "lesson": 60,
+    "index": 245,
+    "term": "Reproduction Tradeoffs",
+    "question": "What are common tradeoffs between asexual and sexual reproduction?",
+    "definition": "Asexual reproduction can rapidly multiply a successful genotype. Sexual reproduction often increases genetic diversity, which may help populations respond to environmental change; it can require more resources.",
+    "examples": [
+      "Bacteria multiply rapidly in favorable conditions.",
+      "Genetically varied seedlings respond differently to drought."
+    ],
+    "alt": "Uniform offspring compared with varied seedlings under changing conditions.",
+    "tier": 1,
+    "videoId": "fcGDUcGjcyk"
+  },
+  {
+    "id": "bfc-061-apoptosis",
+    "lesson": 61,
+    "index": 246,
+    "term": "Apoptosis",
+    "question": "What is programmed cell death?",
+    "definition": "Apoptosis is controlled cellular dismantling. The cell can shrink and form membrane-enclosed fragments that are cleared, usually with little inflammation.",
+    "examples": [
+      "Damaged cells may be removed by apoptosis.",
+      "Apoptosis helps separate developing fingers."
+    ],
+    "alt": "Four stages from healthy cell to cleared fragments.",
+    "tier": 1,
+    "videoId": "qjjHKDn12qI"
+  },
+  {
+    "id": "bfc-061-necrosis",
+    "lesson": 61,
+    "index": 247,
+    "term": "Apoptosis vs Necrosis",
+    "question": "How does typical apoptosis differ from necrotic injury?",
+    "definition": "Apoptotic cells usually shrink and fragment while the membrane initially remains intact. In typical necrotic injury, cells swell and can rupture, causing inflammation.",
+    "examples": [
+      "Apoptosis removes damaged cells in a regulated way.",
+      "Severe tissue injury can cause necrosis."
+    ],
+    "alt": "Shrinking intact fragments versus swollen rupturing cell.",
+    "tier": 1,
+    "videoId": "qjjHKDn12qI"
+  },
+  {
+    "id": "bfc-061-caspases",
+    "lesson": 61,
+    "index": 248,
+    "term": "Caspases",
+    "question": "What helps carry out apoptosis?",
+    "definition": "Caspases are enzymes that cut particular proteins during many apoptotic pathways. Their activation is regulated and can cause cellular dismantling.",
+    "examples": [
+      "Severe DNA damage can activate an apoptotic pathway.",
+      "Death-receptor signaling can activate caspases."
+    ],
+    "alt": "Inactive caspases become active enzymes that cleave cellular proteins.",
+    "tier": 1,
+    "videoId": "qjjHKDn12qI"
   }
 ];
