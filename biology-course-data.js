@@ -9262,5 +9262,695 @@ export const COURSE_CARDS = [
     "alt": "Artery with particles approaching vessel wall, plus heart and blood-pressure gauge symbols.",
     "tier": 1,
     "videoId": "EixIyh1gshM"
+  },
+  {
+    "id": "bfc-145-system",
+    "lesson": 145,
+    "index": 542,
+    "term": "Respiratory system",
+    "question": "What does the respiratory system do?",
+    "definition": "The respiratory system moves air to and from the lungs and exchanges oxygen and carbon dioxide with the blood. The airways, lungs, diaphragm, chest muscles and nerves work together.",
+    "examples": [
+      "Oxygen enters blood when you breathe in.",
+      "Carbon dioxide leaves through the lungs when you breathe out."
+    ],
+    "alt": "Lungs with a central airway, branching bronchi and curved diaphragm are labelled.",
+    "tier": 1,
+    "videoId": "v_j-LD2YEqg"
+  },
+  {
+    "id": "bfc-145-airflow",
+    "lesson": 145,
+    "index": 543,
+    "term": "Airway pathway",
+    "question": "What path does inhaled air follow?",
+    "definition": "Air enters through the nose or mouth, passes through upper airways and the trachea, then flows into bronchi and smaller bronchioles. Finally it reaches tiny air sacs called alveoli.",
+    "examples": [
+      "The nose warms and moistens inhaled air.",
+      "Both lungs receive air through the two main bronchi."
+    ],
+    "alt": "A head and trachea lead to lung branches, followed by a magnified cluster of alveoli.",
+    "tier": 1,
+    "videoId": "v_j-LD2YEqg"
+  },
+  {
+    "id": "bfc-145-alveoli",
+    "lesson": 145,
+    "index": 544,
+    "term": "Alveoli and capillaries",
+    "question": "How do alveoli exchange gases with blood?",
+    "definition": "Alveoli are tiny air sacs with thin walls surrounded by capillaries. Oxygen diffuses from alveolar air into blood, while carbon dioxide diffuses from blood into alveolar air. Large surface area supports efficient exchange.",
+    "examples": [
+      "Red blood cells collect oxygen at alveoli.",
+      "Carbon dioxide released into alveoli is breathed out."
+    ],
+    "alt": "A simplified air sac sits beside capillary blood, with arrows for oxygen into blood and carbon dioxide into air.",
+    "tier": 1,
+    "videoId": "v_j-LD2YEqg"
+  },
+  {
+    "id": "bfc-145-ventilation",
+    "lesson": 145,
+    "index": 545,
+    "term": "Inhalation and exhalation",
+    "question": "How does the diaphragm move air?",
+    "definition": "During quiet inhalation, the diaphragm contracts and flattens, increasing chest volume and lowering pressure so air flows in. During quiet exhalation, it relaxes into a dome and elastic recoil helps push air out.",
+    "examples": [
+      "The chest expands during a deep breath in.",
+      "A relaxed breath out needs little active muscle effort."
+    ],
+    "alt": "Two pairs of lungs show a flattened lower diaphragm during inhalation and a higher curved diaphragm during exhalation.",
+    "tier": 1,
+    "videoId": "v_j-LD2YEqg"
+  },
+  {
+    "id": "bfc-146-cns-pns",
+    "lesson": 146,
+    "index": 546,
+    "term": "Central and peripheral nervous system",
+    "question": "How are the CNS and PNS different?",
+    "definition": "The central nervous system (CNS) is the brain and spinal cord. The peripheral nervous system (PNS) consists of nerves and related structures outside the CNS that connect it to the rest of the body.",
+    "examples": [
+      "The spinal cord carries signals within the CNS.",
+      "Nerves in the hand belong to the PNS."
+    ],
+    "alt": "A human silhouette shows a brain and spinal cord in purple and branching peripheral nerves in green.",
+    "tier": 1,
+    "videoId": "RNLceVI8jcc"
+  },
+  {
+    "id": "bfc-146-neuron",
+    "lesson": 146,
+    "index": 547,
+    "term": "Neuron structure",
+    "question": "What are the main parts of a neuron?",
+    "definition": "A neuron is a cell specialized for transmitting information. Dendrites receive many incoming signals, the cell body contains the nucleus and integrates inputs, and the axon conducts outgoing signals toward its terminals.",
+    "examples": [
+      "Sensory neurons carry information from skin.",
+      "Motor neurons transmit signals to muscles."
+    ],
+    "alt": "A neuron shows branching dendrites, cell body, a myelinated axon and branched terminals.",
+    "tier": 1,
+    "videoId": "RNLceVI8jcc"
+  },
+  {
+    "id": "bfc-146-sensory-motor",
+    "lesson": 146,
+    "index": 548,
+    "term": "Sensory and motor neurons",
+    "question": "How do sensory and motor pathways differ?",
+    "definition": "Sensory neurons carry information from receptors toward the central nervous system. Motor neurons carry commands from the central nervous system to muscles or glands. Interneurons help connect and process information within neural circuits.",
+    "examples": [
+      "Touch receptors send sensory information to the spinal cord.",
+      "Motor neurons activate arm muscles."
+    ],
+    "alt": "A fingertip receptor sends a signal toward the spinal cord while another pathway leads from cord to muscle.",
+    "tier": 1,
+    "videoId": "RNLceVI8jcc"
+  },
+  {
+    "id": "bfc-146-autonomic",
+    "lesson": 146,
+    "index": 549,
+    "term": "Somatic and autonomic systems",
+    "question": "What is the difference between somatic and autonomic control?",
+    "definition": "The somatic motor system mainly controls skeletal muscles, including voluntary movements and some reflexes. The autonomic nervous system regulates processes such as heart rate and digestion, often without conscious effort.",
+    "examples": [
+      "Lifting a cup involves somatic motor control.",
+      "Adjusting gut movement involves autonomic control."
+    ],
+    "alt": "A brain branches toward a flexing arm and a heart and gut to illustrate separate motor control targets.",
+    "tier": 1,
+    "videoId": "RNLceVI8jcc"
+  },
+  {
+    "id": "bfc-147-resting",
+    "lesson": 147,
+    "index": 550,
+    "term": "Resting membrane potential",
+    "question": "What is a resting membrane potential?",
+    "definition": "A resting neuron usually has a negative voltage inside relative to outside, commonly near −70 mV, although values vary. Unequal ion concentrations and selective membrane permeability create this voltage. The sodium-potassium pump helps maintain the gradients.",
+    "examples": [
+      "A resting neuron contains more potassium than outside.",
+      "A resting neuron usually contains less sodium than outside."
+    ],
+    "alt": "A membrane separates more sodium outside from more potassium inside, with negative inside voltage.",
+    "tier": 1,
+    "videoId": "-uty1gne6zs"
+  },
+  {
+    "id": "bfc-147-spike",
+    "lesson": 147,
+    "index": 551,
+    "term": "Action potential",
+    "question": "What happens during an action potential?",
+    "definition": "An action potential is a brief electrical pulse across an excitable cell membrane. Once threshold is reached, sodium entry typically produces rapid depolarization, then potassium exit repolarizes the neuron. A brief undershoot may follow before resting voltage returns.",
+    "examples": [
+      "Motor neuron axons carry action potentials.",
+      "Sensory neurons generate action potentials in response to sufficient stimulation."
+    ],
+    "alt": "A voltage-versus-time trace shows resting level, threshold, rising depolarization, peak, falling repolarization and undershoot.",
+    "tier": 1,
+    "videoId": "-uty1gne6zs"
+  },
+  {
+    "id": "bfc-147-channels",
+    "lesson": 147,
+    "index": 552,
+    "term": "Sodium and potassium channels",
+    "question": "Why do sodium and potassium channels change voltage?",
+    "definition": "Voltage-gated sodium channels open early and allow positively charged sodium to enter, making the interior less negative. Sodium channels then become inactive while potassium channels open and allow potassium to leave, helping the membrane return toward its resting voltage.",
+    "examples": [
+      "Sodium entry drives the usual rising phase.",
+      "Potassium exit contributes to the falling phase."
+    ],
+    "alt": "Two membrane sections show sodium entering through a channel and potassium leaving through another.",
+    "tier": 1,
+    "videoId": "-uty1gne6zs"
+  },
+  {
+    "id": "bfc-147-myelination",
+    "lesson": 147,
+    "index": 553,
+    "term": "Myelin and signal speed",
+    "question": "How does myelin speed nerve conduction?",
+    "definition": "Myelin is an insulating sheath around many axons. Gaps called nodes of Ranvier contain ion channels where action potentials are regenerated. Signal conduction between these gaps is faster than along many comparable unmyelinated axons.",
+    "examples": [
+      "Many motor neurons have myelin.",
+      "Nodes of Ranvier interrupt the myelin sheath along an axon."
+    ],
+    "alt": "An axon is wrapped in separated yellow myelin segments; signal arcs travel from one exposed gap to the next.",
+    "tier": 1,
+    "videoId": "-uty1gne6zs"
+  },
+  {
+    "id": "bfc-147-synapse",
+    "lesson": 147,
+    "index": 554,
+    "term": "Chemical synapse",
+    "question": "How does a signal cross a chemical synapse?",
+    "definition": "At many synapses, an arriving electrical signal causes neurotransmitter release from the sending neuron. The molecules cross a tiny gap and bind to receptors on the next cell. This can increase or decrease the chance that cell generates an electrical signal.",
+    "examples": [
+      "Motor neurons release acetylcholine at skeletal muscles.",
+      "Brain neurons use many different neurotransmitters."
+    ],
+    "alt": "A presynaptic terminal holds vesicles and releases neurotransmitter dots into a gap, where receptor proteins sit on the receiving cell.",
+    "tier": 1,
+    "videoId": "-uty1gne6zs"
+  },
+  {
+    "id": "bfc-148-brain",
+    "lesson": 148,
+    "index": 555,
+    "term": "Main brain regions",
+    "question": "What are the cerebrum, cerebellum and brainstem?",
+    "definition": "The cerebrum supports perception, thinking, memory, language and voluntary movement. The cerebellum contributes to coordination, balance and learning movements. The brainstem links brain and spinal cord and supports vital automatic functions.",
+    "examples": [
+      "The cerebellum helps coordinate walking.",
+      "The brainstem contributes to control of breathing."
+    ],
+    "alt": "A side view of the brain identifies large cerebrum, rear lower cerebellum and lower brainstem.",
+    "tier": 1,
+    "videoId": "HVGlfcP3ATI"
+  },
+  {
+    "id": "bfc-148-lobes",
+    "lesson": 148,
+    "index": 556,
+    "term": "Four cerebral lobes",
+    "question": "What are the major lobes of the cerebral cortex?",
+    "definition": "The frontal lobe contributes to planning and movement; the parietal lobe supports sensation and spatial processing; the temporal lobe helps hearing and memory; and the occipital lobe supports vision. Many functions depend on networks across multiple lobes.",
+    "examples": [
+      "Reading activates visual areas of the occipital lobe.",
+      "Planning a task draws on frontal networks."
+    ],
+    "alt": "Side-view cortex color-coded with frontal, parietal, temporal and occipital lobes, with each label linked to its region.",
+    "tier": 1,
+    "videoId": "HVGlfcP3ATI"
+  },
+  {
+    "id": "bfc-148-limbic",
+    "lesson": 148,
+    "index": 557,
+    "term": "Hippocampus and amygdala",
+    "question": "What are the hippocampus and amygdala involved in?",
+    "definition": "The hippocampus is important for forming and organizing many new memories and navigation. The amygdala helps process emotional significance, including potential threats. These regions interact with wider brain networks rather than working alone.",
+    "examples": [
+      "The hippocampus contributes to remembering a new place.",
+      "The amygdala can help associate a sound with danger."
+    ],
+    "alt": "A simplified internal brain view highlights a curved hippocampus and a small neighboring amygdala with labels.",
+    "tier": 1,
+    "videoId": "HVGlfcP3ATI"
+  },
+  {
+    "id": "bfc-148-hypothalamus",
+    "lesson": 148,
+    "index": 558,
+    "term": "Thalamus and hypothalamus",
+    "question": "How do thalamus and hypothalamus differ?",
+    "definition": "The thalamus relays and processes many signals going to and from the cerebral cortex. The hypothalamus helps regulate body temperature, hunger, thirst, sleep rhythms and hormone signaling through its connections with the pituitary.",
+    "examples": [
+      "Many visual signals are relayed through the thalamus.",
+      "The hypothalamus contributes to regulation of body temperature."
+    ],
+    "alt": "A simplified internal brain diagram highlights the central thalamus and the hypothalamus below, connected to the pituitary.",
+    "tier": 1,
+    "videoId": "HVGlfcP3ATI"
+  },
+  {
+    "id": "bfc-149-memory-steps",
+    "lesson": 149,
+    "index": 559,
+    "term": "Encoding, storage and retrieval",
+    "question": "What are the three basic memory processes?",
+    "definition": "Encoding turns experience into a form the brain can represent. Storage preserves information over time through changes in networks. Retrieval makes stored information available again. These processes can influence each other.",
+    "examples": [
+      "Learning a word requires encoding.",
+      "Recalling the word later uses retrieval."
+    ],
+    "alt": "A book enters a brain, then a second brain and a recall arrow represent encoding, storage and retrieval.",
+    "tier": 1,
+    "videoId": "Irx0tC92fdE"
+  },
+  {
+    "id": "bfc-149-memory-types",
+    "lesson": 149,
+    "index": 560,
+    "term": "Working and long-term memory",
+    "question": "How is working memory different from long-term memory?",
+    "definition": "Working memory temporarily holds and manipulates information needed for a task. Long-term memory can retain knowledge, experiences and skills for much longer. Attention and learning can help information enter long-term memory.",
+    "examples": [
+      "Holding a number mentally while calculating uses working memory.",
+      "Remembering how to ride a bicycle uses long-term memory."
+    ],
+    "alt": "Temporary digits are contrasted with an illustrated long-term library of books and skill symbol.",
+    "tier": 1,
+    "videoId": "Irx0tC92fdE"
+  },
+  {
+    "id": "bfc-149-memory-plasticity",
+    "lesson": 149,
+    "index": 561,
+    "term": "Synaptic plasticity",
+    "question": "How can experience change neural connections?",
+    "definition": "Synaptic plasticity is the ability of connections between neurons to become stronger or weaker with activity. It helps networks learn and store information, although memory involves many different cellular and network processes.",
+    "examples": [
+      "Repeated practice can strengthen skill-related circuits.",
+      "Learning a route can change activity in memory networks."
+    ],
+    "alt": "Two neural connections are shown before and after experience, with a wider connection indicating a stronger effective synapse.",
+    "tier": 1,
+    "videoId": "Irx0tC92fdE"
+  },
+  {
+    "id": "bfc-149-memory-systems",
+    "lesson": 149,
+    "index": 562,
+    "term": "Declarative and procedural memory",
+    "question": "How are declarative and procedural memories different?",
+    "definition": "Declarative memory involves facts and consciously recalled experiences. Procedural memory supports learned skills and habits that can become automatic. Different but interacting brain systems support these forms of memory.",
+    "examples": [
+      "Recalling a biology term uses declarative memory.",
+      "Playing a practiced piano sequence uses procedural memory."
+    ],
+    "alt": "An open book and calendar contrast with a miniature piano keyboard showing fact memory versus skill memory.",
+    "tier": 1,
+    "videoId": "Irx0tC92fdE"
+  },
+  {
+    "id": "bfc-150-sleep-stages",
+    "lesson": 150,
+    "index": 563,
+    "term": "REM and non-REM sleep",
+    "question": "What are the two main kinds of sleep?",
+    "definition": "Sleep cycles alternate between non-REM and REM sleep. Non-REM includes lighter stages and deep slow-wave sleep. REM includes rapid eye movement and active brain patterns, often with vivid dreaming and reduced skeletal muscle tone.",
+    "examples": [
+      "Deep slow-wave sleep is a non-REM stage.",
+      "Vivid dreams often occur during REM, but dreams can occur in other stages too."
+    ],
+    "alt": "A simplified sleep-stage timeline alternates lighter and deeper non-REM stages with red REM intervals.",
+    "tier": 1,
+    "videoId": "gedoSfZvBgE"
+  },
+  {
+    "id": "bfc-150-circadian",
+    "lesson": 150,
+    "index": 564,
+    "term": "Circadian rhythm",
+    "question": "What is the circadian rhythm?",
+    "definition": "A circadian rhythm is an internal cycle of roughly 24 hours. A clock system including the suprachiasmatic nucleus in the hypothalamus helps align sleep and other functions with the light-dark cycle. These rhythms are influenced by light and other cues.",
+    "examples": [
+      "Bright daytime light helps synchronize the internal clock.",
+      "The body often releases more melatonin during biological night."
+    ],
+    "alt": "A sun and moon flank a clock; light points to a brain clock and night points toward melatonin rhythm.",
+    "tier": 1,
+    "videoId": "gedoSfZvBgE"
+  },
+  {
+    "id": "bfc-150-sleep-memory",
+    "lesson": 150,
+    "index": 565,
+    "term": "Sleep and memory",
+    "question": "Why does sleep matter for learning and memory?",
+    "definition": "Sleep supports memory consolidation, the gradual stabilization and reorganization of learned information. Healthy sleep also supports attention and memory formation while awake. Both REM and non-REM stages contribute to different aspects of sleep and cognition.",
+    "examples": [
+      "Sleep after studying can support later recall.",
+      "Poor sleep can make it harder to learn a new skill."
+    ],
+    "alt": "A book and awake brain lead to a sleeping brain, then an organized network illustrates learning and consolidation.",
+    "tier": 1,
+    "videoId": "gedoSfZvBgE"
+  },
+  {
+    "id": "bfc-150-sleep-pressure",
+    "lesson": 150,
+    "index": 566,
+    "term": "Sleep pressure",
+    "question": "What makes sleep pressure increase during wakefulness?",
+    "definition": "Homeostatic sleep pressure generally builds as we remain awake and decreases during sleep. Adenosine signaling is one contributor to this process. The circadian clock also affects when we feel sleepy or alert.",
+    "examples": [
+      "After many hours awake, sleep pressure tends to be higher.",
+      "Sleep helps reduce accumulated sleep pressure."
+    ],
+    "alt": "A chart shows gradually rising sleep pressure during waking hours and declining pressure during sleep.",
+    "tier": 1,
+    "videoId": "gedoSfZvBgE"
+  },
+  {
+    "id": "bfc-151-endocrine",
+    "lesson": 151,
+    "index": 567,
+    "term": "Endocrine system",
+    "question": "What does the endocrine system do?",
+    "definition": "The endocrine system consists of hormone-producing glands and cells. Hormones are chemical signals that travel, often through blood, to cells with matching receptors. They coordinate functions such as metabolism, growth, reproduction and responses to stress.",
+    "examples": [
+      "The pancreas produces insulin.",
+      "The thyroid produces hormones that influence metabolism."
+    ],
+    "alt": "A human outline shows locations of pituitary, thyroid, adrenal glands, pancreas and gonads.",
+    "tier": 1,
+    "videoId": "emvHaBiRY8Q"
+  },
+  {
+    "id": "bfc-151-hormone-receptor",
+    "lesson": 151,
+    "index": 568,
+    "term": "Hormones and target cells",
+    "question": "Why do hormones affect particular target cells?",
+    "definition": "A hormone is a chemical signal. It affects cells that have appropriate receptors, which recognize the hormone and trigger changes in cell activity. Hormones can circulate widely, but the response depends on the receptor and cell type.",
+    "examples": [
+      "Insulin affects many cells that have insulin receptors.",
+      "Thyroid hormones act through their corresponding receptors."
+    ],
+    "alt": "Hormone diamonds travel through blood; two target cells have different receptor shapes, and only the matching cell responds.",
+    "tier": 1,
+    "videoId": "emvHaBiRY8Q"
+  },
+  {
+    "id": "bfc-151-pituitary-axis",
+    "lesson": 151,
+    "index": 569,
+    "term": "Hypothalamus and pituitary",
+    "question": "How does the brain communicate with endocrine glands?",
+    "definition": "The hypothalamus controls many pituitary hormone signals. The pituitary releases hormones that can regulate other endocrine glands, such as the thyroid or adrenal cortex, or act on other tissues. Not every endocrine gland depends on pituitary control.",
+    "examples": [
+      "Pituitary TSH stimulates thyroid hormone production.",
+      "Pituitary ACTH stimulates cortisol production by the adrenal cortex."
+    ],
+    "alt": "A brain leads through a pituitary signal to thyroid and adrenal targets, showing an endocrine axis.",
+    "tier": 1,
+    "videoId": "emvHaBiRY8Q"
+  },
+  {
+    "id": "bfc-151-feedback",
+    "lesson": 151,
+    "index": 570,
+    "term": "Negative hormonal feedback",
+    "question": "What is negative feedback in endocrine regulation?",
+    "definition": "Negative feedback occurs when the result of a signal reduces the activity that produced it. This helps keep hormone levels and physiological conditions within regulated ranges. Hormone feedback often involves multiple glands and brain regions.",
+    "examples": [
+      "Thyroid hormones can reduce further TSH release.",
+      "Rising glucose leads to signals that help lower glucose."
+    ],
+    "alt": "A gland sends a hormone signal to a target; the resulting response loops back with an inhibitory line.",
+    "tier": 1,
+    "videoId": "emvHaBiRY8Q"
+  },
+  {
+    "id": "bfc-152-insulin",
+    "lesson": 152,
+    "index": 571,
+    "term": "Insulin",
+    "question": "What does insulin do?",
+    "definition": "Insulin is a hormone made by pancreatic beta cells. When blood glucose rises, insulin promotes glucose uptake in insulin-responsive tissues, including muscle and fat, and supports glucose storage. It also helps reduce glucose output from the liver.",
+    "examples": [
+      "After a carbohydrate-containing meal, insulin release can increase.",
+      "Muscle cells can take up more glucose in response to insulin."
+    ],
+    "alt": "A pancreas releases insulin triangles that signal a muscle cell; glucose hexagons move from blood toward the cell.",
+    "tier": 1,
+    "videoId": "HJGjNTJgf48"
+  },
+  {
+    "id": "bfc-152-glucagon",
+    "lesson": 152,
+    "index": 572,
+    "term": "Glucagon",
+    "question": "What does glucagon do when glucose is low?",
+    "definition": "Glucagon is a hormone made mainly by pancreatic alpha cells. When blood glucose falls, glucagon helps the liver release glucose by breaking down glycogen and producing glucose from other available molecules. This helps support blood glucose between meals.",
+    "examples": [
+      "Glucagon contributes to glucose regulation during fasting.",
+      "The liver can release glucose stored as glycogen."
+    ],
+    "alt": "A pancreas sends glucagon signals to the liver, which releases glucose hexagons into blood.",
+    "tier": 1,
+    "videoId": "HJGjNTJgf48"
+  },
+  {
+    "id": "bfc-152-homeostasis",
+    "lesson": 152,
+    "index": 573,
+    "term": "Glucose homeostasis",
+    "question": "How do insulin and glucagon regulate blood glucose together?",
+    "definition": "After blood glucose rises, insulin helps cells use or store glucose and reduces liver glucose output. When glucose falls, glucagon helps the liver release glucose. These and other signals contribute to blood glucose regulation.",
+    "examples": [
+      "After eating, insulin commonly increases.",
+      "Between meals, glucagon can help prevent glucose from becoming too low."
+    ],
+    "alt": "A central glucose range is connected to upper insulin response after eating and lower glucagon response between meals.",
+    "tier": 1,
+    "videoId": "HJGjNTJgf48"
+  },
+  {
+    "id": "bfc-152-insulin-resistance",
+    "lesson": 152,
+    "index": 574,
+    "term": "Insulin resistance",
+    "question": "What is insulin resistance?",
+    "definition": "Insulin resistance means some tissues respond less effectively to insulin. For a time, pancreatic beta cells may compensate by producing more insulin. If compensation becomes insufficient, blood glucose may rise. This is a concept in glucose regulation, not a diagnosis.",
+    "examples": [
+      "Muscle may take up less glucose in response to insulin.",
+      "The liver may respond less effectively to insulin’s signal to reduce glucose output."
+    ],
+    "alt": "Two muscle cells receive the same insulin signal, but fewer glucose particles enter the less-responsive cell.",
+    "tier": 1,
+    "videoId": "HJGjNTJgf48"
+  },
+  {
+    "id": "bfc-153-overview",
+    "lesson": 153,
+    "index": 575,
+    "term": "Immune system",
+    "question": "What does the immune system do?",
+    "definition": "The immune system is a collection of cells, tissues, organs and molecules. It helps prevent entry of threats, identify infections and abnormal cells, remove harmful material and coordinate repair. It balances defense with avoiding unnecessary damage to the body.",
+    "examples": [
+      "Skin and mucus help block microbes.",
+      "White blood cells help recognize and remove harmful material."
+    ],
+    "alt": "Skin barrier, white blood cell and antibody surround a microbe to represent layered immune defense.",
+    "tier": 1,
+    "videoId": "fSEFXl2XQpc"
+  },
+  {
+    "id": "bfc-153-innate-adaptive",
+    "lesson": 153,
+    "index": 576,
+    "term": "Innate and adaptive immunity",
+    "question": "How do innate and adaptive defenses differ?",
+    "definition": "Innate immunity provides rapid, broad defense, using barriers and cells that detect common signs of threats. Adaptive immunity uses specific B and T lymphocytes, and can create memory that improves later responses to recognized antigens. Both systems cooperate.",
+    "examples": [
+      "Phagocytes are part of innate defense.",
+      "Antigen-specific antibodies are part of adaptive defense."
+    ],
+    "alt": "A shield and white blood cell indicate broad quick defense; B cell and antibodies indicate targeted response and memory.",
+    "tier": 1,
+    "videoId": "fSEFXl2XQpc"
+  },
+  {
+    "id": "bfc-153-barriers",
+    "lesson": 153,
+    "index": 577,
+    "term": "Physical and chemical barriers",
+    "question": "How does the body prevent many microbes from entering?",
+    "definition": "Intact skin forms a physical barrier. Mucus can trap particles, cilia can move mucus out of airways, and secretions may contain antimicrobial substances. These innate defenses act before many microbes reach internal tissues.",
+    "examples": [
+      "Airway mucus and cilia help clear inhaled particles.",
+      "Stomach acid destroys many swallowed microbes."
+    ],
+    "alt": "A layered airway lining with cilia pushes mucus and trapped microbe icons along the surface.",
+    "tier": 1,
+    "videoId": "fSEFXl2XQpc"
+  },
+  {
+    "id": "bfc-153-immune-organs",
+    "lesson": 153,
+    "index": 578,
+    "term": "Immune organs",
+    "question": "Which organs help immune cells develop and respond?",
+    "definition": "Bone marrow makes blood cells, including immune cell precursors. The thymus supports T-cell maturation. Lymph nodes and spleen provide sites where immune cells encounter material from lymph and blood, respectively, and organize responses.",
+    "examples": [
+      "T cells mature in the thymus.",
+      "The spleen helps monitor blood for foreign material."
+    ],
+    "alt": "A body silhouette highlights bone marrow, thymus, spleen and clusters of lymph nodes.",
+    "tier": 1,
+    "videoId": "fSEFXl2XQpc"
+  },
+  {
+    "id": "bfc-154-inflammation",
+    "lesson": 154,
+    "index": 579,
+    "term": "Inflammation",
+    "question": "What is inflammation?",
+    "definition": "Inflammation is a coordinated response to infection or tissue injury. Signals increase local blood flow and alter vessel permeability, recruiting immune cells. This can produce warmth, redness, swelling and discomfort, and helps defense and repair.",
+    "examples": [
+      "A small cut can become warm and red as inflammation begins.",
+      "Immune cells can move from blood into affected tissue."
+    ],
+    "alt": "A damaged skin surface above an expanded blood vessel shows white blood cells moving into tissue.",
+    "tier": 1,
+    "videoId": "lXfEK8G8CUI"
+  },
+  {
+    "id": "bfc-154-phagocytosis",
+    "lesson": 154,
+    "index": 580,
+    "term": "Phagocytosis",
+    "question": "How can a phagocyte engulf material?",
+    "definition": "Phagocytosis is a process in which certain immune cells surround and take in particles, microbes or cell debris. The enclosed material can be broken down inside the cell. Macrophages and neutrophils are examples of cells that perform phagocytosis.",
+    "examples": [
+      "Macrophages can engulf cellular debris.",
+      "Neutrophils can engulf some bacteria."
+    ],
+    "alt": "Three stages show a phagocyte near a particle, extending its edge around the particle and enclosing it.",
+    "tier": 1,
+    "videoId": "lXfEK8G8CUI"
+  },
+  {
+    "id": "bfc-154-b-cells",
+    "lesson": 154,
+    "index": 581,
+    "term": "B cells and antibodies",
+    "question": "How do B cells and antibodies help immunity?",
+    "definition": "Activated B cells can become plasma cells that produce antibodies specific to particular antigens. Antibodies bind their targets and may block interactions or mark material for other immune mechanisms. Some activated B cells become memory cells.",
+    "examples": [
+      "An antibody can bind a specific viral surface antigen.",
+      "A plasma cell can secrete many copies of an antibody."
+    ],
+    "alt": "A B cell differentiates into an antibody-producing plasma cell; antibodies bind matching shapes on a particle.",
+    "tier": 1,
+    "videoId": "lXfEK8G8CUI"
+  },
+  {
+    "id": "bfc-154-t-cells",
+    "lesson": 154,
+    "index": 582,
+    "term": "Helper and cytotoxic T cells",
+    "question": "How do helper and cytotoxic T cells differ?",
+    "definition": "Helper T cells coordinate immune responses through contact and signaling molecules. Cytotoxic T cells can recognize and kill particular infected or abnormal cells. Both rely on specific antigen recognition and cooperate with other immune cells.",
+    "examples": [
+      "Helper T cells can support B-cell activation.",
+      "Cytotoxic T cells can eliminate some virus-infected cells."
+    ],
+    "alt": "A helper T cell sends signals to nearby immune cells; a cytotoxic T cell contacts a marked target cell.",
+    "tier": 1,
+    "videoId": "lXfEK8G8CUI"
+  },
+  {
+    "id": "bfc-154-memory",
+    "lesson": 154,
+    "index": 583,
+    "term": "Immune memory",
+    "question": "Why can a repeated immune response be faster?",
+    "definition": "After some adaptive immune responses, memory B and T cells remain. If a matching antigen is encountered again, these cells can help produce a faster or stronger response. Vaccination can build immune memory without requiring the natural infection.",
+    "examples": [
+      "A previous vaccine can help the body respond more quickly to its target.",
+      "Memory cells may remain after recovery from an infection."
+    ],
+    "alt": "Two response curves show slower initial response and faster, larger response after a repeat encounter.",
+    "tier": 1,
+    "videoId": "lXfEK8G8CUI"
+  },
+  {
+    "id": "bfc-155-lymphatic",
+    "lesson": 155,
+    "index": 584,
+    "term": "Lymphatic system",
+    "question": "What does the lymphatic system do?",
+    "definition": "The lymphatic system consists of vessels, nodes, lymph and lymphoid tissues. It collects excess tissue fluid, returns it to blood, transports some absorbed fats and provides sites for immune surveillance. It works alongside the circulatory system.",
+    "examples": [
+      "Lymph vessels drain excess tissue fluid from limbs.",
+      "Lymph nodes contain immune cells that monitor material in lymph."
+    ],
+    "alt": "A simplified body shows branching green lymph vessels and node clusters in the neck, armpits and groin.",
+    "tier": 1,
+    "videoId": "C_Bii6TfwuY"
+  },
+  {
+    "id": "bfc-155-tissue-fluid",
+    "lesson": 155,
+    "index": 585,
+    "term": "Tissue fluid and lymph",
+    "question": "How does tissue fluid become lymph?",
+    "definition": "Some fluid leaves blood capillaries and enters the spaces between tissue cells. Lymphatic capillaries collect part of this fluid. Once inside a lymph vessel it is called lymph, and it eventually returns to the bloodstream.",
+    "examples": [
+      "Fluid around tissue cells supplies a medium for exchange.",
+      "Lymphatic drainage helps prevent excess tissue fluid buildup."
+    ],
+    "alt": "A red capillary releases fluid toward tissue cells, and blue-green arrows show uptake by a blind-ended lymph capillary.",
+    "tier": 1,
+    "videoId": "C_Bii6TfwuY"
+  },
+  {
+    "id": "bfc-155-node",
+    "lesson": 155,
+    "index": 586,
+    "term": "Lymph node",
+    "question": "What happens in a lymph node?",
+    "definition": "Lymph nodes are small organs along lymph vessels. Lymph enters through incoming vessels, passes through spaces containing immune cells, and leaves through outgoing vessels. Here immune cells can interact with antigens and coordinate adaptive responses.",
+    "examples": [
+      "Lymph draining from an infected area passes through nearby nodes.",
+      "B and T lymphocytes can become activated in lymph nodes."
+    ],
+    "alt": "A bean-shaped lymph node cross-section shows incoming vessels, immune-cell dots, interior spaces and an outgoing lymph vessel.",
+    "tier": 1,
+    "videoId": "C_Bii6TfwuY"
+  },
+  {
+    "id": "bfc-155-lymph-flow",
+    "lesson": 155,
+    "index": 587,
+    "term": "Movement of lymph",
+    "question": "How does lymph move without a central pump?",
+    "definition": "Lymph moves through vessels aided by surrounding skeletal muscle movement, breathing-related pressure changes and contractions in some lymph vessel walls. One-way valves help prevent backward flow. Lymph ultimately drains into large veins near the base of the neck.",
+    "examples": [
+      "Leg muscle movement can assist lymph flow.",
+      "Valves help keep lymph moving toward larger vessels."
+    ],
+    "alt": "A green lymph vessel with opposing muscle blocks and one-way valves shows directional movement toward venous blood.",
+    "tier": 1,
+    "videoId": "C_Bii6TfwuY"
   }
 ];
