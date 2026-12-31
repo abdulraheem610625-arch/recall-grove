@@ -5392,5 +5392,905 @@ export const COURSE_CARDS = [
     "alt": "Parental homologs lead to gametes, fertilization, genotype and flower phenotype.",
     "tier": 1,
     "videoId": "jLmoJPxihjA"
+  },
+  {
+    "id": "bfc-074-central-dogma",
+    "lesson": 74,
+    "index": 284,
+    "term": "DNA, RNA and Protein",
+    "question": "How does genetic information become a protein?",
+    "definition": "For a protein-coding gene, DNA is transcribed into RNA. The RNA is translated into a chain of amino acids that can fold and function as a protein.",
+    "examples": [
+      "Insulin is produced using information in a gene.",
+      "Hemoglobin is made from instructions in globin genes."
+    ],
+    "alt": "DNA double strand, mRNA single strand and ribosome making amino-acid chain.",
+    "tier": 1,
+    "videoId": "oefAI2x2CQM"
+  },
+  {
+    "id": "bfc-074-transcription",
+    "lesson": 74,
+    "index": 285,
+    "term": "Transcription",
+    "question": "What happens during transcription?",
+    "definition": "RNA polymerase uses one DNA strand as a template to make a complementary RNA strand. In eukaryotes, transcription of most nuclear genes occurs inside the nucleus.",
+    "examples": [
+      "A skin cell transcribes a collagen gene to make RNA.",
+      "A bacterium transcribes a gene without a nucleus."
+    ],
+    "alt": "DNA strands open locally around RNA polymerase, with RNA being synthesized.",
+    "tier": 1,
+    "videoId": "oefAI2x2CQM"
+  },
+  {
+    "id": "bfc-074-rna-polymerase",
+    "lesson": 74,
+    "index": 286,
+    "term": "RNA Polymerase",
+    "question": "What does RNA polymerase do?",
+    "definition": "RNA polymerase binds DNA, opens a short region and joins RNA nucleotides in the order indicated by the template strand. It synthesizes RNA in the 5′ to 3′ direction.",
+    "examples": [
+      "RNA polymerase makes a messenger RNA copy of a gene.",
+      "RNA polymerase also makes RNA molecules that are not translated into proteins."
+    ],
+    "alt": "Polymerase moving along template while RNA strand grows in 5′→3′ direction.",
+    "tier": 1,
+    "videoId": "oefAI2x2CQM"
+  },
+  {
+    "id": "bfc-074-mrna",
+    "lesson": 74,
+    "index": 287,
+    "term": "Messenger RNA",
+    "question": "What is messenger RNA?",
+    "definition": "Messenger RNA, or mRNA, carries coded information used by ribosomes to build a protein. It contains codons, groups of three nucleotide bases.",
+    "examples": [
+      "An mRNA carries instructions for a globin protein.",
+      "A bacterial mRNA can be read by several ribosomes."
+    ],
+    "alt": "Message strand exiting nucleus toward ribosome and codons.",
+    "tier": 1,
+    "videoId": "oefAI2x2CQM"
+  },
+  {
+    "id": "bfc-074-trna",
+    "lesson": 74,
+    "index": 288,
+    "term": "Transfer RNA",
+    "question": "How does transfer RNA help make proteins?",
+    "definition": "Transfer RNA, or tRNA, has an anticodon that pairs with an mRNA codon. It delivers the corresponding amino acid to the ribosome.",
+    "examples": [
+      "A tRNA delivers methionine at a typical start codon.",
+      "A tRNA matching GCU carries alanine."
+    ],
+    "alt": "Cloverleaf-style tRNA with amino acid on one end and anticodon matching mRNA codon.",
+    "tier": 1,
+    "videoId": "oefAI2x2CQM"
+  },
+  {
+    "id": "bfc-074-translation",
+    "lesson": 74,
+    "index": 289,
+    "term": "Translation",
+    "question": "What occurs during translation?",
+    "definition": "A ribosome reads mRNA codons and links the amino acids delivered by tRNAs. Translation continues until a stop signal causes the completed chain to be released.",
+    "examples": [
+      "A ribosome produces a chain that can form a digestive enzyme.",
+      "A muscle cell makes new structural proteins using translation."
+    ],
+    "alt": "Ribosome, mRNA codons, incoming tRNAs, growing chain and release direction.",
+    "tier": 1,
+    "videoId": "oefAI2x2CQM"
+  },
+  {
+    "id": "bfc-074-splicing",
+    "lesson": 74,
+    "index": 290,
+    "term": "RNA Splicing",
+    "question": "What does RNA splicing do?",
+    "definition": "In many eukaryotic genes, an initial RNA transcript contains regions called introns and exons. Splicing removes introns and joins exons to produce mature RNA.",
+    "examples": [
+      "A human globin transcript is spliced before translation.",
+      "Splicing also helps produce many noncoding RNAs."
+    ],
+    "alt": "Pre-mRNA ribbon with exons and introns, loop removed, joined exons.",
+    "tier": 1,
+    "videoId": "oefAI2x2CQM"
+  },
+  {
+    "id": "bfc-074-alternative-splicing",
+    "lesson": 74,
+    "index": 291,
+    "term": "Alternative Splicing",
+    "question": "How can one gene produce different RNA products?",
+    "definition": "Alternative splicing joins different combinations of exons from the same initial RNA transcript. This can generate distinct mature RNAs and, for coding genes, different protein forms.",
+    "examples": [
+      "Some muscle and nonmuscle cells make different protein variants from the same gene.",
+      "A neuron can express different splice forms of an ion channel."
+    ],
+    "alt": "One four-exon RNA splits into two distinct mature RNAs using different exon combinations.",
+    "tier": 1,
+    "videoId": "oefAI2x2CQM"
+  },
+  {
+    "id": "bfc-075-codon",
+    "lesson": 75,
+    "index": 292,
+    "term": "Codon",
+    "question": "What is a codon?",
+    "definition": "A codon is a sequence of three bases in mRNA that specifies an amino acid or a stop signal during translation.",
+    "examples": [
+      "AUG typically specifies methionine.",
+      "UGG specifies tryptophan."
+    ],
+    "alt": "RNA strand divided into three-base groups, each under an amino acid label.",
+    "tier": 1,
+    "videoId": "LsEYgwuP6ko"
+  },
+  {
+    "id": "bfc-075-codon-anticodon",
+    "lesson": 75,
+    "index": 293,
+    "term": "Codon vs Anticodon",
+    "question": "How does an anticodon match a codon?",
+    "definition": "A codon is a three-base group on mRNA. A tRNA anticodon is a complementary group that binds the codon, allowing the matching amino acid to be added.",
+    "examples": [
+      "An mRNA AUG pairs with anticodon UAC (written in opposite directions).",
+      "GCU pairs with CGA in the same schematic orientation."
+    ],
+    "alt": "Antiparallel RNA base pairs with arrows and tRNA attached amino acid.",
+    "tier": 1,
+    "videoId": "LsEYgwuP6ko"
+  },
+  {
+    "id": "bfc-075-start-stop",
+    "lesson": 75,
+    "index": 294,
+    "term": "Start and Stop Codons",
+    "question": "What tells a ribosome where to start and stop?",
+    "definition": "In typical genetic codes, AUG can initiate translation and specifies methionine; UAA, UAG and UGA normally signal termination. The surrounding sequence also helps determine where initiation occurs.",
+    "examples": [
+      "An mRNA can start translation at AUG.",
+      "A UAA codon near the end releases the protein chain."
+    ],
+    "alt": "Start AUG, intermediate codons, stop UAA and released amino acid chain.",
+    "tier": 1,
+    "videoId": "LsEYgwuP6ko"
+  },
+  {
+    "id": "bfc-075-genetic-code",
+    "lesson": 75,
+    "index": 295,
+    "term": "Genetic Code",
+    "question": "Why can different codons specify the same amino acid?",
+    "definition": "The genetic code assigns three-base codons to amino acids and stop signals. Several codons can specify one amino acid, which is called redundancy.",
+    "examples": [
+      "GCU and GCC both specify alanine.",
+      "UUU and UUC both specify phenylalanine."
+    ],
+    "alt": "Two pairs of different codons converge on two distinct amino acids.",
+    "tier": 1,
+    "videoId": "LsEYgwuP6ko"
+  },
+  {
+    "id": "bfc-075-reading-frame",
+    "lesson": 75,
+    "index": 296,
+    "term": "Reading Frame",
+    "question": "What is a reading frame in mRNA?",
+    "definition": "A reading frame is how a sequence is divided into groups of three bases for translation. Starting at a different position changes the codons being read.",
+    "examples": [
+      "AUG GCU UUU can encode Met-Ala-Phe.",
+      "Reading one base later divides the same sequence into different triplets."
+    ],
+    "alt": "Identical nucleotide row with two offset triplet brackets and differing codons.",
+    "tier": 1,
+    "videoId": "LsEYgwuP6ko"
+  },
+  {
+    "id": "bfc-076-primary-structure",
+    "lesson": 76,
+    "index": 297,
+    "term": "Primary Protein Structure",
+    "question": "What is the primary structure of a protein?",
+    "definition": "Primary structure is the order of amino acids in a protein chain. Peptide bonds connect the amino acids, and the sequence influences later folding.",
+    "examples": [
+      "Different globin chains have different amino acid sequences.",
+      "A change in one amino acid can alter a protein's behavior."
+    ],
+    "alt": "Colored amino acid beads in a specific sequence, highlighted peptide connections.",
+    "tier": 1,
+    "videoId": "hok2hyED9go"
+  },
+  {
+    "id": "bfc-076-secondary-structure",
+    "lesson": 76,
+    "index": 298,
+    "term": "Secondary Protein Structure",
+    "question": "What is secondary protein structure?",
+    "definition": "Secondary structure refers to local patterns in a protein chain, such as alpha helices and beta sheets. These patterns are stabilized mainly by hydrogen bonds between backbone groups.",
+    "examples": [
+      "Alpha helices are common in membrane proteins.",
+      "Beta sheets occur in many structural proteins."
+    ],
+    "alt": "Spiral alpha helix and folded beta strands with dashed hydrogen bonds.",
+    "tier": 1,
+    "videoId": "hok2hyED9go"
+  },
+  {
+    "id": "bfc-076-tertiary-structure",
+    "lesson": 76,
+    "index": 299,
+    "term": "Tertiary Protein Structure",
+    "question": "What determines a protein's overall shape?",
+    "definition": "Tertiary structure is the overall three-dimensional arrangement of one folded protein chain. Interactions between amino acid side chains help stabilize this arrangement.",
+    "examples": [
+      "An enzyme folds to create a substrate-binding site.",
+      "Myoglobin folds to hold its oxygen-binding component."
+    ],
+    "alt": "Amino acid chain folded into compact ribbon with active-site pocket.",
+    "tier": 1,
+    "videoId": "hok2hyED9go"
+  },
+  {
+    "id": "bfc-076-quaternary-structure",
+    "lesson": 76,
+    "index": 300,
+    "term": "Quaternary Protein Structure",
+    "question": "What is quaternary protein structure?",
+    "definition": "Some proteins work as a complex of multiple polypeptide chains. Their combined arrangement is called quaternary structure.",
+    "examples": [
+      "Hemoglobin has four protein subunits.",
+      "Many cellular enzymes work as complexes of multiple chains."
+    ],
+    "alt": "Four folded colored subunits join into one functional protein complex.",
+    "tier": 1,
+    "videoId": "hok2hyED9go"
+  },
+  {
+    "id": "bfc-076-protein-folding",
+    "lesson": 76,
+    "index": 301,
+    "term": "Protein Folding",
+    "question": "Why does a protein need to fold correctly?",
+    "definition": "A protein's amino acid sequence and environment influence how it folds. The resulting shape helps determine its function, so altered folding can interfere with activity.",
+    "examples": [
+      "An enzyme needs a correctly arranged active site.",
+      "Membrane channels require shapes that allow selected substances to pass."
+    ],
+    "alt": "Unfolded beads fold into a shaped pocket fitting substrate, contrasted with wrong shape.",
+    "tier": 1,
+    "videoId": "hok2hyED9go"
+  },
+  {
+    "id": "bfc-076-chaperone",
+    "lesson": 76,
+    "index": 302,
+    "term": "Molecular Chaperones",
+    "question": "How do molecular chaperones assist protein folding?",
+    "definition": "Molecular chaperones help other proteins fold or avoid inappropriate interactions. Some use ATP, and they can help prevent or manage protein clumping.",
+    "examples": [
+      "Heat shock proteins help cells manage stress-related unfolding.",
+      "Chaperone complexes may provide a protected space for folding."
+    ],
+    "alt": "Unfolded protein enters chaperone barrel, then exits folded.",
+    "tier": 1,
+    "videoId": "hok2hyED9go"
+  },
+  {
+    "id": "bfc-076-denaturation",
+    "lesson": 76,
+    "index": 303,
+    "term": "Denaturation",
+    "question": "What is protein denaturation?",
+    "definition": "Denaturation occurs when a protein's normal folded shape is disrupted, often by heat, extreme pH or chemicals. The amino acid chain can remain intact while function changes.",
+    "examples": [
+      "Cooking an egg changes the shape of its proteins.",
+      "Very high temperature can disrupt the shape of an enzyme."
+    ],
+    "alt": "Native folded ribbon loses its shape under heat; intact chain and lost pocket.",
+    "tier": 1,
+    "videoId": "hok2hyED9go"
+  },
+  {
+    "id": "bfc-077-gene-expression",
+    "lesson": 77,
+    "index": 304,
+    "term": "Gene Expression",
+    "question": "What does it mean for a gene to be expressed?",
+    "definition": "Gene expression occurs when information in a gene is used to make a functional RNA or protein product. Gene expression can be adjusted depending on the cell's needs.",
+    "examples": [
+      "An insulin-producing cell expresses insulin genes.",
+      "A cell can express a noncoding RNA with its own function."
+    ],
+    "alt": "DNA gene produces RNA; coding RNA goes to protein, noncoding RNA functions directly.",
+    "tier": 1,
+    "videoId": "ebIpkw3XapE"
+  },
+  {
+    "id": "bfc-077-gene-regulation",
+    "lesson": 77,
+    "index": 305,
+    "term": "Gene Regulation",
+    "question": "Why do cells regulate gene expression?",
+    "definition": "Gene regulation controls when, where and how much RNA or protein a gene produces. This helps cells respond to changing conditions and perform their specialized roles.",
+    "examples": [
+      "Certain genes are activated during development.",
+      "A bacterium can reduce production of an enzyme when it is not needed."
+    ],
+    "alt": "Same gene under low vs high expression shown with few vs many RNA products.",
+    "tier": 1,
+    "videoId": "ebIpkw3XapE"
+  },
+  {
+    "id": "bfc-077-promoter",
+    "lesson": 77,
+    "index": 306,
+    "term": "Promoter",
+    "question": "How does a promoter help initiate transcription?",
+    "definition": "A promoter is a DNA region where transcription-related proteins assemble to begin copying a gene into RNA. Its accessibility and sequence influence transcription initiation.",
+    "examples": [
+      "A promoter helps RNA polymerase locate the beginning of a bacterial gene.",
+      "Eukaryotic genes use promoter-associated proteins to initiate transcription."
+    ],
+    "alt": "DNA with promoter region, polymerase docking and transcription arrow.",
+    "tier": 1,
+    "videoId": "ebIpkw3XapE"
+  },
+  {
+    "id": "bfc-077-transcription-factors",
+    "lesson": 77,
+    "index": 307,
+    "term": "Transcription Factors",
+    "question": "What are transcription factors?",
+    "definition": "Transcription factors are proteins that bind specific DNA sequences and affect gene transcription. Some increase transcription while others reduce it.",
+    "examples": [
+      "A transcription factor can activate genes during development.",
+      "Other factors repress genes in response to cell signals."
+    ],
+    "alt": "Activator and repressor bound to DNA with stronger or weaker RNA output.",
+    "tier": 1,
+    "videoId": "ebIpkw3XapE"
+  },
+  {
+    "id": "bfc-077-enhancer",
+    "lesson": 77,
+    "index": 308,
+    "term": "Enhancers",
+    "question": "How can an enhancer increase expression of a distant gene?",
+    "definition": "An enhancer is a regulatory DNA region that binds proteins to help increase transcription. DNA can loop in three dimensions, allowing an enhancer to influence a promoter far along the sequence.",
+    "examples": [
+      "A developmental enhancer can help activate genes in one tissue.",
+      "Different enhancers may control different expression patterns of the same gene."
+    ],
+    "alt": "DNA loops, enhancer-bound factor contacts promoter/polymerase, RNA output.",
+    "tier": 1,
+    "videoId": "ebIpkw3XapE"
+  },
+  {
+    "id": "bfc-077-post-transcriptional-regulation",
+    "lesson": 77,
+    "index": 309,
+    "term": "Regulation After Transcription",
+    "question": "How can gene expression change after RNA is produced?",
+    "definition": "Cells can regulate RNA processing, RNA stability, translation and protein breakdown. These steps change how much functional product is available even if transcription stays the same.",
+    "examples": [
+      "Short-lived mRNA produces less protein over time.",
+      "Some regulatory RNAs reduce translation of target mRNA."
+    ],
+    "alt": "Parallel mRNAs with different degradation rates and protein output.",
+    "tier": 1,
+    "videoId": "ebIpkw3XapE"
+  },
+  {
+    "id": "bfc-078-operon",
+    "lesson": 78,
+    "index": 310,
+    "term": "Operon",
+    "question": "What is an operon?",
+    "definition": "An operon is a group of genes controlled together by shared regulatory sequences and commonly transcribed as one RNA in bacteria. The genes often participate in related functions.",
+    "examples": [
+      "The lac operon contains genes for lactose use.",
+      "The trp operon contains genes for making tryptophan."
+    ],
+    "alt": "DNA ribbon with promoter, operator, three genes and shared mRNA.",
+    "tier": 1,
+    "videoId": "h_1QLdtF8d0"
+  },
+  {
+    "id": "bfc-078-operator",
+    "lesson": 78,
+    "index": 311,
+    "term": "Operator",
+    "question": "What is an operator in a bacterial operon?",
+    "definition": "An operator is a regulatory DNA sequence that certain proteins bind to control transcription of nearby genes. A bound repressor can prevent or reduce transcription.",
+    "examples": [
+      "A lac repressor bound to its operator reduces lac gene expression.",
+      "A regulatory protein can leave the operator when a signal changes its shape."
+    ],
+    "alt": "DNA promoter/operator/gene, repressor obstructs polymerase path.",
+    "tier": 1,
+    "videoId": "h_1QLdtF8d0"
+  },
+  {
+    "id": "bfc-078-lac-off",
+    "lesson": 78,
+    "index": 312,
+    "term": "Lac Operon Without Lactose",
+    "question": "Why is the lac operon usually repressed when lactose is absent?",
+    "definition": "When lactose is absent, the lac repressor can bind the operator and greatly reduce transcription of lactose-use genes. This limits unnecessary protein production.",
+    "examples": [
+      "A bacterium growing without lactose makes little lac operon product.",
+      "When lactose disappears, repression can return."
+    ],
+    "alt": "Repressor on operator, polymerase blocked, intact lactose-use genes.",
+    "tier": 1,
+    "videoId": "h_1QLdtF8d0"
+  },
+  {
+    "id": "bfc-078-lac-on",
+    "lesson": 78,
+    "index": 313,
+    "term": "Lac Operon With Lactose",
+    "question": "How does lactose help activate the lac operon?",
+    "definition": "A lactose-related molecule called allolactose binds the lac repressor and changes its shape, reducing its ability to bind the operator. RNA polymerase can then transcribe the genes; low glucose supports stronger expression.",
+    "examples": [
+      "A bacterium can produce lactose-metabolizing enzymes when lactose is available.",
+      "When lactose is present and glucose low, lac expression can be high."
+    ],
+    "alt": "Allolactose binds repressor, operator becomes free, polymerase produces RNA.",
+    "tier": 1,
+    "videoId": "h_1QLdtF8d0"
+  },
+  {
+    "id": "bfc-078-trp-operon",
+    "lesson": 78,
+    "index": 314,
+    "term": "Trp Operon",
+    "question": "How can tryptophan reduce transcription of its own synthesis genes?",
+    "definition": "When enough tryptophan is present, it binds the trp repressor and helps it attach to the operator. This reduces transcription of genes used to make tryptophan.",
+    "examples": [
+      "A bacterium can limit costly synthesis when tryptophan is abundant.",
+      "Low tryptophan can allow more transcription of biosynthetic genes."
+    ],
+    "alt": "Tryptophan binds inactive repressor, active repressor attaches to operator.",
+    "tier": 1,
+    "videoId": "h_1QLdtF8d0"
+  },
+  {
+    "id": "bfc-079-epigenetics",
+    "lesson": 79,
+    "index": 315,
+    "term": "Epigenetics",
+    "question": "What does epigenetics describe?",
+    "definition": "Epigenetics studies changes in gene activity or chromatin organization that occur without changing the underlying DNA sequence. Some changes can persist through cell divisions.",
+    "examples": [
+      "A liver cell and a neuron use different gene expression patterns.",
+      "Certain environmental exposures can be associated with altered epigenetic marks."
+    ],
+    "alt": "Identical DNA sequences with different mark patterns and RNA output.",
+    "tier": 1,
+    "videoId": "MD3Fc0XOjWk"
+  },
+  {
+    "id": "bfc-079-dna-methylation",
+    "lesson": 79,
+    "index": 316,
+    "term": "DNA Methylation",
+    "question": "How can DNA methylation affect gene activity?",
+    "definition": "DNA methylation adds chemical methyl groups to certain DNA bases. Methylation near some promoters is associated with reduced transcription, though its effects depend on context.",
+    "examples": [
+      "Some inactive genes have methylated promoter regions.",
+      "Methylation patterns can be different in specialized cells."
+    ],
+    "alt": "Two identical DNA strands, one with methyl tags near promoter and lower output.",
+    "tier": 1,
+    "videoId": "MD3Fc0XOjWk"
+  },
+  {
+    "id": "bfc-079-histone-modification",
+    "lesson": 79,
+    "index": 317,
+    "term": "Histone Modifications",
+    "question": "How can modifications of histone proteins affect DNA accessibility?",
+    "definition": "Histone proteins package DNA into chromatin. Chemical modifications to histones can change how DNA is organized or recruit proteins, affecting the ability of other proteins to access genes.",
+    "examples": [
+      "Histone acetylation is often associated with more accessible chromatin.",
+      "Some histone methylation marks are associated with gene repression."
+    ],
+    "alt": "DNA wrapped around nucleosomes with different chemical tags, open versus compact.",
+    "tier": 1,
+    "videoId": "MD3Fc0XOjWk"
+  },
+  {
+    "id": "bfc-079-epigenetics-vs-mutation",
+    "lesson": 79,
+    "index": 318,
+    "term": "Epigenetic Change vs Mutation",
+    "question": "How is an epigenetic change different from a mutation?",
+    "definition": "A mutation changes the nucleotide sequence of DNA. An epigenetic change can alter gene activity without changing the nucleotide sequence.",
+    "examples": [
+      "A DNA base substitution is a mutation.",
+      "Adding methyl groups can change gene activity without replacing bases."
+    ],
+    "alt": "Same DNA bases with extra methyl tags versus one changed nucleotide.",
+    "tier": 1,
+    "videoId": "MD3Fc0XOjWk"
+  },
+  {
+    "id": "bfc-080-mutation",
+    "lesson": 80,
+    "index": 319,
+    "term": "Mutation",
+    "question": "What is a genetic mutation?",
+    "definition": "A mutation is a change in DNA sequence. Mutations can arise during DNA copying or due to damage that becomes fixed in the sequence; their effects may be neutral, harmful or beneficial depending on context.",
+    "examples": [
+      "A nucleotide substitution changes one base.",
+      "A short deletion removes part of a DNA sequence."
+    ],
+    "alt": "Normal DNA row compared with changed sequence and removed nucleotide.",
+    "tier": 1,
+    "videoId": "vl6Vlf2thvI"
+  },
+  {
+    "id": "bfc-080-substitution",
+    "lesson": 80,
+    "index": 320,
+    "term": "Base Substitution",
+    "question": "What happens during a base substitution?",
+    "definition": "In a base substitution, one DNA base pair is replaced by another. If it lies in a coding sequence, it may change an amino acid, create a stop signal, or leave the encoded amino acid unchanged.",
+    "examples": [
+      "One DNA A-T pair can become a G-C pair.",
+      "A substitution can change a protein's amino acid at one position."
+    ],
+    "alt": "Reference base pair replaced by another with highlight, DNA remains same length.",
+    "tier": 1,
+    "videoId": "vl6Vlf2thvI"
+  },
+  {
+    "id": "bfc-080-silent-mutation",
+    "lesson": 80,
+    "index": 321,
+    "term": "Silent Mutation",
+    "question": "Why can a DNA substitution leave the encoded protein sequence unchanged?",
+    "definition": "Because several different codons can encode the same amino acid, some substitutions change a codon without changing its amino acid. These are called synonymous or silent mutations, although they can sometimes affect expression.",
+    "examples": [
+      "GCU and GCC both specify alanine.",
+      "UUU and UUC both specify phenylalanine."
+    ],
+    "alt": "Different codons converge on same amino acid, DNA mutation changes base.",
+    "tier": 1,
+    "videoId": "vl6Vlf2thvI"
+  },
+  {
+    "id": "bfc-080-missense",
+    "lesson": 80,
+    "index": 322,
+    "term": "Missense Mutation",
+    "question": "What is a missense mutation?",
+    "definition": "A missense mutation changes a coding sequence so that a different amino acid is incorporated at a particular position. The effect depends on the protein and position.",
+    "examples": [
+      "A substitution can replace glutamate with valine in beta-globin.",
+      "Another substitution might cause little change if the protein still functions normally."
+    ],
+    "alt": "One replaced codon and one changed bead in otherwise identical protein chains.",
+    "tier": 1,
+    "videoId": "vl6Vlf2thvI"
+  },
+  {
+    "id": "bfc-080-nonsense",
+    "lesson": 80,
+    "index": 323,
+    "term": "Nonsense Mutation",
+    "question": "What is a nonsense mutation?",
+    "definition": "A nonsense mutation changes a sense codon into a stop codon, ending translation earlier than expected. The resulting RNA or shortened protein may be degraded.",
+    "examples": [
+      "A codon for tryptophan can become a stop codon.",
+      "A shortened enzyme may lose its active site."
+    ],
+    "alt": "Normal complete protein versus premature stop and truncated chain.",
+    "tier": 1,
+    "videoId": "vl6Vlf2thvI"
+  },
+  {
+    "id": "bfc-080-insertion-deletion",
+    "lesson": 80,
+    "index": 324,
+    "term": "Insertion and Deletion",
+    "question": "How do insertions and deletions change DNA?",
+    "definition": "An insertion adds one or more nucleotide bases; a deletion removes one or more. Their consequences depend on their size and location.",
+    "examples": [
+      "A one-base insertion can disrupt a coding reading frame.",
+      "A three-base deletion can remove one coded amino acid."
+    ],
+    "alt": "Reference base sequence compared with extra base and missing base.",
+    "tier": 1,
+    "videoId": "vl6Vlf2thvI"
+  },
+  {
+    "id": "bfc-080-frameshift",
+    "lesson": 80,
+    "index": 325,
+    "term": "Frameshift Mutation",
+    "question": "How can an insertion or deletion shift a coding reading frame?",
+    "definition": "Adding or removing a number of coding bases that is not a multiple of three changes how downstream bases are grouped into codons. This often changes many later amino acids.",
+    "examples": [
+      "Adding one base can shift the downstream codons.",
+      "Removing two bases can shift the reading frame."
+    ],
+    "alt": "Before and after sequence with a single insertion, bracketed codons shift.",
+    "tier": 1,
+    "videoId": "vl6Vlf2thvI"
+  },
+  {
+    "id": "bfc-080-somatic-germline",
+    "lesson": 80,
+    "index": 326,
+    "term": "Somatic vs Germline Mutations",
+    "question": "Which mutations can be inherited by offspring?",
+    "definition": "A somatic mutation occurs in a body cell and is usually not inherited by offspring. A germline mutation occurs in cells that give rise to eggs or sperm and can be transmitted.",
+    "examples": [
+      "A mutation in a skin cell can remain in its descendants within the body.",
+      "A variant in an egg or sperm can be passed to a child."
+    ],
+    "alt": "Body-cell branch versus egg/sperm-to-child inheritance branch.",
+    "tier": 1,
+    "videoId": "vl6Vlf2thvI"
+  },
+  {
+    "id": "bfc-081-snp",
+    "lesson": 81,
+    "index": 327,
+    "term": "Single-Nucleotide Polymorphism",
+    "question": "What is an SNP?",
+    "definition": "A single-nucleotide polymorphism, or SNP, is a common type of variation involving a single base position in DNA. Different individuals can carry different bases at that position.",
+    "examples": [
+      "One person's DNA may have A at a site and another person's may have G.",
+      "SNPs can help researchers compare genetic variation across populations."
+    ],
+    "alt": "Two sequence rows differ at one highlighted position.",
+    "tier": 1,
+    "videoId": "Bw0yO4mA488"
+  },
+  {
+    "id": "bfc-081-snp-function",
+    "lesson": 81,
+    "index": 328,
+    "term": "SNPs and Function",
+    "question": "Do all SNPs change a trait or cause disease?",
+    "definition": "No. A SNP can occur in coding or noncoding DNA, and many have little apparent effect. Some influence protein sequence or gene regulation, while others are markers linked to nearby variation.",
+    "examples": [
+      "A SNP might alter a protein's amino acid.",
+      "Another SNP in noncoding DNA may not have a detectable effect."
+    ],
+    "alt": "Genome segment with coding and noncoding SNPs, branches for different possible effects.",
+    "tier": 1,
+    "videoId": "Bw0yO4mA488"
+  },
+  {
+    "id": "bfc-082-dna-damage",
+    "lesson": 82,
+    "index": 329,
+    "term": "DNA Damage",
+    "question": "What is DNA damage?",
+    "definition": "DNA damage is a physical or chemical change to DNA, such as a damaged base or broken strand. Damage is not automatically a mutation; it can be repaired before a permanent sequence change occurs.",
+    "examples": [
+      "Ultraviolet light can cause neighboring DNA bases to form abnormal links.",
+      "Reactive molecules can damage individual DNA bases."
+    ],
+    "alt": "Double-stranded DNA with linked bases and broken strand, repair arrow restoring sequence.",
+    "tier": 1,
+    "videoId": "vP8-5Bhd2ag"
+  },
+  {
+    "id": "bfc-082-uv-damage",
+    "lesson": 82,
+    "index": 330,
+    "term": "UV Damage",
+    "question": "How can ultraviolet radiation damage DNA?",
+    "definition": "Ultraviolet light can cause neighboring pyrimidine bases in DNA to become abnormally linked. These lesions distort the DNA and can interfere with copying or transcription.",
+    "examples": [
+      "UV exposure from sunlight can produce lesions in skin cells.",
+      "Cells can use repair mechanisms to remove UV-related lesions."
+    ],
+    "alt": "Two adjacent thymine bases become a linked dimer and distort the strand.",
+    "tier": 1,
+    "videoId": "vP8-5Bhd2ag"
+  },
+  {
+    "id": "bfc-082-dna-repair",
+    "lesson": 82,
+    "index": 331,
+    "term": "DNA Repair",
+    "question": "Why do cells repair damaged DNA?",
+    "definition": "DNA repair systems detect and correct many DNA lesions and copying errors. They help preserve genetic information, though repair is not perfect.",
+    "examples": [
+      "A damaged base can be removed and replaced.",
+      "A broken DNA strand may be rejoined or repaired using a template."
+    ],
+    "alt": "Four-step damaged DNA detection, removal, new matching bases and seal.",
+    "tier": 1,
+    "videoId": "vP8-5Bhd2ag"
+  },
+  {
+    "id": "bfc-082-dna-damage-vs-mutation",
+    "lesson": 82,
+    "index": 332,
+    "term": "DNA Damage vs Mutation",
+    "question": "When can DNA damage become a mutation?",
+    "definition": "DNA damage is an altered or broken DNA molecule. If it remains unrepaired and copying or repair changes the DNA sequence, that changed sequence can become a lasting mutation.",
+    "examples": [
+      "A UV lesion may be repaired correctly without mutation.",
+      "Copying past a damaged base can introduce a permanent substitution."
+    ],
+    "alt": "Damaged base branches into correct repair or incorrect copying and lasting changed base.",
+    "tier": 1,
+    "videoId": "vP8-5Bhd2ag"
+  },
+  {
+    "id": "bfc-083-specialized-neuron",
+    "lesson": 83,
+    "index": 333,
+    "term": "Neuron Specialization",
+    "question": "How does a neuron's structure support its job?",
+    "definition": "Many neurons have branched extensions that receive signals and a long axon that carries signals over distances. Their shape supports communication between cells.",
+    "examples": [
+      "Motor neurons communicate with muscles.",
+      "Sensory neurons carry signals from sensory organs."
+    ],
+    "alt": "Neuron body, dendrites and long axon terminating in branches.",
+    "tier": 1,
+    "videoId": "wNe6RuK0FfA"
+  },
+  {
+    "id": "bfc-083-specialized-red-blood-cell",
+    "lesson": 83,
+    "index": 334,
+    "term": "Red Blood Cell Specialization",
+    "question": "How do mature human red blood cells carry oxygen efficiently?",
+    "definition": "They contain hemoglobin, have a flexible biconcave shape and lack a nucleus and most organelles. These features support oxygen transport and movement through narrow blood vessels.",
+    "examples": [
+      "Red blood cells load oxygen in the lungs.",
+      "They release oxygen to body tissues."
+    ],
+    "alt": "Biconcave red blood cell top and side views with hemoglobin and oxygen arrows.",
+    "tier": 1,
+    "videoId": "wNe6RuK0FfA"
+  },
+  {
+    "id": "bfc-083-specialized-muscle-cell",
+    "lesson": 83,
+    "index": 335,
+    "term": "Muscle Cell Specialization",
+    "question": "How are muscle cells adapted for contraction?",
+    "definition": "Muscle cells contain organized protein filaments that interact to generate force. Long skeletal muscle fibers can shorten along their length, and many active muscle cells have abundant mitochondria.",
+    "examples": [
+      "Skeletal muscle contracts to move an arm.",
+      "Heart muscle contracts to pump blood."
+    ],
+    "alt": "Striated elongated muscle fiber, filaments sliding and mitochondria.",
+    "tier": 1,
+    "videoId": "wNe6RuK0FfA"
+  },
+  {
+    "id": "bfc-083-specialized-root-hair",
+    "lesson": 83,
+    "index": 336,
+    "term": "Root Hair Cell",
+    "question": "Why do root hair cells have long extensions?",
+    "definition": "A root hair cell has a long thin extension that expands the surface exposed to soil. This helps the root absorb water and mineral nutrients.",
+    "examples": [
+      "Root hairs can contact water between soil particles.",
+      "Roots can absorb dissolved mineral ions from surrounding soil."
+    ],
+    "alt": "Plant root cutaway with long root hair between soil particles and absorption arrows.",
+    "tier": 1,
+    "videoId": "wNe6RuK0FfA"
+  },
+  {
+    "id": "bfc-084-differentiation",
+    "lesson": 84,
+    "index": 337,
+    "term": "Cell Differentiation",
+    "question": "What is cell differentiation?",
+    "definition": "Cell differentiation is the process in which a less-specialized cell develops features and functions of a more-specialized cell. Changes in gene expression help produce these different cell identities.",
+    "examples": [
+      "A developing precursor can become a neuron.",
+      "A blood-forming precursor can produce a blood cell."
+    ],
+    "alt": "One precursor cell branches into neuron, blood cell and muscle cell.",
+    "tier": 1,
+    "videoId": "t3g26p9Mh_k"
+  },
+  {
+    "id": "bfc-084-same-dna-different-expression",
+    "lesson": 84,
+    "index": 338,
+    "term": "Same DNA, Different Cells",
+    "question": "How can cells with similar DNA perform different tasks?",
+    "definition": "Many cells in one organism share broadly the same DNA, yet they activate different combinations of genes. This produces different RNAs, proteins, structures and functions.",
+    "examples": [
+      "Muscle cells express many contraction-related proteins.",
+      "An insulin-producing cell expresses insulin genes."
+    ],
+    "alt": "Same DNA blueprints with different activated gene regions yielding muscle or endocrine cell.",
+    "tier": 1,
+    "videoId": "t3g26p9Mh_k"
+  },
+  {
+    "id": "bfc-084-cell-signals-differentiation",
+    "lesson": 84,
+    "index": 339,
+    "term": "Signals and Differentiation",
+    "question": "How can signals influence cell differentiation?",
+    "definition": "Chemical signals, contact with other cells and local conditions can affect regulatory proteins and gene expression. These changes help guide cells toward particular specialized identities.",
+    "examples": [
+      "Developing embryonic cells respond to signals from nearby cells.",
+      "Blood-cell precursors respond to signaling molecules that influence maturation."
+    ],
+    "alt": "Neighboring cell releases signal; receptor changes gene activity; precursor develops specificity.",
+    "tier": 1,
+    "videoId": "t3g26p9Mh_k"
+  },
+  {
+    "id": "bfc-085-stem-cell",
+    "lesson": 85,
+    "index": 340,
+    "term": "Stem Cell",
+    "question": "What makes a stem cell different from a mature specialized cell?",
+    "definition": "A stem cell can self-renew and can produce daughter cells that differentiate into specialized cell types. Different stem cells have different ranges of developmental potential.",
+    "examples": [
+      "Adult blood-forming stem cells help produce blood cells.",
+      "Embryonic stem cells can produce many cell types."
+    ],
+    "alt": "Stem cell dividing into self-renewing cell and differentiating daughter branch.",
+    "tier": 1,
+    "videoId": "evH0I7Coc54"
+  },
+  {
+    "id": "bfc-085-potency",
+    "lesson": 85,
+    "index": 341,
+    "term": "Stem Cell Potency",
+    "question": "What does stem cell potency describe?",
+    "definition": "Potency describes the range of cell types a stem cell can generate. Pluripotent cells can form many body cell types; multipotent cells usually form several related cell types within a more limited lineage.",
+    "examples": [
+      "Embryonic stem cells are pluripotent.",
+      "Blood-forming stem cells are multipotent."
+    ],
+    "alt": "Wide branching pluripotent tree versus narrow blood-lineage multipotent tree.",
+    "tier": 1,
+    "videoId": "evH0I7Coc54"
+  },
+  {
+    "id": "bfc-085-adult-v-embryonic",
+    "lesson": 85,
+    "index": 342,
+    "term": "Adult vs Embryonic Stem Cells",
+    "question": "How do typical adult and embryonic stem cells differ?",
+    "definition": "Embryonic stem cells are pluripotent and can generate many body cell types. Adult tissue stem cells often have more limited developmental ranges and help maintain or repair their tissue.",
+    "examples": [
+      "Skin stem cells replenish skin cells.",
+      "Embryonic stem cells can be directed to make different cell types in laboratory studies."
+    ],
+    "alt": "Embryonic cell branches to multiple tissues; adult tissue stem renews nearby tissue.",
+    "tier": 1,
+    "videoId": "evH0I7Coc54"
+  },
+  {
+    "id": "bfc-085-ips-cells",
+    "lesson": 85,
+    "index": 343,
+    "term": "Induced Pluripotent Stem Cells",
+    "question": "What is an induced pluripotent stem cell?",
+    "definition": "An induced pluripotent stem cell, or iPSC, is a specialized cell that researchers have reprogrammed into a pluripotent state. It can then generate many different body cell types in suitable conditions.",
+    "examples": [
+      "A skin cell can be reprogrammed in a laboratory.",
+      "Researchers can study disease using cells made from iPSCs."
+    ],
+    "alt": "Skin cell becomes iPSC through reprogramming, then branches into distinct body cell types.",
+    "tier": 1,
+    "videoId": "evH0I7Coc54"
   }
 ];
