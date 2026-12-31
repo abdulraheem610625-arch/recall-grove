@@ -59,3 +59,19 @@ test('course state absent in older backups; unknown/duplicate video IDs are reje
  assert.deepEqual(restoreCourseWatched([lesson(1),'invalid',lesson(1)]),[lesson(1)]);
  assert.throws(()=>setCourseWatched(blank(),'bad',true));
 });
+
+test('full biology course coverage and watch ordering remain intact across all videos',()=>{
+ const missing=COURSE_LESSONS.filter(l=>!COURSE_CARDS.some(c=>c.videoId===l.videoId));
+ assert.deepEqual(missing.map(l=>l.index),[139]);
+ assert.equal(missing[0].availability,'original-unavailable');
+ let s=blank();
+ // Reverse-order ticks must never change the order in which new study cards appear.
+ for(const l of [...COURSE_LESSONS].reverse())if(l.availability!=='original-unavailable')s=setCourseWatched(s,l.videoId,true);
+ assert.equal(s.biologyFoundationWatched.length,170);
+ assert.deepEqual(visibleDeckCards(s,COURSE_DECK).map(c=>c.id),COURSE_CARDS.map(c=>c.id));
+ const last=COURSE_LESSONS.at(-1),expected=COURSE_CARDS.filter(c=>c.videoId!==last.videoId);
+ s=setCourseWatched(s,last.videoId,false);
+ assert.deepEqual(visibleDeckCards(s,COURSE_DECK).map(c=>c.id),expected.map(c=>c.id));
+ s=setCourseWatched(s,last.videoId,true);
+ assert.deepEqual(visibleDeckCards(s,COURSE_DECK).map(c=>c.id),COURSE_CARDS.map(c=>c.id));
+});
