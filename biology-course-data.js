@@ -2332,5 +2332,470 @@ export const COURSE_CARDS = [
     "alt": "Four bonds around a carbon atom and examples of straight, branched and ring carbon frameworks.",
     "tier": 1,
     "videoId": "ZzhNknQWiSM"
+  },
+  {
+    "id": "bfc-021-biomolecules",
+    "lesson": 21,
+    "index": 80,
+    "term": "Biomolecules",
+    "question": "What are the four major groups of biological molecules?",
+    "definition": "Carbohydrates, lipids, proteins and nucleic acids are major groups of organic molecules in living things. Their structures and functions differ: fuel and structure; energy storage and membranes; molecular work; and genetic information.",
+    "examples": [
+      "A leaf uses carbohydrates and proteins.",
+      "A cell membrane includes lipids and proteins."
+    ],
+    "alt": "Four illustrated groups around a cell: sugar, lipid, folded protein and DNA.",
+    "tier": 1,
+    "videoId": "1Dx7LDwINLU"
+  },
+  {
+    "id": "bfc-021-carbohydrates",
+    "lesson": 21,
+    "index": 81,
+    "term": "Carbohydrates",
+    "question": "Why do cells need carbohydrates?",
+    "definition": "Carbohydrates include sugars and chains of sugars. Cells use them for energy, storage and structural support. Their building blocks typically contain carbon, hydrogen and oxygen.",
+    "examples": [
+      "Cells can break down glucose to release usable energy.",
+      "Cellulose supports plant cell walls."
+    ],
+    "alt": "Sugar rings supplying energy or forming long structural fibers.",
+    "tier": 1,
+    "videoId": "1Dx7LDwINLU"
+  },
+  {
+    "id": "bfc-021-lipids",
+    "lesson": 21,
+    "index": 82,
+    "term": "Lipids",
+    "question": "Why are lipids important to living things?",
+    "definition": "Lipids are a diverse class of molecules generally poorly soluble in water. Some store energy, others form membranes, and others act as signals or help regulate cell functions. Most lipids are not repeating polymers.",
+    "examples": [
+      "Triglycerides store energy in fat cells.",
+      "Phospholipids build cell membranes."
+    ],
+    "alt": "Fat droplet and triglyceride, phospholipid double layer and steroid ring framework.",
+    "tier": 1,
+    "videoId": "1Dx7LDwINLU"
+  },
+  {
+    "id": "bfc-021-proteins",
+    "lesson": 21,
+    "index": 83,
+    "term": "Proteins",
+    "question": "What are proteins made of and what do they do?",
+    "definition": "Proteins contain chains of amino acids and usually fold into specific shapes. Shape and chemical properties affect function. Proteins can speed reactions, carry molecules, provide structure or send signals.",
+    "examples": [
+      "Hemoglobin carries oxygen in red blood cells.",
+      "Collagen strengthens connective tissue."
+    ],
+    "alt": "Amino acid chain folds into shapes, with hemoglobin and collagen examples.",
+    "tier": 1,
+    "videoId": "1Dx7LDwINLU"
+  },
+  {
+    "id": "bfc-021-nucleic-acids",
+    "lesson": 21,
+    "index": 84,
+    "term": "Nucleic Acids",
+    "question": "How do DNA and RNA store or use information?",
+    "definition": "Nucleic acids are chains of nucleotides. DNA stores much of a cell's hereditary information. RNA helps use this information and can also perform structural or catalytic functions.",
+    "examples": [
+      "DNA carries information for hemoglobin.",
+      "Messenger RNA carries a copied sequence that ribosomes can read."
+    ],
+    "alt": "Nucleotides link into DNA and RNA; information flows through RNA into protein.",
+    "tier": 1,
+    "videoId": "1Dx7LDwINLU"
+  },
+  {
+    "id": "bfc-022-sugar-chain",
+    "lesson": 22,
+    "index": 85,
+    "term": "Simple and Complex Carbohydrates",
+    "question": "How do single sugars and sugar chains differ?",
+    "definition": "A monosaccharide is one sugar unit, a disaccharide has two linked sugar units, and a polysaccharide contains many. The covalent link between sugar units is called a glycosidic bond.",
+    "examples": [
+      "Glucose is one sugar unit; sucrose contains two.",
+      "Starch consists of many linked glucose units."
+    ],
+    "alt": "One glucose ring, two linked rings for sucrose, and a chain of sugar units.",
+    "tier": 1,
+    "videoId": "IJUwdIups9o"
+  },
+  {
+    "id": "bfc-022-glucose",
+    "lesson": 22,
+    "index": 86,
+    "term": "Glucose",
+    "question": "Why is glucose important in metabolism?",
+    "definition": "Glucose is a simple sugar with the formula C₆H₁₂O₆. Cells can break it down to make ATP, which supports cellular work. Animals may store glucose units in glycogen.",
+    "examples": [
+      "Muscle cells use glucose during exercise.",
+      "The liver can store glucose units in glycogen for later use."
+    ],
+    "alt": "Glucose ring branching into energy conversion and glycogen storage.",
+    "tier": 1,
+    "videoId": "IJUwdIups9o"
+  },
+  {
+    "id": "bfc-022-starch-glycogen",
+    "lesson": 22,
+    "index": 87,
+    "term": "Starch and Glycogen",
+    "question": "How do plants and animals store glucose?",
+    "definition": "Starch and glycogen both contain linked glucose units. Plants commonly store glucose as starch, whereas animals store glycogen, which is highly branched. Branches allow glucose units to be added or removed at many ends.",
+    "examples": [
+      "A potato tuber stores starch.",
+      "Animal muscle cells store glycogen."
+    ],
+    "alt": "Potato starch granule with linear and some branching chains, muscle glycogen with denser branching.",
+    "tier": 1,
+    "videoId": "IJUwdIups9o"
+  },
+  {
+    "id": "bfc-022-cellulose",
+    "lesson": 22,
+    "index": 88,
+    "term": "Cellulose",
+    "question": "How does cellulose differ from starch?",
+    "definition": "Cellulose and starch both contain glucose units but their chemical links differ. Cellulose forms strong straight fibers for plant cell walls. Human digestive enzymes cannot efficiently break its links.",
+    "examples": [
+      "Cellulose strengthens a celery stalk.",
+      "Starch in cooked rice can be digested to release glucose units."
+    ],
+    "alt": "Straight parallel cellulose chains with links between them, versus a coiled starch chain.",
+    "tier": 1,
+    "videoId": "IJUwdIups9o"
+  },
+  {
+    "id": "bfc-023-triglyceride",
+    "lesson": 23,
+    "index": 89,
+    "term": "Triglyceride",
+    "question": "What is a triglyceride made of?",
+    "definition": "A triglyceride consists of one glycerol molecule chemically linked to three fatty acids. It is a common form of stored fat. Its long hydrocarbon parts contain chemical energy that cells can access through metabolism.",
+    "examples": [
+      "Fat cells store triglycerides.",
+      "Vegetable oils contain many triglyceride molecules."
+    ],
+    "alt": "Glycerol backbone with three ester linkages and three fatty-acid chains.",
+    "tier": 1,
+    "videoId": "QhUrc4BnPgg"
+  },
+  {
+    "id": "bfc-023-fatty-acid",
+    "lesson": 23,
+    "index": 90,
+    "term": "Fatty Acid",
+    "question": "What does a fatty acid look like?",
+    "definition": "A fatty acid has a hydrocarbon chain and a carboxyl group (–COOH) at one end. Chain length and carbon-carbon double bonds affect its shape, packing and melting behavior.",
+    "examples": [
+      "Palmitic acid is a saturated fatty acid.",
+      "Oleic acid has one carbon-carbon double bond."
+    ],
+    "alt": "Recognizable hydrocarbon zigzag chain ending in a carboxyl group, with chain length comparison.",
+    "tier": 1,
+    "videoId": "QhUrc4BnPgg"
+  },
+  {
+    "id": "bfc-023-saturated-unsaturated",
+    "lesson": 23,
+    "index": 91,
+    "term": "Saturated vs Unsaturated Fatty Acids",
+    "question": "Why are some fatty-acid chains bent?",
+    "definition": "A saturated fatty acid contains no carbon-carbon double bonds; unsaturated fatty acids contain one or more. A cis double bond often introduces a bend, reducing tight packing. The mixture of fatty acids helps determine physical properties.",
+    "examples": [
+      "Butter contains many saturated fatty-acid chains and is often semi-solid.",
+      "Olive oil contains much cis-unsaturated fat and is usually liquid at room temperature."
+    ],
+    "alt": "Close-packed straight chains contrasting with spaced kinked chains and highlighted double bonds.",
+    "tier": 1,
+    "videoId": "QhUrc4BnPgg"
+  },
+  {
+    "id": "bfc-023-phospholipids",
+    "lesson": 23,
+    "index": 92,
+    "term": "Phospholipids",
+    "question": "How do phospholipids create a cell membrane?",
+    "definition": "A typical phospholipid has a water-attracting head containing phosphate and two water-avoiding fatty tails. In water these molecules organize into two layers with heads facing water and tails together. This helps form the cell boundary.",
+    "examples": [
+      "A skin cell has a phospholipid membrane.",
+      "Mitochondria have membranes containing phospholipids."
+    ],
+    "alt": "One phospholipid with two tails and a full bilayer oriented correctly in water.",
+    "tier": 1,
+    "videoId": "QhUrc4BnPgg"
+  },
+  {
+    "id": "bfc-023-cholesterol",
+    "lesson": 23,
+    "index": 93,
+    "term": "Cholesterol",
+    "question": "Why is cholesterol a lipid even though it is not a triglyceride?",
+    "definition": "Cholesterol has a four-ring carbon framework instead of three fatty-acid tails. It helps regulate animal cell membrane properties and can be a starting molecule for making some hormones and bile acids.",
+    "examples": [
+      "Animal cell membranes contain cholesterol between phospholipids.",
+      "Cells use cholesterol to make steroid hormones."
+    ],
+    "alt": "Four fused rings with hydroxyl group and side chain, and orientation within a phospholipid bilayer.",
+    "tier": 1,
+    "videoId": "QhUrc4BnPgg"
+  },
+  {
+    "id": "bfc-024-monomer-polymer",
+    "lesson": 24,
+    "index": 94,
+    "term": "Monomer and Polymer",
+    "question": "How do small biological building units make larger chains?",
+    "definition": "A monomer is a small building unit that can join to other units. A polymer is a larger molecule made of many connected units; the units can be identical or varied.",
+    "examples": [
+      "Linked amino acids form a protein chain.",
+      "Nucleotides link into DNA or RNA."
+    ],
+    "alt": "Amino acid monomers form a chain; nucleotide monomers form a sugar-phosphate backbone.",
+    "tier": 1,
+    "videoId": "ALFE2tNIY5c"
+  },
+  {
+    "id": "bfc-024-dehydration",
+    "lesson": 24,
+    "index": 95,
+    "term": "Dehydration Synthesis",
+    "question": "How can two building blocks join while releasing water?",
+    "definition": "In a simplified condensation reaction, two molecules form a bond and release water. Building biological molecules usually requires enzymes and often activated building blocks or energy.",
+    "examples": [
+      "Two glucose units can join to produce maltose with net water loss.",
+      "A peptide bond can form between amino acids with net water loss."
+    ],
+    "alt": "Two sugar units lose highlighted H and OH as water, leaving an oxygen bridge.",
+    "tier": 1,
+    "videoId": "ALFE2tNIY5c"
+  },
+  {
+    "id": "bfc-024-hydrolysis",
+    "lesson": 24,
+    "index": 96,
+    "term": "Hydrolysis",
+    "question": "How does water help break larger molecules apart?",
+    "definition": "Hydrolysis breaks a chemical bond through reaction with water. Components from the water become part of the products. Enzymes often speed up hydrolysis in living organisms.",
+    "examples": [
+      "Digestive enzymes hydrolyze starch into shorter sugars.",
+      "Proteases hydrolyze peptide bonds into smaller peptides."
+    ],
+    "alt": "Linked sugars and water become separated units with H and OH restored.",
+    "tier": 1,
+    "videoId": "ALFE2tNIY5c"
+  },
+  {
+    "id": "bfc-024-peptide-bond",
+    "lesson": 24,
+    "index": 97,
+    "term": "Peptide Bond",
+    "question": "What type of bond connects amino acids in proteins?",
+    "definition": "A peptide bond is a covalent link between the amino group of one amino acid and the carboxyl group of another. Many such links form a polypeptide chain, which may fold into a protein.",
+    "examples": [
+      "Two linked amino acids form a dipeptide.",
+      "Digestive proteases split long polypeptides into smaller chains."
+    ],
+    "alt": "Two amino acid structures with H and OH highlighted, then peptide link C(=O)–NH circled in product.",
+    "tier": 1,
+    "videoId": "ALFE2tNIY5c"
+  },
+  {
+    "id": "bfc-025-activation-energy",
+    "lesson": 25,
+    "index": 98,
+    "term": "Activation Energy",
+    "question": "Why do reactions need a starting input of energy?",
+    "definition": "Reactants must reach a temporary high-energy arrangement before their bonds can change into products. The energy barrier to reaching that arrangement is activation energy. Even an energy-releasing reaction can need an initial input.",
+    "examples": [
+      "Ignition starts burning fuel.",
+      "A cell enzyme lowers the starting barrier for breaking down a molecule."
+    ],
+    "alt": "Energy versus progress graph showing reactants, transition state, activation barrier and products.",
+    "tier": 1,
+    "videoId": "D0ZyjpAin_Y"
+  },
+  {
+    "id": "bfc-025-catalyst",
+    "lesson": 25,
+    "index": 99,
+    "term": "Catalyst",
+    "question": "What does a catalyst change in a reaction?",
+    "definition": "A catalyst provides a reaction pathway with lower activation energy, allowing it to proceed faster. The catalyst is regenerated rather than consumed overall. It does not change the free-energy difference between reactants and products or shift equilibrium on its own.",
+    "examples": [
+      "Catalase speeds hydrogen peroxide breakdown.",
+      "A catalytic converter accelerates reactions that transform exhaust pollutants."
+    ],
+    "alt": "Two reaction-energy curves with identical endpoints, a lower catalyzed peak, and catalyst regeneration.",
+    "tier": 1,
+    "videoId": "D0ZyjpAin_Y"
+  },
+  {
+    "id": "bfc-025-energy-change",
+    "lesson": 25,
+    "index": 100,
+    "term": "Reaction Energy vs Activation Energy",
+    "question": "Why is an energy-releasing reaction not necessarily fast?",
+    "definition": "The change in free energy compares products with reactants. Reaction speed depends strongly on the activation barrier. An energetically favorable reaction may be very slow if its activation barrier is high.",
+    "examples": [
+      "Fuel and oxygen can remain together until ignition.",
+      "Cellular enzymes help carry out fuel breakdown in controlled steps."
+    ],
+    "alt": "Energy graph differentiating ΔG between endpoints from activation energy to the peak.",
+    "tier": 1,
+    "videoId": "D0ZyjpAin_Y"
+  },
+  {
+    "id": "bfc-026-enzyme",
+    "lesson": 26,
+    "index": 101,
+    "term": "Enzyme",
+    "question": "What exactly does an enzyme do?",
+    "definition": "An enzyme is a biological catalyst. Most enzymes are proteins, while some RNA molecules can catalyze reactions too. Enzymes reduce activation barriers for particular reactions and can participate in repeated reaction cycles.",
+    "examples": [
+      "Lactase breaks down lactose.",
+      "Catalase helps break down hydrogen peroxide into water and oxygen."
+    ],
+    "alt": "Folded enzyme pocket binds substrate, releases products and can begin another cycle.",
+    "tier": 1,
+    "videoId": "qgVFkRn8f10"
+  },
+  {
+    "id": "bfc-026-active-site",
+    "lesson": 26,
+    "index": 102,
+    "term": "Active Site and Substrate",
+    "question": "What is a substrate and where does an enzyme bind it?",
+    "definition": "A substrate is a reactant on which an enzyme acts. It interacts with a region called the active site. The site's shape and chemical properties help determine which molecules can bind and react.",
+    "examples": [
+      "Lactose is a substrate of lactase.",
+      "Hydrogen peroxide is a substrate of catalase."
+    ],
+    "alt": "Magnified enzyme with chemically marked active site, matching substrate and unsuitable molecule.",
+    "tier": 1,
+    "videoId": "qgVFkRn8f10"
+  },
+  {
+    "id": "bfc-026-induced-fit",
+    "lesson": 26,
+    "index": 103,
+    "term": "Induced Fit",
+    "question": "Is an enzyme active site a rigid lock?",
+    "definition": "No. When an appropriate substrate approaches, the enzyme and substrate may change shape slightly. This can bring reacting parts into useful positions and help reach the transition state. The enzyme generally releases products afterward.",
+    "examples": [
+      "Hexokinase changes shape around glucose.",
+      "An enzyme may bend or align a substrate to make its bonds easier to change."
+    ],
+    "alt": "Three stages showing an open pocket, gentle closure around substrate and product release.",
+    "tier": 1,
+    "videoId": "qgVFkRn8f10"
+  },
+  {
+    "id": "bfc-026-temperature",
+    "lesson": 26,
+    "index": 104,
+    "term": "Temperature and Enzymes",
+    "question": "Why can enzyme activity decrease when conditions become too hot?",
+    "definition": "Warmer conditions often increase molecular motion and collision rate up to a suitable range. Excessive heat can alter an enzyme's folded shape and active site, called denaturation. Very cold conditions usually slow reactions without the same type of permanent damage.",
+    "examples": [
+      "A warm reaction may proceed faster than a cold one.",
+      "Overheating many enzymes reduces their activity."
+    ],
+    "alt": "Qualitative rate curve with low-temperature, optimal and denatured high-temperature molecular illustrations.",
+    "tier": 1,
+    "videoId": "qgVFkRn8f10"
+  },
+  {
+    "id": "bfc-026-ph",
+    "lesson": 26,
+    "index": 105,
+    "term": "pH and Enzyme Function",
+    "question": "Why do enzymes work best in certain pH ranges?",
+    "definition": "pH affects charges and other chemical interactions of groups on enzymes and substrates. Away from a suitable pH range, binding or catalysis can be less effective; extremes may change folding.",
+    "examples": [
+      "Pepsin works in the acidic stomach.",
+      "Many intestinal enzymes work better in less acidic conditions."
+    ],
+    "alt": "Two qualitative activity curves for different enzymes over pH with charge/orientation inset.",
+    "tier": 1,
+    "videoId": "qgVFkRn8f10"
+  },
+  {
+    "id": "bfc-027-cofactor",
+    "lesson": 27,
+    "index": 106,
+    "term": "Cofactor",
+    "question": "Why do some enzymes need a helper?",
+    "definition": "A cofactor is a non-protein helper needed by some enzymes. It may be a metal ion or an organic molecule. Cofactors can stabilize charges or take part in enzyme chemistry.",
+    "examples": [
+      "Many DNA-processing enzymes use magnesium ions.",
+      "Carbonic anhydrase uses zinc."
+    ],
+    "alt": "Two enzyme pockets showing a magnesium ion near reacting phosphate and zinc at a catalytic site.",
+    "tier": 1,
+    "videoId": "6EDBlowVST0"
+  },
+  {
+    "id": "bfc-027-coenzyme",
+    "lesson": 27,
+    "index": 107,
+    "term": "Coenzyme",
+    "question": "How do organic cofactors help enzymes?",
+    "definition": "Coenzymes are organic cofactors. They often carry electrons or chemical groups between reactions. Some are derived from vitamins and are recycled after taking part.",
+    "examples": [
+      "NAD⁺ accepts electrons and becomes NADH.",
+      "Coenzyme A carries acetyl groups in metabolism."
+    ],
+    "alt": "Two carrier cycles: NAD⁺/NADH electron transfer and CoA/acetyl-CoA group transfer.",
+    "tier": 1,
+    "videoId": "6EDBlowVST0"
+  },
+  {
+    "id": "bfc-027-competitive",
+    "lesson": 27,
+    "index": 108,
+    "term": "Competitive Inhibition",
+    "question": "How does a competitive inhibitor reduce activity?",
+    "definition": "A competitive inhibitor competes with a substrate for binding at an enzyme's active site. While the inhibitor occupies that site, the enzyme cannot process its normal substrate. Raising substrate concentration can lessen the effect of many reversible competitive inhibitors.",
+    "examples": [
+      "A similar-shaped molecule may occupy the active site temporarily.",
+      "Malonate competes with succinate at succinate dehydrogenase."
+    ],
+    "alt": "Normal substrate and inhibitor compete for one pocket; inhibitor-bound enzyme does not yield the usual product.",
+    "tier": 1,
+    "videoId": "6EDBlowVST0"
+  },
+  {
+    "id": "bfc-027-allosteric",
+    "lesson": 27,
+    "index": 109,
+    "term": "Allosteric Inhibition",
+    "question": "How can an inhibitor affect an enzyme without blocking the active site?",
+    "definition": "Some inhibitors bind to a different regulatory region and alter enzyme shape, motion or chemical behavior. Noncompetitive inhibition is a particular type of inhibition and not every allosteric inhibitor behaves this way.",
+    "examples": [
+      "A regulator can turn down enzyme activity by binding at a separate site.",
+      "Excess end product can inhibit an earlier enzyme in a metabolic pathway."
+    ],
+    "alt": "Enzyme with substrate pocket and separate inhibitor site; altered activity despite substrate binding.",
+    "tier": 1,
+    "videoId": "6EDBlowVST0"
+  },
+  {
+    "id": "bfc-027-feedback",
+    "lesson": 27,
+    "index": 110,
+    "term": "Feedback Inhibition",
+    "question": "How can a final product slow its own production?",
+    "definition": "In feedback inhibition, accumulation of an end product reduces activity of an earlier enzyme in the same pathway. This helps balance demand and avoids unnecessary use of materials. As the product drops, inhibition can lessen.",
+    "examples": [
+      "A cell can slow amino acid production when enough product has built up.",
+      "A multistep pathway can reduce work when its final product is already abundant."
+    ],
+    "alt": "A sequential pathway with final product returning a blunt-ended inhibitory arrow to an earlier enzyme.",
+    "tier": 1,
+    "videoId": "6EDBlowVST0"
   }
 ];
