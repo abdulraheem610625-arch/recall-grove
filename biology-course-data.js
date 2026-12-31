@@ -1897,5 +1897,440 @@ export const COURSE_CARDS = [
     "alt": "Two hydrogen atoms sharing electrons and water's two shared pairs.",
     "tier": 1,
     "videoId": "zRiEecfWuSQ"
+  },
+  {
+    "id": "bfc-014-ionic-bond",
+    "lesson": 14,
+    "index": 51,
+    "term": "Ionic Bond Formation",
+    "question": "How does electron transfer create the ions in an ionic bond?",
+    "definition": "When an atom loses an electron it becomes positively charged; when another gains an electron it becomes negatively charged. The resulting electrical attraction is the ionic bond. The solid contains a repeating arrangement of ions.",
+    "examples": [
+      "A sodium atom can transfer one electron to a chlorine atom.",
+      "Magnesium and oxygen form Mg²⁺ and O²⁻ ions in magnesium oxide."
+    ],
+    "alt": "Sodium transfers an electron to chlorine; the charged products attract and form an extended lattice.",
+    "tier": 1,
+    "videoId": "KDVahhH8mcU"
+  },
+  {
+    "id": "bfc-014-covalent-bond",
+    "lesson": 14,
+    "index": 52,
+    "term": "Single and Double Covalent Bonds",
+    "question": "How does the number of shared electron pairs change a covalent bond?",
+    "definition": "A single covalent bond shares one electron pair, and a double bond shares two. Each shared pair is attracted to both nuclei. Molecular diagrams often represent each shared pair as a line.",
+    "examples": [
+      "Hydrogen H₂ has one shared pair.",
+      "Oxygen O₂ has two shared pairs."
+    ],
+    "alt": "Lewis-style H–H and O=O comparison showing one and two pairs, plus oxygen lone pairs.",
+    "tier": 1,
+    "videoId": "KDVahhH8mcU"
+  },
+  {
+    "id": "bfc-014-ionic-vs-covalent",
+    "lesson": 14,
+    "index": 53,
+    "term": "Ionic vs Covalent Bonding",
+    "question": "How does an ionic crystal differ from a molecular compound?",
+    "definition": "Ionic bonding attracts oppositely charged ions, often formed after electron transfer. Covalent bonding shares electron pairs. A solid ionic crystal is an extended network rather than a set of separated molecules.",
+    "examples": [
+      "Solid sodium chloride forms a repeating lattice.",
+      "Carbon dioxide consists of separate covalent molecules."
+    ],
+    "alt": "Side-by-side salt lattice and separate linear carbon dioxide molecules.",
+    "tier": 1,
+    "videoId": "KDVahhH8mcU"
+  },
+  {
+    "id": "bfc-014-polar-covalent",
+    "lesson": 14,
+    "index": 54,
+    "term": "Polar Covalent Bond",
+    "question": "Why do some covalent bonds have slightly charged ends?",
+    "definition": "Atoms may attract shared electrons unequally. The stronger electron-attracting atom develops a slight negative charge, and the other develops a slight positive charge. These are partial charges, not full ionic charges.",
+    "examples": [
+      "In hydrogen chloride, chlorine attracts shared electrons more strongly.",
+      "Water's oxygen attracts shared electrons more strongly than hydrogen."
+    ],
+    "alt": "Equal sharing in H–H contrasted with an electron cloud shifted toward chlorine in H–Cl.",
+    "tier": 1,
+    "videoId": "KDVahhH8mcU"
+  },
+  {
+    "id": "bfc-014-metal-nonmetal",
+    "lesson": 14,
+    "index": 55,
+    "term": "Metallic Bonding and Mobile Electrons",
+    "question": "Why do many metals conduct electricity?",
+    "definition": "In a metal, some electrons are shared across the solid and can move through it. This helps the metal conduct electricity. Nonmetals often form bonds sharing electrons locally or form ions when paired with metals; these are common patterns, not universal rules.",
+    "examples": [
+      "Copper wire conducts through mobile electrons.",
+      "Sodium and chlorine form ionic salt rather than a metallic solid."
+    ],
+    "alt": "Metal ion cores with mobile electrons and a current direction, compared with local molecular bonds.",
+    "tier": 1,
+    "videoId": "KDVahhH8mcU"
+  },
+  {
+    "id": "bfc-015-water-polarity",
+    "lesson": 15,
+    "index": 56,
+    "term": "Water Polarity",
+    "question": "Why is a water molecule polar?",
+    "definition": "Water has two O–H bonds arranged at an angle of about 104.5 degrees. Oxygen pulls shared electrons more strongly than hydrogen, and the bent shape means the partial charges do not cancel. The oxygen side is slightly negative; the hydrogen side is slightly positive.",
+    "examples": [
+      "Water turns its oxygen side toward a sodium ion.",
+      "Water molecules attract one another and form drops."
+    ],
+    "alt": "Bent water molecule with bond angle, partial charges and net dipole direction.",
+    "tier": 1,
+    "videoId": "3jwAGWky98c"
+  },
+  {
+    "id": "bfc-015-hydrogen-bonds",
+    "lesson": 15,
+    "index": 57,
+    "term": "Hydrogen Bonds in Water",
+    "question": "How do neighboring water molecules attract each other?",
+    "definition": "The slightly positive hydrogen of one water molecule attracts the slightly negative oxygen of another. This is a hydrogen bond. It is weaker than the covalent O–H bonds inside each molecule, but many hydrogen bonds influence water's properties.",
+    "examples": [
+      "Hydrogen bonds help drops hold together.",
+      "They help hold the open structure of ice."
+    ],
+    "alt": "Three bent water molecules linked by dashed hydrogen bonds, distinct from solid internal O–H bonds.",
+    "tier": 1,
+    "videoId": "3jwAGWky98c"
+  },
+  {
+    "id": "bfc-015-cohesion-adhesion",
+    "lesson": 15,
+    "index": 58,
+    "term": "Cohesion and Adhesion",
+    "question": "What is the difference between cohesion and adhesion?",
+    "definition": "Cohesion is attraction between molecules of the same substance. Adhesion is attraction between different substances. Water can show both because its partial charges interact with water and with certain surfaces.",
+    "examples": [
+      "Cohesion helps raindrops keep their shape.",
+      "Adhesion causes water to cling to a clean glass surface."
+    ],
+    "alt": "A raindrop on a leaf and water clinging to glass, with enlarged attraction arrows.",
+    "tier": 1,
+    "videoId": "3jwAGWky98c"
+  },
+  {
+    "id": "bfc-015-surface-tension",
+    "lesson": 15,
+    "index": 59,
+    "term": "Surface Tension",
+    "question": "Why can water's surface behave like a stretched film?",
+    "definition": "Water molecules attract their neighbors. Surface molecules have fewer neighbors above them, so increasing the surface area costs energy. The surface resists deformation and can support small organisms or objects.",
+    "examples": [
+      "A water strider stands on water.",
+      "Water forms rounded beads on waxed surfaces."
+    ],
+    "alt": "Water strider legs dimple the surface, with force arrows showing surface versus bulk molecules.",
+    "tier": 1,
+    "videoId": "3jwAGWky98c"
+  },
+  {
+    "id": "bfc-015-capillary-action",
+    "lesson": 15,
+    "index": 60,
+    "term": "Capillary Action",
+    "question": "Why does water rise in a narrow tube?",
+    "definition": "Water adheres to the tube walls and molecules cohere to each other. Surface tension can draw water upward until gravity balances the effect. Transpiration is the main driver of water transport in tall plants, while capillary action can contribute.",
+    "examples": [
+      "Water climbs through a paper towel.",
+      "Water rises higher in a narrow glass tube than a wider one when surfaces are similar."
+    ],
+    "alt": "A water reservoir and narrow/wide tubes showing different meniscus heights and gravity.",
+    "tier": 1,
+    "videoId": "3jwAGWky98c"
+  },
+  {
+    "id": "bfc-015-solvent",
+    "lesson": 15,
+    "index": 61,
+    "term": "Water as a Solvent",
+    "question": "How does water dissolve salt and other substances?",
+    "definition": "Water attracts ions and polar molecules, and can surround them and help separate them from a solid. Many strongly nonpolar substances dissolve poorly. Water cannot dissolve everything.",
+    "examples": [
+      "Sodium chloride separates into dissolved sodium and chloride ions.",
+      "Sugar dissolves in water, while oil tends to separate."
+    ],
+    "alt": "Salt crystal releasing ions into correctly oriented hydration shells, oil forming a separate droplet.",
+    "tier": 1,
+    "videoId": "3jwAGWky98c"
+  },
+  {
+    "id": "bfc-015-heat-capacity",
+    "lesson": 15,
+    "index": 62,
+    "term": "High Specific Heat of Water",
+    "question": "Why does water warm and cool relatively slowly?",
+    "definition": "A considerable energy input is needed to raise water's temperature, partly because the attractions between water molecules must be disturbed as molecular motion increases. This helps stabilize temperatures.",
+    "examples": [
+      "Seas change temperature more slowly than land under similar heating.",
+      "Water-rich tissues resist rapid temperature shifts."
+    ],
+    "alt": "Equal heating applied to water and sand with qualitative differences in temperature increase.",
+    "tier": 1,
+    "videoId": "3jwAGWky98c"
+  },
+  {
+    "id": "bfc-015-evaporation",
+    "lesson": 15,
+    "index": 63,
+    "term": "Evaporative Cooling",
+    "question": "Why does evaporation of sweat cool skin?",
+    "definition": "Faster-moving water molecules are more likely to escape into the air. Evaporation requires energy from the remaining liquid and skin, which can lower their temperature. Sweat only provides this cooling effectively when it evaporates.",
+    "examples": [
+      "Sweat evaporates after exercise.",
+      "A wet cloth can feel cooler as water evaporates."
+    ],
+    "alt": "Skin cross-section, sweat drop, energetic molecules escaping upward and energy flow from skin.",
+    "tier": 1,
+    "videoId": "3jwAGWky98c"
+  },
+  {
+    "id": "bfc-015-ice-density",
+    "lesson": 15,
+    "index": 64,
+    "term": "Ice Floats",
+    "question": "Why is ice less dense than liquid water?",
+    "definition": "Freezing arranges water molecules into an open hydrogen-bonded pattern. The same number of molecules takes up more space in ice than in liquid water near freezing. Ice is less dense and floats.",
+    "examples": [
+      "Ice cubes float in a drink.",
+      "A layer of ice can cover liquid pond water underneath."
+    ],
+    "alt": "Equal molecule counts in an open ice network and closer liquid arrangement, plus ice floating above a fish.",
+    "tier": 1,
+    "videoId": "3jwAGWky98c"
+  },
+  {
+    "id": "bfc-016-acid",
+    "lesson": 16,
+    "index": 65,
+    "term": "Acid in Water",
+    "question": "What does an acid donate?",
+    "definition": "An acid donates a proton (H⁺) to another substance. In water, this proton associates with a water molecule to make hydronium, H₃O⁺. Greater hydrogen ion activity generally means a lower pH.",
+    "examples": [
+      "Vinegar contains weak acetic acid.",
+      "Hydrochloric acid increases hydronium in water."
+    ],
+    "alt": "HCl and H₂O transfer one highlighted proton to form H₃O⁺ and Cl⁻.",
+    "tier": 1,
+    "videoId": "DupXDD87oHc"
+  },
+  {
+    "id": "bfc-016-base",
+    "lesson": 16,
+    "index": 66,
+    "term": "Base in Water",
+    "question": "What does a base accept?",
+    "definition": "A base accepts a proton. Some bases raise hydroxide ion concentration in water. Ammonia, for example, receives a proton from water, producing ammonium and hydroxide.",
+    "examples": [
+      "Ammonia accepts a proton from water.",
+      "Sodium hydroxide separates into sodium and hydroxide ions."
+    ],
+    "alt": "NH₃ and water exchange a proton to produce NH₄⁺ and OH⁻, with NaOH dissociation inset.",
+    "tier": 1,
+    "videoId": "DupXDD87oHc"
+  },
+  {
+    "id": "bfc-016-neutralization",
+    "lesson": 16,
+    "index": 67,
+    "term": "Neutralization",
+    "question": "What happens when an acid reacts with a base?",
+    "definition": "A common neutralization process combines hydronium and hydroxide ions to make water. Other ions may remain dissolved. The final pH need not be exactly neutral; it depends on amounts and acid/base properties.",
+    "examples": [
+      "Hydrochloric acid and sodium hydroxide can form salt and water.",
+      "An antacid reacts with some stomach acid."
+    ],
+    "alt": "Hydronium and hydroxide become two waters, while sodium and chloride spectator ions remain.",
+    "tier": 1,
+    "videoId": "DupXDD87oHc"
+  },
+  {
+    "id": "bfc-016-strong-vs-weak",
+    "lesson": 16,
+    "index": 68,
+    "term": "Strong vs Weak Acids",
+    "question": "Is a strong acid the same as a concentrated one?",
+    "definition": "No. Strength describes how extensively an acid transfers protons to water. Concentration describes amount per volume. A dilute strong acid can contain less acid per volume than a concentrated weak acid.",
+    "examples": [
+      "Dilute hydrochloric acid is still a strong acid.",
+      "Concentrated acetic acid remains a weak acid."
+    ],
+    "alt": "Four same-volume beakers compare dilute and concentrated, strong and weak acid with dissociated versus intact forms.",
+    "tier": 1,
+    "videoId": "DupXDD87oHc"
+  },
+  {
+    "id": "bfc-017-ph-scale",
+    "lesson": 17,
+    "index": 69,
+    "term": "pH Scale",
+    "question": "What does pH measure?",
+    "definition": "pH measures hydrogen ion activity, which is related to concentration. At 25°C, pH 7 is neutral in common aqueous solutions. Lower pH means more acidic and higher pH more basic. The usual range shown in class is 0–14, but values outside it can occur.",
+    "examples": [
+      "Lemon juice is acidic.",
+      "A baking soda solution is mildly basic."
+    ],
+    "alt": "A labeled 0–14 color scale with neutral water, lemon and baking soda examples.",
+    "tier": 1,
+    "videoId": "Xeuyc55LqiY"
+  },
+  {
+    "id": "bfc-017-ph-logarithm",
+    "lesson": 17,
+    "index": 70,
+    "term": "Logarithmic pH",
+    "question": "What does a one-unit pH change mean?",
+    "definition": "One pH unit represents a tenfold change in hydrogen ion activity. Lower pH means greater activity. A two-unit decrease corresponds to one hundred times greater activity.",
+    "examples": [
+      "pH 3 has ten times the hydrogen ion activity of pH 4.",
+      "pH 5 has one hundred times the activity of pH 7."
+    ],
+    "alt": "Three equal-volume containers with symbolic relative counts 100, 10 and 1 for pH 3, 4 and 5.",
+    "tier": 1,
+    "videoId": "Xeuyc55LqiY"
+  },
+  {
+    "id": "bfc-017-acid-base-equilibrium",
+    "lesson": 17,
+    "index": 71,
+    "term": "Acid–Base Equilibrium",
+    "question": "Why can neutral water contain ions?",
+    "definition": "A tiny fraction of water molecules exchange a proton, forming hydronium and hydroxide. In pure water the activities of these two ions balance. Neutrality means equal activities, not absence of ions. Neutral pH depends on temperature.",
+    "examples": [
+      "Pure water at 25°C is close to pH 7.",
+      "Pure water at another temperature is still neutral even if pH differs from 7."
+    ],
+    "alt": "Two neutral water molecules reversibly exchange a proton and form hydronium and hydroxide with equal activities.",
+    "tier": 1,
+    "videoId": "Xeuyc55LqiY"
+  },
+  {
+    "id": "bfc-018-cell-ph",
+    "lesson": 18,
+    "index": 72,
+    "term": "pH and Cells",
+    "question": "Why must living cells regulate pH?",
+    "definition": "Many proteins require particular charges and shapes to work properly. Large pH changes can disrupt these interactions and affect enzymes and membranes. Different biological compartments maintain different pH ranges.",
+    "examples": [
+      "Pepsin works in the acidic stomach.",
+      "Many intracellular enzymes work best nearer neutral conditions."
+    ],
+    "alt": "Two enzyme shapes showing changed charge and fit; different conditions in stomach and cell compartments.",
+    "tier": 1,
+    "videoId": "Tp75y2McanU"
+  },
+  {
+    "id": "bfc-018-hydronium",
+    "lesson": 18,
+    "index": 73,
+    "term": "Hydronium and Hydroxide",
+    "question": "How are H₃O⁺ and OH⁻ related to water?",
+    "definition": "Hydronium forms when water receives a proton, becoming H₃O⁺. Hydroxide forms when water loses a proton, becoming OH⁻. These are ions that help explain acid–base reactions.",
+    "examples": [
+      "Adding acid increases hydronium.",
+      "Adding excess hydroxide increases pH."
+    ],
+    "alt": "Water in the middle gains a proton to become hydronium or loses a proton to become hydroxide.",
+    "tier": 1,
+    "videoId": "Tp75y2McanU"
+  },
+  {
+    "id": "bfc-019-buffer",
+    "lesson": 19,
+    "index": 74,
+    "term": "Buffer",
+    "question": "How can a buffer resist changes in pH?",
+    "definition": "A buffer usually contains a weak acid and its corresponding base. The base accepts extra protons; the acid donates protons when base is added. A buffer can resist small changes but its capacity is limited.",
+    "examples": [
+      "Bicarbonate helps stabilize blood pH.",
+      "Laboratory buffers hold enzyme experiments near a chosen pH."
+    ],
+    "alt": "Two paths in a buffer: A⁻ accepts H⁺ and HA neutralizes OH⁻, preserving a narrow pH range.",
+    "tier": 1,
+    "videoId": "rIvEvwViJGk"
+  },
+  {
+    "id": "bfc-019-bicarbonate",
+    "lesson": 19,
+    "index": 75,
+    "term": "Bicarbonate Buffer",
+    "question": "How does bicarbonate help control blood pH?",
+    "definition": "Bicarbonate combines with H⁺ to form carbonic acid, which can become water and CO₂. Lungs remove CO₂ and kidneys help regulate bicarbonate and H⁺. This is one of several systems controlling blood pH.",
+    "examples": [
+      "Breathing removes carbon dioxide.",
+      "Kidneys regulate bicarbonate balance over longer periods."
+    ],
+    "alt": "Bicarbonate chemistry in a blood vessel and arrows toward lungs for CO₂ and kidneys for bicarbonate regulation.",
+    "tier": 1,
+    "videoId": "rIvEvwViJGk"
+  },
+  {
+    "id": "bfc-019-buffer-capacity",
+    "lesson": 19,
+    "index": 76,
+    "term": "Buffer Capacity",
+    "question": "Why do buffers eventually stop working effectively?",
+    "definition": "There are limited molecules available to accept or donate protons. Small additions of acid or base produce relatively small pH changes. Large additions can use up buffering components, causing a sharper change.",
+    "examples": [
+      "A little added acid may barely affect a buffer.",
+      "Repeated acid additions eventually consume much of the buffer's base component."
+    ],
+    "alt": "Qualitative graph showing smaller changes at first and a steep drop once capacity is exceeded.",
+    "tier": 1,
+    "videoId": "rIvEvwViJGk"
+  },
+  {
+    "id": "bfc-020-organic-compounds",
+    "lesson": 20,
+    "index": 77,
+    "term": "Organic Compounds",
+    "question": "What makes a compound organic?",
+    "definition": "Organic chemistry concerns carbon-based molecular structures, especially those with carbon–hydrogen bonds or related frameworks. Some carbon compounds, including carbon dioxide and many carbonates, are classified as inorganic.",
+    "examples": [
+      "Glucose is an organic compound.",
+      "Methane is an organic compound."
+    ],
+    "alt": "Methane with central carbon and four hydrogens contrasted with a glucose carbon-containing ring.",
+    "tier": 1,
+    "videoId": "ZzhNknQWiSM"
+  },
+  {
+    "id": "bfc-020-inorganic-compounds",
+    "lesson": 20,
+    "index": 78,
+    "term": "Inorganic Compounds",
+    "question": "Are all compounds containing carbon organic?",
+    "definition": "No. Inorganic compounds lie outside the main class of organic carbon frameworks. Many lack carbon, but some contain it. Living organisms depend on inorganic compounds as well as organic ones.",
+    "examples": [
+      "Water is inorganic.",
+      "Carbon dioxide is inorganic despite containing carbon."
+    ],
+    "alt": "Water, carbon dioxide and salt crystal models contrasted with an organic glucose framework.",
+    "tier": 1,
+    "videoId": "ZzhNknQWiSM"
+  },
+  {
+    "id": "bfc-020-carbon",
+    "lesson": 20,
+    "index": 79,
+    "term": "Carbon Framework",
+    "question": "Why can carbon form so many biological molecules?",
+    "definition": "Carbon normally forms four covalent bonds. It can bond to other carbon atoms and to hydrogen, oxygen, nitrogen and other elements. This enables straight chains, branched chains and rings with different properties.",
+    "examples": [
+      "A fatty acid contains a carbon chain.",
+      "Glucose often occurs in a ring structure."
+    ],
+    "alt": "Four bonds around a carbon atom and examples of straight, branched and ring carbon frameworks.",
+    "tier": 1,
+    "videoId": "ZzhNknQWiSM"
   }
 ];

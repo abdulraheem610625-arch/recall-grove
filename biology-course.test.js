@@ -16,8 +16,8 @@ test('course manifest stable ordered 171 unique videos and 28 chapters; pending 
  assert.equal(COURSE_LESSONS[138].availability,'original-unavailable');
 });
 test('all prepared cards have stable unique IDs, two examples and dedicated SVG',()=>{
- assert.equal(COURSE_CARDS.length,50);assert.equal(new Set(COURSE_CARDS.map(c=>c.id)).size,50);
- assert.deepEqual(COURSE_CARDS.map(c=>c.index),Array.from({length:50},(_,i)=>i+1));
+ assert.equal(COURSE_CARDS.length,79);assert.equal(new Set(COURSE_CARDS.map(c=>c.id)).size,COURSE_CARDS.length);
+ assert.deepEqual(COURSE_CARDS.map(c=>c.index),Array.from({length:COURSE_CARDS.length},(_,i)=>i+1));
  let previous=0;
  for(const c of COURSE_CARDS){
   assert.equal(c.videoId,lesson(c.lesson));assert.ok(c.lesson>=previous);previous=c.lesson;
@@ -25,7 +25,7 @@ test('all prepared cards have stable unique IDs, two examples and dedicated SVG'
   const img=readFileSync(new URL('./public/biology-foundation/'+c.id+'.svg',import.meta.url),'utf8');
   assert.match(img,/<svg.*viewBox="0 0 360 234"/);assert.ok(img.includes('</svg>'));assert.match(img,/<(?:path|circle|ellipse)/);
  }
- assert.equal(readdirSync(new URL('./public/biology-foundation/',import.meta.url)).filter(f=>f.endsWith('.svg')).length,50);
+ assert.equal(readdirSync(new URL('./public/biology-foundation/',import.meta.url)).filter(f=>f.endsWith('.svg')).length,COURSE_CARDS.length);
 });
 test('watched gates eligibility and new cards are introduced by lesson then card order',()=>{
  let s=blank();
