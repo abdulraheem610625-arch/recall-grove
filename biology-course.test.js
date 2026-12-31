@@ -16,7 +16,7 @@ test('course manifest stable ordered 171 unique videos and 28 chapters; pending 
  assert.equal(COURSE_LESSONS[138].availability,'original-unavailable');
 });
 test('all prepared cards have stable unique IDs, two examples and dedicated SVG',()=>{
- assert.equal(COURSE_CARDS.length,266);assert.equal(new Set(COURSE_CARDS.map(c=>c.id)).size,COURSE_CARDS.length);
+ assert.equal(COURSE_CARDS.length,283);assert.equal(new Set(COURSE_CARDS.map(c=>c.id)).size,COURSE_CARDS.length);
  assert.deepEqual(COURSE_CARDS.map(c=>c.index),Array.from({length:COURSE_CARDS.length},(_,i)=>i+1));
  let previous=0;
  for(const c of COURSE_CARDS){

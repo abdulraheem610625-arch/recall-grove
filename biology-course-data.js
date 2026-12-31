@@ -5137,5 +5137,260 @@ export const COURSE_CARDS = [
     "alt": "A 2 by 2 ABO Punnett square with each blood group antigen symbol.",
     "tier": 1,
     "videoId": "9O5JQqlngFY"
+  },
+  {
+    "id": "bfc-068-incomplete",
+    "lesson": 68,
+    "index": 267,
+    "term": "Incomplete Dominance",
+    "question": "What happens in incomplete dominance?",
+    "definition": "A heterozygote has an intermediate phenotype between the two homozygotes. The alleles remain distinct and can segregate into gametes.",
+    "examples": [
+      "Red and white snapdragons can produce pink flowers.",
+      "Two pink snapdragons may produce red, pink or white offspring."
+    ],
+    "alt": "Red, pink and white flowers with expected 1:2:1 offspring.",
+    "tier": 1,
+    "videoId": "YJHGfbW55l0"
+  },
+  {
+    "id": "bfc-068-codominance",
+    "lesson": 68,
+    "index": 268,
+    "term": "Codominance",
+    "question": "How does codominance differ from incomplete dominance?",
+    "definition": "Both allele-associated features are detectable in a codominant heterozygote. In incomplete dominance, the heterozygote instead has an intermediate phenotype.",
+    "examples": [
+      "AB blood cells have A and B antigens.",
+      "Roan cattle can have both red and white hairs."
+    ],
+    "alt": "Red and white hairs and AB antigens, contrasted with pink flowers.",
+    "tier": 1,
+    "videoId": "YJHGfbW55l0"
+  },
+  {
+    "id": "bfc-068-polygenic",
+    "lesson": 68,
+    "index": 269,
+    "term": "Polygenic Trait",
+    "question": "Why do many traits have intermediate values?",
+    "definition": "Numerous genes can each contribute to a phenotype, often alongside environmental effects. Their combined influence can produce many possible values.",
+    "examples": [
+      "Adult height is influenced by many genes.",
+      "Skin pigmentation involves variation at multiple genes."
+    ],
+    "alt": "Multiple gene loci influencing a continuous distribution of height.",
+    "tier": 1,
+    "videoId": "YJHGfbW55l0"
+  },
+  {
+    "id": "bfc-068-patterns",
+    "lesson": 68,
+    "index": 270,
+    "term": "Comparing Dominance Patterns",
+    "question": "How do complete, incomplete and codominant patterns differ?",
+    "definition": "Complete dominance: the heterozygote resembles one homozygote. Incomplete dominance: it shows an intermediate phenotype. Codominance: both allele-associated characteristics are expressed.",
+    "examples": [
+      "Purple Pp peas show complete dominance.",
+      "Pink snapdragons and AB blood group illustrate two different noncomplete patterns."
+    ],
+    "alt": "Three rows of distinct homozygote and heterozygote visuals.",
+    "tier": 1,
+    "videoId": "YJHGfbW55l0"
+  },
+  {
+    "id": "bfc-069-linkage",
+    "lesson": 69,
+    "index": 271,
+    "term": "Genetic Linkage",
+    "question": "Why can some genes be inherited together?",
+    "definition": "Genes close to each other on the same chromosome are less likely to be separated by recombination. Such genes may show linked inheritance instead of independent assortment.",
+    "examples": [
+      "Nearby A and B loci may often pass together.",
+      "Unlinked genes can assort independently."
+    ],
+    "alt": "Two homologs with linked A and B locations and a farther position C.",
+    "tier": 1,
+    "videoId": "D1m2OtGlFq0"
+  },
+  {
+    "id": "bfc-069-recombinant",
+    "lesson": 69,
+    "index": 272,
+    "term": "Recombinant Alleles",
+    "question": "How can crossing over change linked allele combinations?",
+    "definition": "Non-sister chromatids exchange corresponding DNA segments during meiosis I. Crossing over between two loci can create new combinations of their alleles.",
+    "examples": [
+      "Chromosomes with AB and ab may generate Ab and aB.",
+      "Some chromatids may retain AB and ab."
+    ],
+    "alt": "Four chromatids after one crossover between A and B positions.",
+    "tier": 1,
+    "videoId": "D1m2OtGlFq0"
+  },
+  {
+    "id": "bfc-069-distance",
+    "lesson": 69,
+    "index": 273,
+    "term": "Gene Distance and Recombination",
+    "question": "Why does distance between gene locations affect recombination?",
+    "definition": "Nearby loci have fewer possible crossover positions between them. More distant loci tend to recombine more often, but observed recombination fractions cannot exceed 50% in the usual two-locus model.",
+    "examples": [
+      "A and B close together are often inherited together.",
+      "Farther apart A and C loci can show more recombinant offspring."
+    ],
+    "alt": "Compare short and long chromosome intervals and possible crossover positions.",
+    "tier": 1,
+    "videoId": "D1m2OtGlFq0"
+  },
+  {
+    "id": "bfc-070-pedigree",
+    "lesson": 70,
+    "index": 274,
+    "term": "Pedigree",
+    "question": "What do common pedigree symbols represent?",
+    "definition": "A pedigree displays family relationships and recorded traits. Traditionally squares indicate males, circles indicate females, filled symbols mark affected individuals, and connecting lines show relationships.",
+    "examples": [
+      "Parents are linked by a horizontal line.",
+      "Siblings descend from a shared line."
+    ],
+    "alt": "Fictional three-generation family with labeled conventional symbols.",
+    "tier": 1,
+    "videoId": "Gd09V2AkZv4"
+  },
+  {
+    "id": "bfc-070-recessive",
+    "lesson": 70,
+    "index": 275,
+    "term": "Autosomal Recessive Pedigree",
+    "question": "How can unaffected parents have an affected child?",
+    "definition": "Both parents can carry one recessive disease-associated allele. Under a simple Aa × Aa model, each conception has a ¼ probability of an affected aa child.",
+    "examples": [
+      "Two unaffected cystic fibrosis carriers may have an affected child.",
+      "A child with Aa may carry the allele without the usual condition."
+    ],
+    "alt": "Carrier parents and genotype-labeled children, affected aa is filled.",
+    "tier": 1,
+    "videoId": "Gd09V2AkZv4"
+  },
+  {
+    "id": "bfc-070-dominant",
+    "lesson": 70,
+    "index": 276,
+    "term": "Autosomal Dominant Pedigree",
+    "question": "Why can a dominant condition appear across generations?",
+    "definition": "In a simplified fully penetrant dominant model, one disease-associated allele is sufficient. An affected heterozygous parent and unaffected aa parent have an expected 50% probability of an affected child.",
+    "examples": [
+      "An affected grandfather may have an affected daughter.",
+      "An affected Aa parent can have an unaffected aa child."
+    ],
+    "alt": "Three-generation family showing affected Aa and unaffected aa members.",
+    "tier": 1,
+    "videoId": "Gd09V2AkZv4"
+  },
+  {
+    "id": "bfc-071-heritability",
+    "lesson": 71,
+    "index": 277,
+    "term": "Heritability",
+    "question": "What does heritability measure?",
+    "definition": "Heritability estimates the fraction of observed differences in a trait in a particular population and environment associated with genetic differences. It does not describe what percentage of one person's trait comes from genes.",
+    "examples": [
+      "Height variation may have high heritability in a population.",
+      "The specific language a person learns depends largely on their environment."
+    ],
+    "alt": "Population-level height variation chart, not a single person's body.",
+    "tier": 1,
+    "videoId": "wkAG4ovamoo"
+  },
+  {
+    "id": "bfc-071-context",
+    "lesson": 71,
+    "index": 278,
+    "term": "Heritability Depends on Context",
+    "question": "Why can heritability differ across groups?",
+    "definition": "Different environmental and genetic variation can change the sources of trait differences. High heritability does not mean a trait cannot respond to environment.",
+    "examples": [
+      "Nutrition differences can affect estimated heritability of height.",
+      "Genetically influenced hair color may still be changed visibly."
+    ],
+    "alt": "Two population distributions with differing environmental variance.",
+    "tier": 1,
+    "videoId": "wkAG4ovamoo"
+  },
+  {
+    "id": "bfc-071-twins",
+    "lesson": 71,
+    "index": 279,
+    "term": "Twin Studies",
+    "question": "How can twin studies estimate genetic contributions?",
+    "definition": "Studies can compare the similarity of identical and fraternal twins. Greater similarity in identical twins may indicate that genetic variation contributes to the trait. Interpretation depends on assumptions, including environmental effects.",
+    "examples": [
+      "Study similarity in twin heights.",
+      "Compare trait scores of twin pairs."
+    ],
+    "alt": "Identical vs fraternal twins and a conceptual similarity comparison.",
+    "tier": 1,
+    "videoId": "wkAG4ovamoo"
+  },
+  {
+    "id": "bfc-072-environment",
+    "lesson": 72,
+    "index": 280,
+    "term": "Gene–Environment Interaction",
+    "question": "How can a genotype have different outcomes under different conditions?",
+    "definition": "Environmental conditions can affect how genes are expressed or how gene products influence characteristics. The same genotype may produce different phenotypes.",
+    "examples": [
+      "The same plant variety may grow taller with more light.",
+      "Himalayan rabbit pigmentation is darker in cooler body regions."
+    ],
+    "alt": "Identical plants in different light and temperature-sensitive rabbit pigment.",
+    "tier": 1,
+    "videoId": "OR9j5hog1mQ"
+  },
+  {
+    "id": "bfc-072-multifactorial",
+    "lesson": 72,
+    "index": 281,
+    "term": "Multifactorial Trait",
+    "question": "What is a multifactorial trait?",
+    "definition": "A multifactorial trait is influenced by several factors, often many genes together with environmental conditions. Genetic risk does not guarantee a particular outcome.",
+    "examples": [
+      "Adult height depends partly on genes and nutrition.",
+      "Type 2 diabetes risk reflects genetic and environmental factors."
+    ],
+    "alt": "Multiple gene loci and environmental influences feeding a variable trait distribution.",
+    "tier": 1,
+    "videoId": "OR9j5hog1mQ"
+  },
+  {
+    "id": "bfc-073-probability",
+    "lesson": 73,
+    "index": 282,
+    "term": "Independent Conceptions",
+    "question": "Does a previous child's genotype change the next Mendelian probability?",
+    "definition": "Under a simple independent segregation model with the same parental genotypes, each conception has the same expected probabilities. Small family counts may differ from predictions.",
+    "examples": [
+      "Aa × Aa probability of aa stays 25% after an affected child.",
+      "Four children need not include exactly one aa."
+    ],
+    "alt": "Repeat Punnett grids and one possible family with no aa.",
+    "tier": 1,
+    "videoId": "jLmoJPxihjA"
+  },
+  {
+    "id": "bfc-073-review",
+    "lesson": 73,
+    "index": 283,
+    "term": "Alleles to Inheritance",
+    "question": "How do meiosis, fertilization and phenotype fit together?",
+    "definition": "Meiosis separates gene copies into gametes. Fertilization combines genetic material from two gametes. Gene action and environmental influences then contribute to the phenotype.",
+    "examples": [
+      "Pp × pp can produce Pp or pp plants.",
+      "Aa × Aa may produce AA, Aa or aa."
+    ],
+    "alt": "Parental homologs lead to gametes, fertilization, genotype and flower phenotype.",
+    "tier": 1,
+    "videoId": "jLmoJPxihjA"
   }
 ];
