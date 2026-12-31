@@ -9952,5 +9952,890 @@ export const COURSE_CARDS = [
     "alt": "A green lymph vessel with opposing muscle blocks and one-way valves shows directional movement toward venous blood.",
     "tier": 1,
     "videoId": "C_Bii6TfwuY"
+  },
+  {
+    "id": "bfc-156-inflammation",
+    "lesson": 156,
+    "index": 588,
+    "term": "Inflammation",
+    "question": "What is inflammation?",
+    "definition": "Inflammation is a protective response to injury, infection or other harmful signals. Chemical messages alter nearby blood vessels and recruit immune cells to help control the threat and support repair.",
+    "examples": [
+      "Skin around a small scrape may become red and warm.",
+      "Immune cells gather in tissue affected by infection."
+    ],
+    "alt": "Blood vessel dilates, immune cell exits toward microbial signals.",
+    "tier": 1,
+    "videoId": "XS30Rnpka8M"
+  },
+  {
+    "id": "bfc-156-inflammation-signs",
+    "lesson": 156,
+    "index": 589,
+    "term": "Signs of Inflammation",
+    "question": "What causes the main signs of inflammation?",
+    "definition": "Increased blood flow can cause redness and warmth. Fluid entering tissue can cause swelling, and inflammatory chemicals can increase sensitivity to pain. The signs vary with the location and cause.",
+    "examples": [
+      "A sprained ankle may swell.",
+      "An inflamed skin patch may feel warmer than nearby skin."
+    ],
+    "alt": "Four illustrated signs: redness, heat, swelling and pain.",
+    "tier": 1,
+    "videoId": "XS30Rnpka8M"
+  },
+  {
+    "id": "bfc-156-acute-chronic",
+    "lesson": 156,
+    "index": 590,
+    "term": "Acute vs Chronic Inflammation",
+    "question": "How do acute and chronic inflammation differ?",
+    "definition": "Acute inflammation begins relatively quickly and usually resolves as the cause is controlled. Chronic inflammation persists for longer and may contribute to tissue damage when it is poorly regulated.",
+    "examples": [
+      "The response to a minor cut is usually acute.",
+      "Persistent immune activity in rheumatoid arthritis is an example of chronic inflammation."
+    ],
+    "alt": "Conceptual graphs show a resolving peak and a continuing elevated signal.",
+    "tier": 1,
+    "videoId": "XS30Rnpka8M"
+  },
+  {
+    "id": "bfc-157-vaccine",
+    "lesson": 157,
+    "index": 591,
+    "term": "Vaccines",
+    "question": "How does a vaccine help protect the body?",
+    "definition": "A vaccine presents an antigen or instructions for making one so the adaptive immune system learns to recognize a pathogen. Vaccination can generate antibodies and memory cells without requiring the person to experience the infection itself. Protection is not always complete.",
+    "examples": [
+      "A tetanus vaccine trains recognition of a bacterial toxin.",
+      "A vaccine can prime the immune system against a viral antigen."
+    ],
+    "alt": "Antigen leads to immune-cell response and antibodies.",
+    "tier": 1,
+    "videoId": "rb7TVW77ZCs"
+  },
+  {
+    "id": "bfc-157-immune-memory",
+    "lesson": 157,
+    "index": 592,
+    "term": "Immune Memory",
+    "question": "Why can a second immune response be faster?",
+    "definition": "After an immune response, some B and T cells remain as memory cells. They can respond more rapidly when the matching antigen is encountered again. Memory differs among infections and vaccines.",
+    "examples": [
+      "Memory B cells can rapidly generate antibody-producing cells on re-exposure.",
+      "Memory T cells may recognize virus-infected cells during a later encounter."
+    ],
+    "alt": "First exposure, persistent memory cells and a rapid antibody response at later encounter.",
+    "tier": 1,
+    "videoId": "rb7TVW77ZCs"
+  },
+  {
+    "id": "bfc-157-vaccine-types",
+    "lesson": 157,
+    "index": 593,
+    "term": "Vaccine Platforms",
+    "question": "What are some different vaccine platforms?",
+    "definition": "Vaccines can contain inactivated pathogens, selected proteins, weakened pathogens or genetic instructions for producing an antigen. These approaches differ in how antigens reach the immune system.",
+    "examples": [
+      "An inactivated influenza vaccine uses noninfectious viral material.",
+      "An mRNA vaccine provides temporary instructions for an antigen."
+    ],
+    "alt": "Three panels show inactivated material, selected protein and RNA instructions.",
+    "tier": 1,
+    "videoId": "rb7TVW77ZCs"
+  },
+  {
+    "id": "bfc-157-community-protection",
+    "lesson": 157,
+    "index": 594,
+    "term": "Community Protection",
+    "question": "How can immunity help reduce transmission?",
+    "definition": "When immunity reduces infection or onward transmission, increasing the number of immune people can reduce the chance that a pathogen reaches susceptible individuals. The effect varies by pathogen, vaccine and population.",
+    "examples": [
+      "Immunity to measles can interrupt many transmission chains.",
+      "A pathogen that is not easily spread between people will not have the same community-immunity mechanism."
+    ],
+    "alt": "Two conceptual populations show many infections versus more immune individuals and fewer infections.",
+    "tier": 1,
+    "videoId": "rb7TVW77ZCs"
+  },
+  {
+    "id": "bfc-158-kidneys",
+    "lesson": 158,
+    "index": 595,
+    "term": "Kidneys",
+    "question": "What do kidneys do?",
+    "definition": "Kidneys remove wastes and extra water from blood, regulate minerals and acid-base balance, and help control several hormones. Urine travels through ureters to the bladder.",
+    "examples": [
+      "Kidneys eliminate urea produced during protein metabolism.",
+      "Kidneys adjust water excretion as body water conditions change."
+    ],
+    "alt": "Two kidney silhouettes connected to bladder by ureters.",
+    "tier": 1,
+    "videoId": "q5qaGHfdmYM"
+  },
+  {
+    "id": "bfc-158-nephron",
+    "lesson": 158,
+    "index": 596,
+    "term": "Nephron",
+    "question": "What is a nephron?",
+    "definition": "A nephron is a microscopic functional unit of a kidney. It contains a glomerulus that filters fluid and a tubule that adjusts the fluid through reabsorption and secretion. The collecting duct receives fluid from nephrons.",
+    "examples": [
+      "Glomeruli let water and small solutes into filtrate.",
+      "Tubules return needed glucose and salts to blood."
+    ],
+    "alt": "Glomerular capillary cluster, tubule loop and collecting duct with labels.",
+    "tier": 1,
+    "videoId": "q5qaGHfdmYM"
+  },
+  {
+    "id": "bfc-158-filtration",
+    "lesson": 158,
+    "index": 597,
+    "term": "Glomerular Filtration",
+    "question": "What crosses the kidney’s filtration barrier?",
+    "definition": "The glomerulus uses pressure to move water and many small dissolved molecules into the start of a nephron. Blood cells and most large proteins normally remain inside blood vessels.",
+    "examples": [
+      "Glucose can enter the initial filtrate.",
+      "Red blood cells normally stay in blood vessels."
+    ],
+    "alt": "Blood side with cells and small solutes, barrier and filtrate side with small solutes.",
+    "tier": 1,
+    "videoId": "q5qaGHfdmYM"
+  },
+  {
+    "id": "bfc-158-reabsorption-secretion",
+    "lesson": 158,
+    "index": 598,
+    "term": "Reabsorption vs Secretion",
+    "question": "How do renal reabsorption and secretion differ?",
+    "definition": "Reabsorption moves substances from tubular fluid back toward blood. Secretion moves substances from blood into tubular fluid. Together these processes help determine the final composition of urine.",
+    "examples": [
+      "Water is reabsorbed from tubular fluid.",
+      "Certain organic acids can be secreted into the tubule."
+    ],
+    "alt": "Two arrows in opposite directions connect blood and tubular fluid.",
+    "tier": 1,
+    "videoId": "q5qaGHfdmYM"
+  },
+  {
+    "id": "bfc-159-bicarbonate",
+    "lesson": 159,
+    "index": 599,
+    "term": "Bicarbonate Buffer",
+    "question": "How does bicarbonate help regulate pH?",
+    "definition": "Bicarbonate can bind hydrogen ions and form carbonic acid, which is in equilibrium with carbon dioxide and water. These reversible chemical reactions help limit changes in blood pH.",
+    "examples": [
+      "Added acid can react with bicarbonate.",
+      "Carbon dioxide removal by breathing affects the buffer equilibrium."
+    ],
+    "alt": "Hydrogen ion and bicarbonate interconvert with carbonic acid, carbon dioxide and water.",
+    "tier": 1,
+    "videoId": "tC9EfkOe8IQ"
+  },
+  {
+    "id": "bfc-159-lungs-kidneys-ph",
+    "lesson": 159,
+    "index": 600,
+    "term": "Lungs and Kidneys in pH Control",
+    "question": "How do the lungs and kidneys support acid-base balance?",
+    "definition": "The lungs regulate carbon dioxide by breathing. Kidneys regulate hydrogen ion excretion, bicarbonate recovery and new bicarbonate production. These related processes help maintain blood pH in a narrow range.",
+    "examples": [
+      "Breathing changes can alter blood carbon dioxide.",
+      "Kidneys return filtered bicarbonate to blood."
+    ],
+    "alt": "Lungs labeled carbon dioxide control and kidney labeled acid/bicarbonate control.",
+    "tier": 1,
+    "videoId": "tC9EfkOe8IQ"
+  },
+  {
+    "id": "bfc-159-ph-scale",
+    "lesson": 159,
+    "index": 601,
+    "term": "pH Scale",
+    "question": "What does the pH scale measure?",
+    "definition": "pH describes hydrogen ion activity. Lower pH means greater hydrogen ion activity; higher pH means lower activity. At ordinary temperatures, a pH around 7 is neutral for pure water.",
+    "examples": [
+      "Lemon juice is acidic.",
+      "A dilute baking soda solution is basic."
+    ],
+    "alt": "Colored scale 0–14 marks neutral 7, acidic left, basic right.",
+    "tier": 1,
+    "videoId": "tC9EfkOe8IQ"
+  },
+  {
+    "id": "bfc-160-human-gametes",
+    "lesson": 160,
+    "index": 602,
+    "term": "Human Gametes",
+    "question": "What are sperm and egg cells?",
+    "definition": "Sperm and egg are reproductive cells called gametes. They usually contain one set of 23 chromosomes and have different structures suited to their reproductive roles.",
+    "examples": [
+      "Sperm have a tail that helps movement.",
+      "An egg contains cytoplasm supporting early cell development."
+    ],
+    "alt": "Sperm and egg with one chromosome set each.",
+    "tier": 1,
+    "videoId": "-ekRRuSa_UQ"
+  },
+  {
+    "id": "bfc-160-female-organs",
+    "lesson": 160,
+    "index": 603,
+    "term": "Female Reproductive Organs",
+    "question": "What are the main internal reproductive organs?",
+    "definition": "The ovaries produce eggs and hormones. Fallopian tubes receive released eggs and connect toward the uterus. The uterus supports development in pregnancy and the cervix forms its lower opening.",
+    "examples": [
+      "An ovary releases an egg during ovulation.",
+      "An embryo can implant in the uterine lining."
+    ],
+    "alt": "Non-graphic schematic uterus, ovaries, tubes and cervix.",
+    "tier": 1,
+    "videoId": "-ekRRuSa_UQ"
+  },
+  {
+    "id": "bfc-160-male-organs",
+    "lesson": 160,
+    "index": 604,
+    "term": "Male Reproductive Organs",
+    "question": "Which organs produce and transport sperm?",
+    "definition": "The testes make sperm and hormones. Sperm mature in the epididymis and travel through the vas deferens. Accessory glands contribute to semen, which can leave through the urethra.",
+    "examples": [
+      "Sperm develop in seminiferous tubules in the testes.",
+      "The prostate contributes fluid to semen."
+    ],
+    "alt": "Non-graphic simplified diagram of testis, vas deferens, bladder, prostate and urethra.",
+    "tier": 1,
+    "videoId": "-ekRRuSa_UQ"
+  },
+  {
+    "id": "bfc-160-gamete-production",
+    "lesson": 160,
+    "index": 605,
+    "term": "Gamete Production",
+    "question": "Why does meiosis matter in sexual reproduction?",
+    "definition": "Meiosis reduces the chromosome number from two sets to one and creates genetic variation. This allows fertilization to restore two chromosome sets. Egg production and sperm production differ in their cell divisions and resulting cells.",
+    "examples": [
+      "One spermatocyte can generate four haploid cells.",
+      "Egg meiosis produces a large egg and much smaller polar bodies."
+    ],
+    "alt": "Conceptual chromosome reduction in sperm production from one diploid precursor to four haploid cells.",
+    "tier": 1,
+    "videoId": "-ekRRuSa_UQ"
+  },
+  {
+    "id": "bfc-161-menstrual-cycle",
+    "lesson": 161,
+    "index": 606,
+    "term": "Menstrual Cycle",
+    "question": "What is the menstrual cycle?",
+    "definition": "The menstrual cycle is a repeating sequence of hormonal and reproductive changes. The uterine lining changes, a follicle may mature and release an egg, and the lining can shed when pregnancy does not occur. Timing varies.",
+    "examples": [
+      "A period marks day one of a new cycle.",
+      "Ovulation may occur on different days in different cycles."
+    ],
+    "alt": "Conceptual graph of uterine lining through period, ovulation and luteal phase.",
+    "tier": 1,
+    "videoId": "h36poEtEbi4"
+  },
+  {
+    "id": "bfc-161-follicle-ovulation",
+    "lesson": 161,
+    "index": 607,
+    "term": "Follicle and Ovulation",
+    "question": "What happens during ovulation?",
+    "definition": "A follicle is a structure in the ovary containing a developing egg. A rise in luteinizing hormone can trigger a mature follicle to release the egg. Remaining follicular tissue can become the corpus luteum.",
+    "examples": [
+      "One dominant follicle often matures in a cycle.",
+      "The corpus luteum produces progesterone after ovulation."
+    ],
+    "alt": "Small follicle, mature follicle and egg released from an ovary.",
+    "tier": 1,
+    "videoId": "h36poEtEbi4"
+  },
+  {
+    "id": "bfc-161-cycle-hormones",
+    "lesson": 161,
+    "index": 608,
+    "term": "Menstrual Cycle Hormones",
+    "question": "What do estrogen, LH and progesterone do?",
+    "definition": "Estrogen from developing follicles helps the uterine lining grow. A rise of LH helps trigger ovulation. Progesterone from the corpus luteum supports the lining afterward. Actual levels and timing vary.",
+    "examples": [
+      "Estrogen helps rebuild the uterine lining.",
+      "Progesterone often rises after ovulation."
+    ],
+    "alt": "Illustrative relative hormone curves for estrogen, LH and progesterone.",
+    "tier": 1,
+    "videoId": "h36poEtEbi4"
+  },
+  {
+    "id": "bfc-161-menstruation",
+    "lesson": 161,
+    "index": 609,
+    "term": "Menstruation",
+    "question": "Why does menstruation occur?",
+    "definition": "When pregnancy does not occur, ovarian hormone levels usually fall as the corpus luteum regresses. This leads to shedding of part of the uterine lining and the start of a new cycle.",
+    "examples": [
+      "Bleeding at the beginning of a cycle comes from shedding of the lining.",
+      "Hormone changes during life can alter cycle patterns."
+    ],
+    "alt": "Uterine lining shedding followed by the beginning of a new cycle.",
+    "tier": 1,
+    "videoId": "h36poEtEbi4"
+  },
+  {
+    "id": "bfc-162-fertilization",
+    "lesson": 162,
+    "index": 610,
+    "term": "Human Fertilization",
+    "question": "What occurs during fertilization?",
+    "definition": "Fertilization is the fusion of a sperm and egg, usually in a fallopian tube. It combines genetic material from both gametes into a single new cell and activates early developmental processes.",
+    "examples": [
+      "A sperm reaches an egg in a fallopian tube.",
+      "Fusion activates mechanisms that normally prevent additional sperm entry."
+    ],
+    "alt": "Egg approached by sperm, with arrow indicating one sperm reaching egg.",
+    "tier": 1,
+    "videoId": "_5OvgQW6FG4"
+  },
+  {
+    "id": "bfc-162-zygote",
+    "lesson": 162,
+    "index": 611,
+    "term": "Zygote",
+    "question": "What is a zygote?",
+    "definition": "A zygote is the first cell formed after fertilization. A typical human zygote has 46 chromosomes, one set of 23 from each gamete. It then begins early mitotic divisions.",
+    "examples": [
+      "Sperm and egg each contribute a chromosome set.",
+      "A zygote divides into two cells during early development."
+    ],
+    "alt": "Sperm and egg chromosome sets combine into one cell with two sets.",
+    "tier": 1,
+    "videoId": "_5OvgQW6FG4"
+  },
+  {
+    "id": "bfc-162-cleavage",
+    "lesson": 162,
+    "index": 612,
+    "term": "Early Cleavage",
+    "question": "What is cleavage in early development?",
+    "definition": "Cleavage is a series of early mitotic divisions after fertilization. Cell number increases while the overall embryo often changes little in size, so individual cells become smaller.",
+    "examples": [
+      "A zygote becomes a two-cell embryo.",
+      "Later divisions produce a multicellular cluster."
+    ],
+    "alt": "Four stages show zygote, two, four and eight cells inside similarly sized circles.",
+    "tier": 1,
+    "videoId": "_5OvgQW6FG4"
+  },
+  {
+    "id": "bfc-162-implantation",
+    "lesson": 162,
+    "index": 613,
+    "term": "Implantation",
+    "question": "What does implantation mean?",
+    "definition": "Implantation occurs when a blastocyst attaches to and begins embedding in the uterine lining. This is distinct from fertilization, which occurs earlier.",
+    "examples": [
+      "A blastocyst reaches the uterus before implantation.",
+      "Implantation involves interaction with the endometrium."
+    ],
+    "alt": "A schematic blastocyst moves toward the uterine lining.",
+    "tier": 1,
+    "videoId": "_5OvgQW6FG4"
+  },
+  {
+    "id": "bfc-163-placenta",
+    "lesson": 163,
+    "index": 614,
+    "term": "Placenta",
+    "question": "How does the placenta support pregnancy?",
+    "definition": "The placenta provides an exchange interface between maternal and fetal circulation. Oxygen and nutrients can move toward the fetus, while carbon dioxide and wastes move toward the maternal side. Their blood supplies normally remain separate.",
+    "examples": [
+      "Oxygen crosses from maternal to fetal circulation.",
+      "Fetal carbon dioxide moves toward maternal blood."
+    ],
+    "alt": "Maternal and fetal blood compartments with material-transfer arrows across placental barrier.",
+    "tier": 1,
+    "videoId": "F_ssj7-8rYg"
+  },
+  {
+    "id": "bfc-163-pregnancy-hormones",
+    "lesson": 163,
+    "index": 615,
+    "term": "Pregnancy Hormones",
+    "question": "How do hormones change during pregnancy?",
+    "definition": "Early placental tissue produces hCG, which helps maintain the corpus luteum. Progesterone and estrogens help support the uterine environment and other adaptations. The source and amounts change as pregnancy progresses.",
+    "examples": [
+      "hCG can be detected by pregnancy tests.",
+      "Progesterone supports the uterine lining."
+    ],
+    "alt": "Uterus schematic connected to hCG, progesterone and estrogen labels.",
+    "tier": 1,
+    "videoId": "F_ssj7-8rYg"
+  },
+  {
+    "id": "bfc-163-pregnancy-changes",
+    "lesson": 163,
+    "index": 616,
+    "term": "Body Changes During Pregnancy",
+    "question": "Why does pregnancy affect several body systems?",
+    "definition": "Pregnancy changes circulation, respiration, metabolism, hormones and the reproductive system to support fetal development. The extent and timing vary among individuals.",
+    "examples": [
+      "Blood volume usually rises during pregnancy.",
+      "The uterus enlarges as the fetus develops."
+    ],
+    "alt": "Person surrounded by blood volume, breathing, energy demands and uterus expansion arrows.",
+    "tier": 1,
+    "videoId": "F_ssj7-8rYg"
+  },
+  {
+    "id": "bfc-164-aging",
+    "lesson": 164,
+    "index": 617,
+    "term": "Biological Aging",
+    "question": "What is biological aging?",
+    "definition": "Biological aging describes time-associated changes in body functions and maintenance systems. Multiple processes contribute, and the rate and effects vary by tissue, age, environment and individual.",
+    "examples": [
+      "Muscle strength may decrease with age.",
+      "Cells can become less effective at responding to stress over time."
+    ],
+    "alt": "Silhouettes illustrate childhood, adulthood and later adult life.",
+    "tier": 1,
+    "videoId": "GASaqPv0t0g"
+  },
+  {
+    "id": "bfc-164-healthspan",
+    "lesson": 164,
+    "index": 618,
+    "term": "Healthspan vs Lifespan",
+    "question": "What is the difference between healthspan and lifespan?",
+    "definition": "Lifespan is the length of a life. Healthspan refers to the period of life spent in relatively good health and function, though researchers use different definitions. Living longer does not automatically mean remaining healthy longer.",
+    "examples": [
+      "A person living to 90 has a lifespan of 90 years.",
+      "Maintaining good mobility for longer may extend functional healthspan."
+    ],
+    "alt": "Life timeline separates relatively healthy period from later life and brackets total lifespan.",
+    "tier": 1,
+    "videoId": "GASaqPv0t0g"
+  },
+  {
+    "id": "bfc-164-aging-damage",
+    "lesson": 164,
+    "index": 619,
+    "term": "Aging and Cellular Maintenance",
+    "question": "Why is aging not caused by just one process?",
+    "definition": "Cells maintain DNA, proteins, organelles and energy systems. Many interacting changes in these systems contribute to aging. There is no single universally sufficient cause or established human anti-aging cure.",
+    "examples": [
+      "Some DNA lesions escape repair.",
+      "Some damaged proteins or organelles accumulate when recycling is less effective."
+    ],
+    "alt": "Cell with damage marks linked to DNA maintenance, protein quality and energy balance.",
+    "tier": 1,
+    "videoId": "GASaqPv0t0g"
+  },
+  {
+    "id": "bfc-165-telomeres",
+    "lesson": 165,
+    "index": 620,
+    "term": "Telomeres and Cell Division",
+    "question": "What are telomeres?",
+    "definition": "Telomeres are protective DNA-protein structures at chromosome ends. In many dividing human cells, they shorten with repeated divisions. Some cells use telomerase to maintain them. Telomere length is not a simple measure of whole-body aging.",
+    "examples": [
+      "Many normal somatic cells lose some telomeric DNA over repeated divisions.",
+      "Certain stem cells can express telomerase."
+    ],
+    "alt": "Chromosomes with thicker versus shorter end caps.",
+    "tier": 1,
+    "videoId": "N9nWDiepFzc"
+  },
+  {
+    "id": "bfc-165-dna-aging",
+    "lesson": 165,
+    "index": 621,
+    "term": "DNA Damage and Aging",
+    "question": "How can accumulated DNA damage affect aging cells?",
+    "definition": "DNA can be damaged by normal metabolism or external exposures. Repair systems fix many lesions. If damage persists, it can disrupt cell processes, trigger cell-cycle arrest or increase the chance of mutations.",
+    "examples": [
+      "Ultraviolet radiation can damage skin-cell DNA.",
+      "Errors can occur during DNA copying and sometimes evade correction."
+    ],
+    "alt": "Damaged DNA can lead toward successful repair or persistent damage.",
+    "tier": 1,
+    "videoId": "N9nWDiepFzc"
+  },
+  {
+    "id": "bfc-165-proteostasis",
+    "lesson": 165,
+    "index": 622,
+    "term": "Proteostasis",
+    "question": "What is proteostasis?",
+    "definition": "Proteostasis means maintaining a functional balance of proteins in a cell. It includes making proteins, helping them fold correctly, and removing damaged or unnecessary proteins. Its regulation can change with age.",
+    "examples": [
+      "Chaperone proteins help some other proteins fold.",
+      "Protein degradation systems remove some damaged proteins."
+    ],
+    "alt": "Protein chain folds into functional shape or is directed toward cellular recycling.",
+    "tier": 1,
+    "videoId": "N9nWDiepFzc"
+  },
+  {
+    "id": "bfc-166-autophagy",
+    "lesson": 166,
+    "index": 623,
+    "term": "Autophagy",
+    "question": "What is autophagy?",
+    "definition": "Autophagy is a group of cellular processes that deliver material for breakdown and recycling, often through lysosomes. In macroautophagy, a double-membrane structure encloses cargo before fusing with a lysosome.",
+    "examples": [
+      "Cells can recycle parts of their own organelles.",
+      "Autophagy may help clear some aggregates and damaged material."
+    ],
+    "alt": "Damaged cargo is enclosed in an autophagosome and delivered to a lysosome.",
+    "tier": 1,
+    "videoId": "CDfhvlJ8Yh4"
+  },
+  {
+    "id": "bfc-166-lysosome",
+    "lesson": 166,
+    "index": 624,
+    "term": "Lysosome",
+    "question": "What role do lysosomes play in cellular recycling?",
+    "definition": "Lysosomes are membrane-bound organelles containing enzymes that work in an acidic environment. They break down many proteins, lipids and other molecules, releasing smaller reusable components.",
+    "examples": [
+      "Lysosomes can digest material delivered by autophagy.",
+      "Cells can reuse amino acids from degraded proteins."
+    ],
+    "alt": "Enlarged lysosome with acidic lumen, enzyme particles and reusable fragments.",
+    "tier": 1,
+    "videoId": "CDfhvlJ8Yh4"
+  },
+  {
+    "id": "bfc-166-mitophagy",
+    "lesson": 166,
+    "index": 625,
+    "term": "Mitophagy",
+    "question": "What is mitophagy?",
+    "definition": "Mitophagy is selective autophagic removal of mitochondria. It helps maintain mitochondrial quality by delivering selected mitochondria or mitochondrial material to lysosomal breakdown pathways.",
+    "examples": [
+      "A damaged mitochondrion may be tagged for removal.",
+      "Cells may adjust mitochondrial content during changes in development or stress."
+    ],
+    "alt": "Damaged mitochondrial cargo enclosed and then broken down in a lysosome.",
+    "tier": 1,
+    "videoId": "CDfhvlJ8Yh4"
+  },
+  {
+    "id": "bfc-166-autophagy-regulation",
+    "lesson": 166,
+    "index": 626,
+    "term": "Autophagy Regulation",
+    "question": "How do energy and nutrients influence autophagy?",
+    "definition": "Cellular energy and nutrient signals regulate autophagy. AMPK can respond to low cellular energy, while mTORC1 often promotes growth and restrains some autophagy initiation. Effects depend on cell type and context.",
+    "examples": [
+      "Low nutrient availability can activate autophagy pathways in some cells.",
+      "Growth signaling can reduce initiation of some autophagy processes."
+    ],
+    "alt": "Fuel/nutrient signals enter AMPK/mTOR regulatory network and influence cellular recycling.",
+    "tier": 1,
+    "videoId": "CDfhvlJ8Yh4"
+  },
+  {
+    "id": "bfc-167-mitochondrion",
+    "lesson": 167,
+    "index": 627,
+    "term": "Mitochondrial Structure",
+    "question": "What are the main parts of a mitochondrion?",
+    "definition": "A mitochondrion has an outer membrane and a folded inner membrane. The folds are cristae; the space enclosed by the inner membrane is the matrix. Many energy-related reactions occur in these compartments.",
+    "examples": [
+      "Cristae contain proteins involved in oxidative phosphorylation.",
+      "Citric acid cycle reactions occur mainly in the matrix."
+    ],
+    "alt": "Double membrane, internal folds and matrix labeled on enlarged mitochondrion.",
+    "tier": 1,
+    "videoId": "RrS2uROUjK4"
+  },
+  {
+    "id": "bfc-167-mito-atp",
+    "lesson": 167,
+    "index": 628,
+    "term": "Mitochondria and ATP",
+    "question": "How do mitochondria produce much of a cell’s ATP?",
+    "definition": "Electrons from metabolism pass through proteins in the inner membrane. Some complexes move protons across the membrane to create a gradient. Protons flow through ATP synthase, helping drive ATP formation from ADP and phosphate.",
+    "examples": [
+      "Heart muscle uses mitochondrial ATP for contraction.",
+      "Oxidative phosphorylation requires electron acceptors such as oxygen in human mitochondria."
+    ],
+    "alt": "Inner membrane complexes establish proton gradient, which powers ATP synthase.",
+    "tier": 1,
+    "videoId": "RrS2uROUjK4"
+  },
+  {
+    "id": "bfc-167-mito-biogenesis",
+    "lesson": 167,
+    "index": 629,
+    "term": "Mitochondrial Biogenesis",
+    "question": "What is mitochondrial biogenesis?",
+    "definition": "Mitochondrial biogenesis means making and assembling more mitochondrial components, often increasing mitochondrial network capacity. It depends on coordinated gene activity and growth of existing mitochondrial structures.",
+    "examples": [
+      "Endurance exercise can promote mitochondrial adaptations in skeletal muscle.",
+      "Cells changing energy demands may adjust mitochondrial protein production."
+    ],
+    "alt": "One mitochondrion network leads to two illustrated structures, indicating increased capacity.",
+    "tier": 1,
+    "videoId": "RrS2uROUjK4"
+  },
+  {
+    "id": "bfc-167-mito-dysfunction",
+    "lesson": 167,
+    "index": 630,
+    "term": "Mitochondrial Dysfunction",
+    "question": "What does mitochondrial dysfunction mean?",
+    "definition": "Mitochondrial dysfunction refers to problems in one or more normal mitochondrial functions, including ATP production, metabolism or stress signaling. Effects differ between tissues and causes.",
+    "examples": [
+      "A defect in respiratory-chain proteins can reduce ATP output.",
+      "Damaged inner membrane function can disrupt proton gradients."
+    ],
+    "alt": "Functional mitochondrial cross-section produces several ATP icons; impaired example produces fewer.",
+    "tier": 1,
+    "videoId": "RrS2uROUjK4"
+  },
+  {
+    "id": "bfc-168-senescence",
+    "lesson": 168,
+    "index": 631,
+    "term": "Cellular Senescence",
+    "question": "What does a senescent cell do?",
+    "definition": "Cellular senescence is a state of durable cell-cycle arrest in a cell that remains metabolically active. It can occur in response to stress, damage or developmental signals. Some senescent cells influence other cells through secreted molecules.",
+    "examples": [
+      "A damaged dividing cell can stop cycling.",
+      "Certain senescent cells participate in temporary tissue repair."
+    ],
+    "alt": "Normal cell changes into enlarged living arrested cell with stop symbol.",
+    "tier": 1,
+    "videoId": "SUpzyket9ek"
+  },
+  {
+    "id": "bfc-168-sasp",
+    "lesson": 168,
+    "index": 632,
+    "term": "Senescence-associated Secretory Phenotype",
+    "question": "What is the SASP?",
+    "definition": "The SASP is a collection of signaling molecules released by some senescent cells, such as cytokines and other secreted factors. Its composition differs by cell and circumstance. It can support repair or contribute to prolonged inflammation.",
+    "examples": [
+      "A senescent cell may release inflammatory signals.",
+      "Signals from some senescent cells can influence nearby immune cells."
+    ],
+    "alt": "Senescent cell releases signal particles toward neighboring cells.",
+    "tier": 1,
+    "videoId": "SUpzyket9ek"
+  },
+  {
+    "id": "bfc-168-senescence-vs-apoptosis",
+    "lesson": 168,
+    "index": 633,
+    "term": "Senescence vs Apoptosis",
+    "question": "How is senescence different from apoptosis?",
+    "definition": "A senescent cell remains alive but typically stops dividing. Apoptosis is a regulated process that dismantles and removes a cell. Both can limit the growth of damaged cells, but their outcomes differ.",
+    "examples": [
+      "A stressed fibroblast may enter senescence.",
+      "A severely damaged cell may undergo apoptosis."
+    ],
+    "alt": "Intact arrested cell contrasted with cell dismantled into membrane-bound fragments.",
+    "tier": 1,
+    "videoId": "SUpzyket9ek"
+  },
+  {
+    "id": "bfc-169-healthy-vs-cancer",
+    "lesson": 169,
+    "index": 634,
+    "term": "Healthy Cells vs Cancer Cells",
+    "question": "How can cancer cells differ from healthy cells?",
+    "definition": "Cancer cells acquire changes that allow abnormal growth and survival, sometimes ignoring signals that normally limit cell division or promote cell death. They vary widely and may also invade tissues.",
+    "examples": [
+      "Healthy cells often stop cycling when growth signals are absent.",
+      "Some cancer cells grow despite signals that normally restrict division."
+    ],
+    "alt": "Orderly sparse cells contrasted with a crowded dysregulated cell population.",
+    "tier": 1,
+    "videoId": "BmFEoCFDi-w"
+  },
+  {
+    "id": "bfc-169-tumor",
+    "lesson": 169,
+    "index": 635,
+    "term": "Tumor",
+    "question": "Does a tumor always mean cancer?",
+    "definition": "A tumor is an abnormal mass of tissue formed by excessive cell growth. Benign tumors are not cancerous and generally do not invade nearby tissue in the same way malignant tumors do. Some cancers, such as leukemia, do not form a solid tumor.",
+    "examples": [
+      "A benign lipoma is a noncancerous mass.",
+      "Some carcinomas form solid malignant tumors."
+    ],
+    "alt": "Small abnormal cell cluster surrounded by more orderly normal tissue.",
+    "tier": 1,
+    "videoId": "BmFEoCFDi-w"
+  },
+  {
+    "id": "bfc-169-metastasis",
+    "lesson": 169,
+    "index": 636,
+    "term": "Metastasis",
+    "question": "What does metastasis mean?",
+    "definition": "Metastasis is the spread of malignant cells from an original cancer to distant sites. Cells may enter blood or lymph, survive transport and establish growth elsewhere. Not every cancer cell can complete these steps.",
+    "examples": [
+      "Breast cancer cells may spread to bone.",
+      "Some colorectal cancer cells can spread to the liver."
+    ],
+    "alt": "Primary abnormal cells move into a vessel and toward a new tissue site.",
+    "tier": 1,
+    "videoId": "BmFEoCFDi-w"
+  },
+  {
+    "id": "bfc-169-cancer-gene-control",
+    "lesson": 169,
+    "index": 637,
+    "term": "Cancer and Growth Control",
+    "question": "Why can genetic changes contribute to cancer?",
+    "definition": "Cancer can develop when changes affect genes that regulate growth, cell death and genome maintenance. Growth-promoting genes may become overactive, while growth-suppressing or repair genes may lose function. Multiple changes usually contribute.",
+    "examples": [
+      "An oncogene can promote excessive growth signaling.",
+      "Loss of a tumor suppressor can reduce a growth-control brake."
+    ],
+    "alt": "DNA branches into increased growth signaling and reduced growth suppression.",
+    "tier": 1,
+    "videoId": "BmFEoCFDi-w"
+  },
+  {
+    "id": "bfc-170-alzheimers",
+    "lesson": 170,
+    "index": 638,
+    "term": "Alzheimer’s Disease",
+    "question": "What is Alzheimer’s disease?",
+    "definition": "Alzheimer’s disease is a progressive disorder involving changes in the brain that can impair memory, thinking and everyday function. It is not a normal part of aging. Symptoms and progression differ among individuals.",
+    "examples": [
+      "A person may have increasing difficulty with recent memories.",
+      "Disease progression may affect ability to manage everyday tasks."
+    ],
+    "alt": "Typical brain silhouette compared with a smaller disease-change schematic.",
+    "tier": 1,
+    "videoId": "hEw1Yq_4PaA"
+  },
+  {
+    "id": "bfc-170-amyloid-beta",
+    "lesson": 170,
+    "index": 639,
+    "term": "Amyloid-beta Plaques",
+    "question": "What are amyloid-beta plaques?",
+    "definition": "Amyloid-beta is a protein fragment that can accumulate outside neurons into plaques in Alzheimer’s disease. Plaques are one feature of the disease; other changes also matter. Plaque presence alone does not capture the full disease mechanism.",
+    "examples": [
+      "Amyloid deposits may be observed between brain cells.",
+      "Researchers study relationships between amyloid and other Alzheimer’s-related changes."
+    ],
+    "alt": "Orange plaque particles accumulate outside two illustrated neurons.",
+    "tier": 1,
+    "videoId": "hEw1Yq_4PaA"
+  },
+  {
+    "id": "bfc-170-tau",
+    "lesson": 170,
+    "index": 640,
+    "term": "Tau and Neurofibrillary Tangles",
+    "question": "What happens to tau in Alzheimer’s disease?",
+    "definition": "Tau normally helps stabilize microtubules inside neurons. In Alzheimer’s disease, abnormal tau changes and aggregation can disrupt normal function and form neurofibrillary tangles.",
+    "examples": [
+      "Normal tau associates with microtubules.",
+      "Abnormal tau aggregates can accumulate inside neurons."
+    ],
+    "alt": "Stable microtubule tracks compare with an abnormal tangled tau pattern.",
+    "tier": 1,
+    "videoId": "hEw1Yq_4PaA"
+  },
+  {
+    "id": "bfc-170-alzheimers-vs-aging",
+    "lesson": 170,
+    "index": 641,
+    "term": "Alzheimer’s vs Ordinary Aging",
+    "question": "How does Alzheimer’s differ from ordinary aging?",
+    "definition": "Some slowing of recall can occur with age, but Alzheimer’s causes progressive changes that may significantly interfere with daily functioning. A diagnosis requires qualified clinical assessment, not a single symptom or diagram.",
+    "examples": [
+      "Occasionally forgetting a name and remembering later can occur in ordinary aging.",
+      "Persistent worsening of memory with difficulty performing familiar tasks can occur in dementia."
+    ],
+    "alt": "Brain panels compare occasional slower recall with progressive functional loss.",
+    "tier": 1,
+    "videoId": "hEw1Yq_4PaA"
+  },
+  {
+    "id": "bfc-171-clinical-trial",
+    "lesson": 171,
+    "index": 642,
+    "term": "Clinical Trials",
+    "question": "What is a clinical trial?",
+    "definition": "A clinical trial is a research study in people that follows a protocol to evaluate an intervention or strategy and measure specified outcomes. Trials include safety monitoring and informed consent; designs vary.",
+    "examples": [
+      "Researchers may test a new medicine against an appropriate comparator.",
+      "A trial may compare two rehabilitation approaches."
+    ],
+    "alt": "Participants assigned to two study groups, then outcomes are compared.",
+    "tier": 1,
+    "videoId": "0qv5SlNiZ1M"
+  },
+  {
+    "id": "bfc-171-trial-phases",
+    "lesson": 171,
+    "index": 643,
+    "term": "Clinical Trial Phases",
+    "question": "What do clinical trial phases mean?",
+    "definition": "For many drugs, phase 1 primarily explores safety, phase 2 examines early effectiveness and safety, phase 3 confirms benefits and risks in larger studies, and phase 4 may study use after approval. Not all interventions follow these phases.",
+    "examples": [
+      "An early phase may measure tolerability.",
+      "A later trial may compare clinical outcomes across larger groups."
+    ],
+    "alt": "Four phase blocks labeled safety, early benefit, confirmation and postmarket.",
+    "tier": 1,
+    "videoId": "0qv5SlNiZ1M"
+  },
+  {
+    "id": "bfc-171-randomization",
+    "lesson": 171,
+    "index": 644,
+    "term": "Randomization",
+    "question": "Why do some clinical trials randomly assign participants?",
+    "definition": "Randomization assigns eligible participants to groups by chance. It helps reduce systematic differences between groups and supports fair comparisons, although chance imbalances can still happen.",
+    "examples": [
+      "A computer may randomly assign participants to two groups.",
+      "Researchers compare outcomes using the planned allocation."
+    ],
+    "alt": "Participants pass through chance allocation with dice symbol, then branch to two groups.",
+    "tier": 1,
+    "videoId": "0qv5SlNiZ1M"
+  },
+  {
+    "id": "bfc-171-control-blinding",
+    "lesson": 171,
+    "index": 645,
+    "term": "Controls and Blinding",
+    "question": "Why do trials use comparison groups and blinding?",
+    "definition": "A comparison group provides a reference, such as standard care or an appropriate placebo. Blinding hides group assignment from certain people to reduce expectation and measurement biases, when feasible and ethical.",
+    "examples": [
+      "Outcome assessors may not know which intervention participants received.",
+      "A standard treatment can serve as an active comparator."
+    ],
+    "alt": "Comparator and outcome box, and participant with concealed group assignment.",
+    "tier": 1,
+    "videoId": "0qv5SlNiZ1M"
+  },
+  {
+    "id": "bfc-171-animal-vs-human",
+    "lesson": 171,
+    "index": 646,
+    "term": "Animal vs Human Evidence",
+    "question": "Why do animal results not prove a treatment works in humans?",
+    "definition": "Animal experiments can help investigate mechanisms and generate hypotheses. Differences between species, conditions and measured outcomes mean human benefits and risks require appropriate human research.",
+    "examples": [
+      "An intervention extending mouse lifespan may not extend human lifespan.",
+      "An intervention improving a laboratory marker may not improve human clinical outcomes."
+    ],
+    "alt": "Mouse study connected by a question mark to a human study.",
+    "tier": 1,
+    "videoId": "0qv5SlNiZ1M"
   }
 ];
