@@ -2797,5 +2797,815 @@ export const COURSE_CARDS = [
     "alt": "A sequential pathway with final product returning a blunt-ended inhibitory arrow to an earlier enzyme.",
     "tier": 1,
     "videoId": "6EDBlowVST0"
+  },
+  {
+    "id": "bfc-028-cell-theory",
+    "lesson": 28,
+    "index": 111,
+    "term": "Cell Theory",
+    "question": "What are the three main ideas of cell theory?",
+    "definition": "All living things consist of one or more cells. Cells are the basic units of life. New cells arise from existing cells.",
+    "examples": [
+      "Yeast consists of individual cells.",
+      "A skin wound heals as existing cells produce new cells."
+    ],
+    "alt": "Single cell, tissue and sequential cell division show the three ideas.",
+    "tier": 1,
+    "videoId": "8IlzKriK08k"
+  },
+  {
+    "id": "bfc-028-cell-size",
+    "lesson": 28,
+    "index": 112,
+    "term": "Cell Size",
+    "question": "Why are most cells very small?",
+    "definition": "Small cells have more membrane surface relative to their internal volume. This makes moving nutrients and wastes across the cell boundary easier.",
+    "examples": [
+      "A bacterium can exchange materials across its small surface quickly.",
+      "A flattened red blood cell has a large surface relative to its volume."
+    ],
+    "alt": "Several small cubes compared with one large cube; surface area to volume ratios.",
+    "tier": 1,
+    "videoId": "8IlzKriK08k"
+  },
+  {
+    "id": "bfc-028-unicellular-multicellular",
+    "lesson": 28,
+    "index": 113,
+    "term": "Unicellular vs Multicellular",
+    "question": "How do single-celled and multicellular organisms differ?",
+    "definition": "A unicellular organism performs its life functions in one cell. In multicellular organisms, many cooperating cells may perform specialized jobs.",
+    "examples": [
+      "Amoebae live as individual cells.",
+      "A human uses specialized muscle, nerve and blood cells."
+    ],
+    "alt": "One amoeba versus different cooperating cells in a body.",
+    "tier": 1,
+    "videoId": "8IlzKriK08k"
+  },
+  {
+    "id": "bfc-028-specialized-cell",
+    "lesson": 28,
+    "index": 114,
+    "term": "Specialized Cells",
+    "question": "What does cell specialization mean?",
+    "definition": "Cell specialization means cells develop features suited to a particular job. In a multicellular organism, different cell types cooperate.",
+    "examples": [
+      "Neurons transmit signals using long extensions.",
+      "Muscle cells contain proteins that help them contract."
+    ],
+    "alt": "Long branched neuron alongside elongated striated muscle cells.",
+    "tier": 1,
+    "videoId": "8IlzKriK08k"
+  },
+  {
+    "id": "bfc-029-prokaryote",
+    "lesson": 29,
+    "index": 115,
+    "term": "Prokaryotic Cell",
+    "question": "What is a prokaryotic cell?",
+    "definition": "A prokaryotic cell has no membrane-enclosed nucleus. Its DNA lies in a region called the nucleoid, and it has ribosomes and a plasma membrane.",
+    "examples": [
+      "Escherichia coli is a bacterium.",
+      "Methanogenic archaea are also prokaryotes."
+    ],
+    "alt": "Bacterium cutaway with nucleoid DNA, ribosomes and membrane.",
+    "tier": 1,
+    "videoId": "Pxujitlv8wc"
+  },
+  {
+    "id": "bfc-029-eukaryote",
+    "lesson": 29,
+    "index": 116,
+    "term": "Eukaryotic Cell",
+    "question": "What makes a cell eukaryotic?",
+    "definition": "A eukaryotic cell normally has DNA inside a membrane-enclosed nucleus, as well as specialized membrane-bound organelles.",
+    "examples": [
+      "Plant leaf cells are eukaryotic.",
+      "Yeast cells are eukaryotic even though they are unicellular."
+    ],
+    "alt": "Cell cutaway showing nucleus and separate internal organelles.",
+    "tier": 1,
+    "videoId": "Pxujitlv8wc"
+  },
+  {
+    "id": "bfc-029-prokaryote-eukaryote",
+    "lesson": 29,
+    "index": 117,
+    "term": "Prokaryote vs Eukaryote",
+    "question": "What is the key difference between prokaryotes and eukaryotes?",
+    "definition": "Both have DNA, ribosomes, cytoplasm and a plasma membrane. Eukaryotic cells contain a nucleus and typical membrane-bound organelles; prokaryotic cells lack them.",
+    "examples": [
+      "Bacteria have a nucleoid rather than a nucleus.",
+      "An animal cell contains a nucleus and mitochondria."
+    ],
+    "alt": "Side-by-side cutaways with bacterial nucleoid and enclosed animal-cell nucleus.",
+    "tier": 1,
+    "videoId": "Pxujitlv8wc"
+  },
+  {
+    "id": "bfc-029-dna-location",
+    "lesson": 29,
+    "index": 118,
+    "term": "DNA Location",
+    "question": "Where is DNA found in different cells?",
+    "definition": "In prokaryotes, most DNA is concentrated in a nucleoid without its own membrane. In eukaryotes, most DNA is enclosed in a nucleus; mitochondria and chloroplasts also have some DNA.",
+    "examples": [
+      "A bacterium contains a main chromosome in its nucleoid.",
+      "A plant cell has nuclear DNA and chloroplast DNA."
+    ],
+    "alt": "DNA inside a bacterium and DNA within nucleus, mitochondrion and chloroplast in a plant cell.",
+    "tier": 1,
+    "videoId": "Pxujitlv8wc"
+  },
+  {
+    "id": "bfc-030-nucleus",
+    "lesson": 30,
+    "index": 119,
+    "term": "Nucleus",
+    "question": "What does the nucleus do?",
+    "definition": "The nucleus stores most of a eukaryotic cell's DNA. DNA contains instructions that the cell uses to make RNA and ultimately many proteins.",
+    "examples": [
+      "A skin cell uses its nuclear DNA to regulate protein production.",
+      "An onion cell has a visible nucleus under a microscope."
+    ],
+    "alt": "Nucleus cutaway with DNA, nuclear membrane, pores and RNA exit.",
+    "tier": 1,
+    "videoId": "6mgkoqcm6Sg"
+  },
+  {
+    "id": "bfc-030-nucleolus",
+    "lesson": 30,
+    "index": 120,
+    "term": "Nucleolus",
+    "question": "What is the function of the nucleolus?",
+    "definition": "The nucleolus is a region inside the nucleus where ribosomal RNA is produced and ribosome subunits begin to assemble.",
+    "examples": [
+      "A rapidly growing cell may have a prominent nucleolus.",
+      "A cell making many proteins needs ribosomes assembled from subunits."
+    ],
+    "alt": "Nuclear cutaway with dark nucleolus and small emerging ribosome subunits.",
+    "tier": 1,
+    "videoId": "6mgkoqcm6Sg"
+  },
+  {
+    "id": "bfc-030-ribosome",
+    "lesson": 30,
+    "index": 121,
+    "term": "Ribosomes",
+    "question": "What do ribosomes do?",
+    "definition": "Ribosomes read messenger RNA (mRNA) instructions and join amino acids into a protein chain. They occur in both prokaryotic and eukaryotic cells.",
+    "examples": [
+      "Free ribosomes make many proteins used inside cells.",
+      "Ribosomes on rough endoplasmic reticulum make many secreted or membrane proteins."
+    ],
+    "alt": "Ribosome on mRNA strand with growing chain of colored amino acids.",
+    "tier": 1,
+    "videoId": "6mgkoqcm6Sg"
+  },
+  {
+    "id": "bfc-030-rough-er",
+    "lesson": 30,
+    "index": 122,
+    "term": "Rough Endoplasmic Reticulum",
+    "question": "Why is rough ER important?",
+    "definition": "Rough ER is a membrane network with attached ribosomes. It helps make, fold and process many proteins that will be secreted or become part of membranes.",
+    "examples": [
+      "Pancreas cells make digestive enzymes using rough ER.",
+      "Antibody-producing immune cells have abundant rough ER."
+    ],
+    "alt": "Stack of folded membrane channels with ribosomes, a protein chain and budding vesicle.",
+    "tier": 1,
+    "videoId": "6mgkoqcm6Sg"
+  },
+  {
+    "id": "bfc-030-smooth-er",
+    "lesson": 30,
+    "index": 123,
+    "term": "Smooth Endoplasmic Reticulum",
+    "question": "What does smooth ER do?",
+    "definition": "Smooth ER is a membrane network lacking surface ribosomes. It makes many lipids; depending on the cell type, it also helps detoxify substances and store calcium.",
+    "examples": [
+      "Liver cells use smooth ER in detoxification.",
+      "Muscle cells use specialized smooth ER to store calcium."
+    ],
+    "alt": "Smooth branching ER tubes with lipid droplets and calcium symbols.",
+    "tier": 1,
+    "videoId": "6mgkoqcm6Sg"
+  },
+  {
+    "id": "bfc-030-golgi",
+    "lesson": 30,
+    "index": 124,
+    "term": "Golgi Apparatus",
+    "question": "What happens inside the Golgi apparatus?",
+    "definition": "The Golgi modifies, sorts and packages proteins and lipids arriving from the ER into vesicles that go to different destinations.",
+    "examples": [
+      "Some secreted proteins are modified in the Golgi.",
+      "Lysosomal enzymes are sorted into vesicles."
+    ],
+    "alt": "Curved Golgi stacks with incoming and outgoing labeled vesicles.",
+    "tier": 1,
+    "videoId": "6mgkoqcm6Sg"
+  },
+  {
+    "id": "bfc-030-lysosome",
+    "lesson": 30,
+    "index": 125,
+    "term": "Lysosome",
+    "question": "What is a lysosome?",
+    "definition": "A lysosome is an acidic, membrane-bound compartment containing enzymes that break down materials. It helps recycle old or unwanted cellular components.",
+    "examples": [
+      "A cell can recycle parts of a damaged organelle.",
+      "An immune cell can break down engulfed material."
+    ],
+    "alt": "Lysosome enzyme dots digest an old cell component into reusable molecules.",
+    "tier": 1,
+    "videoId": "6mgkoqcm6Sg"
+  },
+  {
+    "id": "bfc-030-mitochondrion",
+    "lesson": 30,
+    "index": 126,
+    "term": "Mitochondrion",
+    "question": "What do mitochondria do?",
+    "definition": "Mitochondria carry out many stages of aerobic cellular respiration, generating much of the ATP used by most eukaryotic cells. They have an outer membrane and a folded inner membrane.",
+    "examples": [
+      "Heart muscle cells contain many mitochondria to support contraction.",
+      "Active skeletal muscle cells can increase their mitochondrial capacity."
+    ],
+    "alt": "Mitochondrial cutaway showing outer membrane, folded inner membrane, matrix and ATP output.",
+    "tier": 1,
+    "videoId": "6mgkoqcm6Sg"
+  },
+  {
+    "id": "bfc-030-chloroplast",
+    "lesson": 30,
+    "index": 127,
+    "term": "Chloroplast",
+    "question": "What do chloroplasts do?",
+    "definition": "Chloroplasts carry out photosynthesis, using light energy to help convert carbon dioxide and water into carbohydrates. Chlorophyll in thylakoid membranes absorbs light.",
+    "examples": [
+      "Leaf cells of a sunflower often contain many chloroplasts.",
+      "Green algae use chloroplasts for photosynthesis."
+    ],
+    "alt": "Chloroplast cutaway with thylakoid stacks, stroma, sunlight and sugar.",
+    "tier": 1,
+    "videoId": "6mgkoqcm6Sg"
+  },
+  {
+    "id": "bfc-030-vacuole",
+    "lesson": 30,
+    "index": 128,
+    "term": "Vacuole",
+    "question": "What does a vacuole do?",
+    "definition": "A vacuole stores water and other materials. In most mature plant cells, the central vacuole also helps maintain outward pressure that keeps the cell firm.",
+    "examples": [
+      "Well-watered leaves remain firm because vacuoles help maintain pressure.",
+      "Some unicellular organisms use vacuoles to collect excess water."
+    ],
+    "alt": "Plant cell with large water-rich vacuole pressing gently toward its wall.",
+    "tier": 1,
+    "videoId": "6mgkoqcm6Sg"
+  },
+  {
+    "id": "bfc-030-vesicle",
+    "lesson": 30,
+    "index": 129,
+    "term": "Vesicles",
+    "question": "How do vesicles transport materials?",
+    "definition": "Vesicles are small membrane-bound sacs that transport or store materials inside cells. They can bud from one membrane and merge with another.",
+    "examples": [
+      "A Golgi vesicle carries a protein toward the plasma membrane.",
+      "A secretory vesicle can release contents outside a cell."
+    ],
+    "alt": "Membrane budding produces a transport vesicle that fuses with another membrane.",
+    "tier": 1,
+    "videoId": "6mgkoqcm6Sg"
+  },
+  {
+    "id": "bfc-030-cytoskeleton",
+    "lesson": 30,
+    "index": 130,
+    "term": "Cytoskeleton",
+    "question": "What does the cytoskeleton do?",
+    "definition": "The cytoskeleton is a network of protein filaments that helps keep cell shape, move cell components and organize internal structures.",
+    "examples": [
+      "Motor proteins carry vesicles along microtubules.",
+      "Actin filaments help cells change shape."
+    ],
+    "alt": "Cell interior showing crossing protein filaments, vesicle transport and edge fibers.",
+    "tier": 1,
+    "videoId": "6mgkoqcm6Sg"
+  },
+  {
+    "id": "bfc-030-plasma-membrane",
+    "lesson": 30,
+    "index": 131,
+    "term": "Plasma Membrane",
+    "question": "Why is the plasma membrane essential?",
+    "definition": "The plasma membrane is the selective boundary that separates the cell from its surroundings. Its lipid bilayer and proteins help control movement of substances and communication.",
+    "examples": [
+      "Oxygen can cross the membrane directly.",
+      "A transport protein moves glucose through the membrane."
+    ],
+    "alt": "Two rows of phospholipid heads and tails with embedded membrane proteins.",
+    "tier": 1,
+    "videoId": "6mgkoqcm6Sg"
+  },
+  {
+    "id": "bfc-031-plant-animal",
+    "lesson": 31,
+    "index": 132,
+    "term": "Plant vs Animal Cells",
+    "question": "How do plant cells differ from typical animal cells?",
+    "definition": "Both have nuclei, mitochondria and many shared organelles. Plant cells typically have a cell wall and a large central vacuole; photosynthetic plant cells also contain chloroplasts.",
+    "examples": [
+      "A green leaf cell contains chloroplasts.",
+      "A muscle cell contains mitochondria but no cell wall or chloroplasts."
+    ],
+    "alt": "Plant and animal cutaways with shared nucleus and mitochondria, plant wall, chloroplast and vacuole.",
+    "tier": 1,
+    "videoId": "kpk5wswBPPw"
+  },
+  {
+    "id": "bfc-031-cell-wall",
+    "lesson": 31,
+    "index": 133,
+    "term": "Cell Wall",
+    "question": "What is a cell wall?",
+    "definition": "A cell wall is a sturdy layer outside the plasma membrane that supports and protects certain cells. Plant walls mainly contain cellulose; bacterial walls typically contain different substances.",
+    "examples": [
+      "A plant stem stays rigid partly due to its cell walls.",
+      "Many bacterial cells are supported by a peptidoglycan wall."
+    ],
+    "alt": "Cross section with plant-cell wall outside the thinner plasma membrane.",
+    "tier": 1,
+    "videoId": "kpk5wswBPPw"
+  },
+  {
+    "id": "bfc-032-cytoplasm-cytosol",
+    "lesson": 32,
+    "index": 134,
+    "term": "Cytoplasm vs Cytosol",
+    "question": "How are the cytoplasm and cytosol different?",
+    "definition": "Cytoplasm is the material inside a cell but outside the eukaryotic nucleus, including organelles. Cytosol is the fluid portion that surrounds the organelles.",
+    "examples": [
+      "Sugar breakdown begins in the cytosol.",
+      "Mitochondria are part of the cytoplasm but not cytosol."
+    ],
+    "alt": "Cell cutaway with fluid region, organelles and nucleus excluded from cytoplasm.",
+    "tier": 1,
+    "videoId": "URUJD5NEXC8"
+  },
+  {
+    "id": "bfc-032-compartmentalization",
+    "lesson": 32,
+    "index": 135,
+    "term": "Cell Compartmentalization",
+    "question": "Why do eukaryotic cells have compartments?",
+    "definition": "Membranes divide the cell into spaces with distinct conditions and tasks. This allows different reactions to operate efficiently without interfering with each other.",
+    "examples": [
+      "Lysosomes maintain acidic conditions for breakdown.",
+      "Mitochondria maintain a proton gradient for ATP production."
+    ],
+    "alt": "Cell with acidic lysosome and mitochondrion showing distinct internal conditions.",
+    "tier": 1,
+    "videoId": "URUJD5NEXC8"
+  },
+  {
+    "id": "bfc-033-peroxisome",
+    "lesson": 33,
+    "index": 136,
+    "term": "Peroxisome",
+    "question": "What is the main function of peroxisomes?",
+    "definition": "Peroxisomes are membrane-bound compartments with enzymes that help break down certain fatty acids and process reactive molecules, including hydrogen peroxide.",
+    "examples": [
+      "Liver cells use peroxisomes in lipid metabolism.",
+      "Plant cells use specialized peroxisomes during some metabolic processes."
+    ],
+    "alt": "Peroxisome cutaway with fatty acid input, smaller molecules and reactive oxygen handling.",
+    "tier": 1,
+    "videoId": "mHNgKFrjmtM"
+  },
+  {
+    "id": "bfc-033-catalase",
+    "lesson": 33,
+    "index": 137,
+    "term": "Catalase",
+    "question": "How does catalase protect the cell?",
+    "definition": "Catalase is an enzyme found in peroxisomes and other contexts. It converts potentially harmful hydrogen peroxide (H₂O₂) into water and oxygen.",
+    "examples": [
+      "Catalase helps liver cells manage hydrogen peroxide.",
+      "Potato cells also contain catalase, which can release oxygen from peroxide."
+    ],
+    "alt": "Enzyme transforms two H₂O₂ molecules into two H₂O plus O₂ with balanced molecule shapes.",
+    "tier": 1,
+    "videoId": "mHNgKFrjmtM"
+  },
+  {
+    "id": "bfc-034-metabolism-reactions",
+    "lesson": 34,
+    "index": 138,
+    "term": "Metabolism",
+    "question": "What is metabolism?",
+    "definition": "Metabolism is the complete set of chemical reactions inside a living cell or organism. It includes reactions that build molecules and reactions that break them down.",
+    "examples": [
+      "Cells break down sugars to release useful energy.",
+      "Cells build proteins from amino acids."
+    ],
+    "alt": "Cell with glucose breakdown on one side and amino acid assembly on the other.",
+    "tier": 1,
+    "videoId": "54aIAuPfQ1k"
+  },
+  {
+    "id": "bfc-034-anabolism",
+    "lesson": 34,
+    "index": 139,
+    "term": "Anabolism",
+    "question": "How does anabolism build cellular material?",
+    "definition": "Anabolism combines smaller molecules into larger ones and generally uses energy. These reactions enable growth, repair and storage.",
+    "examples": [
+      "Cells join amino acids to make proteins.",
+      "Plants join sugar units to store starch."
+    ],
+    "alt": "Separate amino acid units join into a longer protein chain with energy input.",
+    "tier": 1,
+    "videoId": "54aIAuPfQ1k"
+  },
+  {
+    "id": "bfc-034-catabolism",
+    "lesson": 34,
+    "index": 140,
+    "term": "Catabolism",
+    "question": "How does catabolism help supply energy?",
+    "definition": "Catabolism breaks large or energy-rich molecules into smaller products. Some of the released energy is captured in ATP or electron carriers.",
+    "examples": [
+      "Glucose breakdown supports cellular ATP production.",
+      "Stored fatty acids can be broken down for energy."
+    ],
+    "alt": "Large energy-rich molecule becomes smaller pieces with ATP and carrier symbols.",
+    "tier": 1,
+    "videoId": "54aIAuPfQ1k"
+  },
+  {
+    "id": "bfc-034-energy-coupling",
+    "lesson": 34,
+    "index": 141,
+    "term": "Energy Coupling",
+    "question": "How can cells link reactions that release energy with reactions that require it?",
+    "definition": "Cells often use energy released by one reaction to drive another. For example, breaking down ATP can help drive a reaction that would otherwise need additional energy.",
+    "examples": [
+      "ATP breakdown drives many active transport pumps.",
+      "ATP helps power biosynthetic reactions."
+    ],
+    "alt": "Energy release from ATP links to a molecular assembly process.",
+    "tier": 1,
+    "videoId": "54aIAuPfQ1k"
+  },
+  {
+    "id": "bfc-035-atp",
+    "lesson": 35,
+    "index": 142,
+    "term": "ATP",
+    "question": "Why do cells use ATP?",
+    "definition": "Adenosine triphosphate, or ATP, is a short-term energy-transfer molecule. Its hydrolysis can drive processes such as synthesis, movement and active transport.",
+    "examples": [
+      "Muscle proteins use ATP during contraction.",
+      "Membrane pumps use ATP to move ions."
+    ],
+    "alt": "ATP molecule drawn as adenine, ribose and three phosphates with energy-demand symbols.",
+    "tier": 1,
+    "videoId": "23ZzI6WZS28"
+  },
+  {
+    "id": "bfc-035-atp-adp",
+    "lesson": 35,
+    "index": 143,
+    "term": "ATP and ADP",
+    "question": "What happens when ATP becomes ADP?",
+    "definition": "ATP hydrolysis removes the terminal phosphate group using water, forming ADP and inorganic phosphate. The reaction releases free energy that can be coupled to cellular work.",
+    "examples": [
+      "Muscle contraction can be driven by ATP hydrolysis.",
+      "A sodium-potassium pump couples ATP hydrolysis to ion transport."
+    ],
+    "alt": "ATP and water transform into ADP plus phosphate, with useful energy indicated.",
+    "tier": 1,
+    "videoId": "23ZzI6WZS28"
+  },
+  {
+    "id": "bfc-035-atp-cycle",
+    "lesson": 35,
+    "index": 144,
+    "term": "ATP Cycle",
+    "question": "How is ATP restored after use?",
+    "definition": "Cells continually regenerate ATP by adding a phosphate group to ADP, using an energy source such as food or light. ATP hydrolysis then supports cellular work.",
+    "examples": [
+      "Respiration regenerates ATP from nutrients.",
+      "Photosynthetic cells use light energy to produce ATP in chloroplasts."
+    ],
+    "alt": "Two arcs between ATP and ADP plus phosphate: energy input for formation, work output for hydrolysis.",
+    "tier": 1,
+    "videoId": "23ZzI6WZS28"
+  },
+  {
+    "id": "bfc-035-atp-not-storage",
+    "lesson": 35,
+    "index": 145,
+    "term": "Short-Term Energy Transfer",
+    "question": "Why isn't ATP the cell's main long-term energy store?",
+    "definition": "ATP is continuously made and used to transfer energy over short times. Molecules such as carbohydrates and fats are better suited for storing larger amounts of energy.",
+    "examples": [
+      "Glycogen stores glucose units for later use.",
+      "Triglycerides store energy-rich fatty acids."
+    ],
+    "alt": "Storage granule and fat droplet feed an ATP cycle driving immediate cellular work.",
+    "tier": 1,
+    "videoId": "23ZzI6WZS28"
+  },
+  {
+    "id": "bfc-036-autotroph",
+    "lesson": 36,
+    "index": 146,
+    "term": "Autotroph",
+    "question": "What is an autotroph?",
+    "definition": "An autotroph makes its organic substances using carbon dioxide or other inorganic carbon and an energy source. Photoautotrophs use light and chemoautotrophs use chemical energy.",
+    "examples": [
+      "A sunflower obtains carbon from carbon dioxide.",
+      "Some bacteria use chemical energy from inorganic substances."
+    ],
+    "alt": "Plant receiving light and carbon dioxide, alongside chemical-energy-using bacterium.",
+    "tier": 1,
+    "videoId": "f8G7IulYxiA"
+  },
+  {
+    "id": "bfc-036-heterotroph",
+    "lesson": 36,
+    "index": 147,
+    "term": "Heterotroph",
+    "question": "What is a heterotroph?",
+    "definition": "A heterotroph obtains carbon for building organic substances from existing organic matter rather than making it from inorganic carbon alone.",
+    "examples": [
+      "A person obtains organic carbon from food.",
+      "A fungus absorbs organic carbon from decaying material."
+    ],
+    "alt": "Animal eating food and fungus growing on wood, with organic carbon arrows.",
+    "tier": 1,
+    "videoId": "f8G7IulYxiA"
+  },
+  {
+    "id": "bfc-036-autotroph-heterotroph",
+    "lesson": 36,
+    "index": 148,
+    "term": "Autotroph vs Heterotroph",
+    "question": "What is the major difference between autotrophs and heterotrophs?",
+    "definition": "Autotrophs build organic compounds from inorganic carbon, whereas heterotrophs obtain organic carbon from other organisms or their products. Both need energy.",
+    "examples": [
+      "A leaf fixes carbon dioxide using photosynthesis.",
+      "A rabbit gains carbon by eating plants."
+    ],
+    "alt": "Side-by-side plant with CO₂ input and rabbit with food input; both make organic molecules.",
+    "tier": 1,
+    "videoId": "f8G7IulYxiA"
+  },
+  {
+    "id": "bfc-037-respiration",
+    "lesson": 37,
+    "index": 149,
+    "term": "Cellular Respiration",
+    "question": "What does aerobic cellular respiration accomplish?",
+    "definition": "Aerobic cellular respiration extracts energy from fuel molecules, using oxygen as the final electron acceptor, to produce ATP. Carbon dioxide and water are major end products when glucose is completely oxidized.",
+    "examples": [
+      "Muscle cells use aerobic respiration while walking.",
+      "Leaf cells also perform aerobic respiration."
+    ],
+    "alt": "Glucose and oxygen feed a mitochondrion; ATP, carbon dioxide and water emerge.",
+    "tier": 1,
+    "videoId": "eJ9Zjc-jdys"
+  },
+  {
+    "id": "bfc-037-glycolysis",
+    "lesson": 37,
+    "index": 150,
+    "term": "Glycolysis",
+    "question": "What happens during glycolysis?",
+    "definition": "Glycolysis occurs in the cytosol. It converts one six-carbon glucose molecule into two three-carbon pyruvate molecules, producing a net two ATP and two NADH.",
+    "examples": [
+      "Glycolysis starts glucose breakdown in muscle cells.",
+      "Bacteria can perform glycolysis without mitochondria."
+    ],
+    "alt": "Six linked carbon units split into two groups of three, with net 2 ATP and 2 NADH noted.",
+    "tier": 1,
+    "videoId": "eJ9Zjc-jdys"
+  },
+  {
+    "id": "bfc-037-pyruvate-oxidation",
+    "lesson": 37,
+    "index": 151,
+    "term": "Pyruvate Oxidation",
+    "question": "How does pyruvate enter the citric acid cycle?",
+    "definition": "In aerobic eukaryotic respiration, pyruvate enters the mitochondrial matrix, loses carbon dioxide and is converted into acetyl-CoA. NADH is also produced.",
+    "examples": [
+      "A pyruvate molecule contributes a two-carbon acetyl group.",
+      "NADH carries electrons from this reaction toward the electron transport chain."
+    ],
+    "alt": "Three-carbon pyruvate becomes two-carbon acetyl-CoA, with CO₂ and NADH leaving.",
+    "tier": 1,
+    "videoId": "eJ9Zjc-jdys"
+  },
+  {
+    "id": "bfc-037-krebs-cycle",
+    "lesson": 37,
+    "index": 152,
+    "term": "Citric Acid Cycle",
+    "question": "What happens in the citric acid cycle?",
+    "definition": "In the mitochondrial matrix, acetyl-CoA enters a series of reactions. Its carbon is eventually released as CO₂; the reactions produce NADH, FADH₂ and a small amount of ATP or GTP.",
+    "examples": [
+      "The cycle can process acetyl-CoA formed from glucose.",
+      "Acetyl-CoA from fatty acid breakdown can also enter the cycle."
+    ],
+    "alt": "Circular pathway with acetyl input, regenerated acceptor, two CO₂ and carriers.",
+    "tier": 1,
+    "videoId": "eJ9Zjc-jdys"
+  },
+  {
+    "id": "bfc-037-electron-carriers",
+    "lesson": 37,
+    "index": 153,
+    "term": "Electron Carriers",
+    "question": "Why are NADH and FADH₂ important?",
+    "definition": "NADH and FADH₂ carry high-energy electrons obtained in reactions that break down fuels. They deliver electrons to the respiratory electron transport chain, supporting proton pumping.",
+    "examples": [
+      "Glycolysis produces NADH.",
+      "The citric acid cycle produces NADH and FADH₂."
+    ],
+    "alt": "NAD⁺ to NADH and FAD to FADH₂ carrying electrons toward mitochondrial membrane.",
+    "tier": 1,
+    "videoId": "eJ9Zjc-jdys"
+  },
+  {
+    "id": "bfc-037-etc",
+    "lesson": 37,
+    "index": 154,
+    "term": "Electron Transport Chain",
+    "question": "How does the mitochondrial electron transport chain work?",
+    "definition": "Proteins in the inner mitochondrial membrane pass electrons through a series of transfers. The released energy pumps protons into the intermembrane space; electrons eventually combine with oxygen and protons to form water.",
+    "examples": [
+      "NADH supplies electrons to complex I.",
+      "Oxygen acts as the final electron acceptor."
+    ],
+    "alt": "Inner membrane cutaway with complexes, electron path, proton arrows into intermembrane space and oxygen-to-water endpoint.",
+    "tier": 1,
+    "videoId": "eJ9Zjc-jdys"
+  },
+  {
+    "id": "bfc-037-chemiosmosis",
+    "lesson": 37,
+    "index": 155,
+    "term": "Chemiosmosis",
+    "question": "How does a proton gradient help produce ATP?",
+    "definition": "Respiratory electron transport creates a higher proton concentration on one side of the inner mitochondrial membrane. Protons flow back through ATP synthase, driving ATP formation from ADP and phosphate.",
+    "examples": [
+      "Mitochondria use proton movement to make ATP during respiration.",
+      "Chloroplasts use a similar gradient during photosynthesis."
+    ],
+    "alt": "Membrane with densely grouped H⁺ on one side flowing through ATP synthase to ADP plus phosphate.",
+    "tier": 1,
+    "videoId": "eJ9Zjc-jdys"
+  },
+  {
+    "id": "bfc-037-respiration-overview",
+    "lesson": 37,
+    "index": 156,
+    "term": "Respiration Stages",
+    "question": "Where do the major stages of aerobic respiration occur?",
+    "definition": "In eukaryotic cells, glycolysis occurs in the cytosol; pyruvate oxidation and the citric acid cycle occur in the mitochondrial matrix; the electron transport chain and ATP synthase are in the inner membrane.",
+    "examples": [
+      "Glycolysis can proceed outside mitochondria.",
+      "Most ATP from aerobic glucose breakdown comes from oxidative phosphorylation."
+    ],
+    "alt": "Whole cell and mitochondrion linked with four distinct location-specific stages.",
+    "tier": 1,
+    "videoId": "eJ9Zjc-jdys"
+  },
+  {
+    "id": "bfc-038-fermentation",
+    "lesson": 38,
+    "index": 157,
+    "term": "Fermentation",
+    "question": "Why can fermentation allow glycolysis to continue?",
+    "definition": "When electron transport is unavailable or insufficient, fermentation transfers electrons from NADH to an organic molecule, restoring NAD⁺ so glycolysis can keep producing a small amount of ATP.",
+    "examples": [
+      "Yeast can ferment sugars when oxygen is limited.",
+      "Human muscle cells can make lactate during high energy demand."
+    ],
+    "alt": "Glucose splits through glycolysis; NADH transfers to product, NAD⁺ cycles back.",
+    "tier": 1,
+    "videoId": "YbdkbCU20_M"
+  },
+  {
+    "id": "bfc-038-lactate-fermentation",
+    "lesson": 38,
+    "index": 158,
+    "term": "Lactate Fermentation",
+    "question": "What happens during lactate fermentation?",
+    "definition": "Pyruvate accepts electrons from NADH and becomes lactate, regenerating NAD⁺. Glycolysis can then continue, but the fermentation step itself does not add ATP.",
+    "examples": [
+      "Skeletal muscle can produce lactate during intense exercise.",
+      "Lactic acid bacteria make lactate in yogurt production."
+    ],
+    "alt": "Three-carbon pyruvate and NADH become three-carbon lactate and NAD⁺.",
+    "tier": 1,
+    "videoId": "YbdkbCU20_M"
+  },
+  {
+    "id": "bfc-038-alcoholic-fermentation",
+    "lesson": 38,
+    "index": 159,
+    "term": "Alcoholic Fermentation",
+    "question": "How does yeast make ethanol during fermentation?",
+    "definition": "Pyruvate loses CO₂ to form acetaldehyde. Acetaldehyde then accepts electrons from NADH, becoming ethanol and restoring NAD⁺.",
+    "examples": [
+      "Yeast fermentation produces CO₂ bubbles that help dough rise.",
+      "Yeast can produce ethanol from sugars."
+    ],
+    "alt": "Three-carbon pyruvate loses one carbon as CO₂, two-carbon acetaldehyde becomes ethanol.",
+    "tier": 1,
+    "videoId": "YbdkbCU20_M"
+  },
+  {
+    "id": "bfc-038-fermentation-v-aerobic",
+    "lesson": 38,
+    "index": 160,
+    "term": "Fermentation vs Aerobic Respiration",
+    "question": "Why is aerobic respiration more efficient than fermentation?",
+    "definition": "Aerobic respiration passes electrons to oxygen and captures much more energy from glucose through oxidative phosphorylation. Fermentation mainly restores NAD⁺ so glycolysis can continue, with only two net ATP per glucose from glycolysis.",
+    "examples": [
+      "Aerobic muscles use mitochondrial respiration during sustained activity.",
+      "Yeast under low oxygen can use fermentation."
+    ],
+    "alt": "Parallel pathways: glucose to 2 net ATP plus products versus oxygen to much more ATP, CO₂ and H₂O.",
+    "tier": 1,
+    "videoId": "YbdkbCU20_M"
+  },
+  {
+    "id": "bfc-039-photosynthesis",
+    "lesson": 39,
+    "index": 161,
+    "term": "Photosynthesis",
+    "question": "What is the purpose of photosynthesis?",
+    "definition": "Photosynthesis captures light energy to build organic molecules from carbon dioxide and water. In oxygen-producing photosynthesis, oxygen is released. The stored chemical energy can support living organisms.",
+    "examples": [
+      "Sunflowers make carbohydrates using sunlight.",
+      "Green algae also perform oxygen-producing photosynthesis."
+    ],
+    "alt": "Plant leaf with sunlight, CO₂ and water input, carbohydrate and oxygen output.",
+    "tier": 1,
+    "videoId": "CMiPYHNNg28"
+  },
+  {
+    "id": "bfc-039-light-reactions",
+    "lesson": 39,
+    "index": 162,
+    "term": "Light-Dependent Reactions",
+    "question": "What are light-dependent reactions of photosynthesis?",
+    "definition": "In chloroplast thylakoid membranes, light excites electrons, water is split, oxygen is released, and electron transport helps produce ATP and NADPH. These energy carriers support carbon fixation.",
+    "examples": [
+      "Water supplies electrons to photosystem II.",
+      "ATP and NADPH help power the Calvin cycle."
+    ],
+    "alt": "Thylakoid membrane with two photosystems, light arrows, water-to-oxygen, ATP and NADPH output.",
+    "tier": 1,
+    "videoId": "CMiPYHNNg28"
+  },
+  {
+    "id": "bfc-039-calvin-cycle",
+    "lesson": 39,
+    "index": 163,
+    "term": "Calvin Cycle",
+    "question": "How is carbon dioxide incorporated into carbohydrates?",
+    "definition": "The Calvin cycle uses CO₂, ATP and NADPH in the chloroplast stroma to produce a three-carbon carbohydrate precursor called G3P. Some G3P supports production of sugars while the rest helps regenerate the CO₂ acceptor.",
+    "examples": [
+      "A plant uses G3P to help build glucose.",
+      "The Calvin cycle relies on ATP and NADPH from light-dependent reactions."
+    ],
+    "alt": "Circular carbon fixation pathway with 3 CO₂ entering, ATP/NADPH input, G3P output and acceptor regeneration.",
+    "tier": 1,
+    "videoId": "CMiPYHNNg28"
+  },
+  {
+    "id": "bfc-039-photo-respiration",
+    "lesson": 39,
+    "index": 164,
+    "term": "Photosynthesis vs Respiration",
+    "question": "How are photosynthesis and aerobic respiration related?",
+    "definition": "Photosynthesis captures light energy and builds carbohydrates from CO₂ and water, releasing oxygen. Aerobic respiration breaks down fuel with oxygen, releasing CO₂ and water while transferring energy to ATP. Plants carry out both processes.",
+    "examples": [
+      "A leaf photosynthesizes in light.",
+      "Living leaf cells respire during day and night."
+    ],
+    "alt": "Chloroplast and mitochondrion connected by carbohydrate/oxygen and carbon dioxide/water arrows, with light and ATP output.",
+    "tier": 1,
+    "videoId": "CMiPYHNNg28"
   }
 ];
