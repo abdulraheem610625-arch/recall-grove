@@ -1,4 +1,5 @@
 import {savedForLater} from './later-study.js';
+import {visibleDeckCards} from './biology-course.js';
 
 export const DEFAULT_MINUTES=5;
 export const MAX_MINUTES=120;
@@ -112,8 +113,8 @@ export function studyOverview(state,decks,readProgress,daily){
  }
  for(const deck of decks){
   const {entries}=readProgress(state,deck);
-  const seen=deck.cards.filter(card=>entries[card.id]);
-  rows.push({label:deck.label,total:deck.cards.length,seen:seen.length,
+  const visible=visibleDeckCards(state,deck), seen=visible.filter(card=>entries[card.id]);
+  rows.push({label:deck.label,total:visible.length,seen:seen.length,
    today:seen.filter(card=>newToday.get(deck.field)?.has(card.id)).length});
  }
  for(const row of rows)row.left=row.total-row.seen;
@@ -150,7 +151,7 @@ export function dailyQueue(state,decks,readProgress,now=new Date()){
   // Daily Mix introduces unseen countries in rank order across tiers;
   // the dedicated World Map study screen keeps its original tier progression.
   const allowRanked=key==='geographyPhotos';
-  const cards=deck.cards.filter(c=>(allowRanked||c.tier<=progress.unlocked)&&!savedForLater(state,key+':'+c.id));
+  const cards=visibleDeckCards(state,deck).filter(c=>(allowRanked||c.tier<=progress.unlocked)&&!savedForLater(state,key+':'+c.id));
   for(const card of cards){
    const entry=progress.entries[card.id];
    if(!entry)group.fresh.push({key,deck,card});

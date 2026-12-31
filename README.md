@@ -43,3 +43,6 @@ progress field is written to the public vocabulary CSV.
 The archived map geometry uses [Natural Earth](https://www.naturalearthdata.com/downloads/50m-cultural-vectors/)
 v5.1.2, 1:50m Admin 0 Countries ([public-domain terms](https://www.naturalearthdata.com/about/terms-of-use/)).
 Run `python3 generate-map.py` to reproduce the archived `map-geometry.js`.
+
+## Biology Foundation Course
+The separate built-in course deck tracks 171 video items in 28 chapters. Mark a video watched to unlock its prepared flashcards in Study and Daily Mix. Unticking temporarily hides its cards without erasing review history. Watch state and schedules are local and included only in full private JSON backups, never in public card sync. The first 50 original cards cover selected topics in videos 1–13; subsequent videos remain marked Cards pending. Original #139 is unavailable; its replacement is not confirmed. #34 has a possible language/title mismatch and an optional English alternative, not a silent replacement.

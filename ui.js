@@ -9,6 +9,8 @@ import { load,save } from './storage.js';
 import {COUNTRIES} from './map-data.js';
 import {BRAIN_CARDS} from './brain-data.js';
 import {BIOLOGY_CARDS} from './biology-data.js';
+import {COURSE_CHAPTERS,COURSE_LESSONS} from './biology-course-data.js';
+import {COURSE_DECK,COURSE_WATCHED,visibleDeckCards,setCourseWatched,courseCardCount} from './biology-course.js';
 import {studyImage,showFullImage} from './study-image.js';
 import {emptyGeography,photoProgress,nextCountry,nextCountryReview,saveCountryReview,undoCountryReview} from './country-study.js';
 import './app.css';
@@ -88,7 +90,8 @@ const BIOLOGY={
  field:'biologySociety',
  cards:BIOLOGY_CARDS.map(c=>({...c,tier:1})),
 };
-const IMAGE_DECKS=[WORLD_MAP,BRAIN,BIOLOGY];
+const IMAGE_DECKS=[WORLD_MAP,BRAIN,BIOLOGY,COURSE_DECK];
+const isBiology=deck=>deck===BIOLOGY||deck===COURSE_DECK;
 
 const biologyQuestion=card=>card.question??'What does it mean?';
 function biologyImages(card,answer,lazy=false){
@@ -133,8 +136,8 @@ function addRatingTime(control,due,now){
 }
 function drawImageDeck(deck,mixed=null){
  view.classList.toggle('world-map-study',deck===WORLD_MAP||deck===BRAIN);
- const brain=deck===BRAIN, biology=deck===BIOLOGY;
- const {cards,field}=deck;
+ const brain=deck===BRAIN, biology=isBiology(deck);
+ const {field}=deck, cards=visibleDeckCards(state,deck);
  const readProgress=s=>imageProgress(s,deck);
  const progress=readProgress(state);
  const undoLabel=deck===WORLD_MAP?'Undo last map review':'Undo last '+deck.label+' review';
@@ -145,15 +148,16 @@ function drawImageDeck(deck,mixed=null){
  const c=imageShowing||mixed?.card||(editPin?.deck===deck?editPin.card:null)||nextCountry(progress,available);
  if(!c){
   const next=nextCountryReview(progress,available);
-  view.append(el('p',next?'No cards due yet. Next review: '+next.toLocaleString()+'.':'No cards available.'));
+  view.append(el('p',next?'No cards due yet. Next review: '+next.toLocaleString()+'.':deck===COURSE_DECK?'Tick a prepared video in the lesson checklist to unlock its cards.':'No cards available.'));
  }else{
-  const card=el('article');card.className=biology?'biology-card':'country-card';
+  const card=el('article');card.className=deck===COURSE_DECK?'biology-card course-study-card':biology?'biology-card':'country-card';
   const maps=cardPictures(deck,c,Boolean(imageShowing));
   const edit=cardEdit(deck,c);
   const map=maps[0];
   if(brain)view.append(el('p','Stage '+c.stage+' of 5'));
   if(biology){
    card.append(el('h2',edit.title??c.term));
+   if(deck===COURSE_DECK)card.append(el('small','Video '+c.lesson+' · '+COURSE_LESSONS[c.lesson-1].title));
    if(imageShowing)card.append(answerNotes(deck,c));
    else card.append(el('p',biologyQuestion(c)));
   }else if(!brain||!imageShowing||edit.title){
@@ -190,7 +194,9 @@ function drawImageDeck(deck,mixed=null){
      const allowRanked=Boolean(mixed)&&deck===WORLD_MAP;
      if(c.tier>current.unlocked&&!allowRanked){imageShowing=false;return null;}
      const now=new Date(), schedule=JSON.parse(JSON.stringify(choices({schedule:current.entries[c.id]?.schedule??null},now)[GRADES[i]].card));
-     const updated=saveCountryReview(current,cards,c,grade,schedule,now,{allowRanked});
+     const currentCards=visibleDeckCards(s,deck);
+     if(deck===COURSE_DECK&&!currentCards.some(card=>card.id===c.id)){imageShowing=false;dailyShowing=null;return null;}
+     const updated=saveCountryReview(current,currentCards,c,grade,schedule,now,{allowRanked});
      imageShowing=false;dailyShowing=null;editPin=null;
      const next=countOtherCard({...s,[field]:updated},cardEditKey(deck,c),now);
      return mixed?recordDaily(next,mixed,now):next;
@@ -226,6 +232,46 @@ function drawImageDeck(deck,mixed=null){
  }
  if(!mixed&&progress.undo)view.append(group(button(undoLabel,()=>{imageShowing=false;return transaction(s=>undoImageCard(s,deck),'Last review undone.');})));
 }
+let courseOpen=true,openChapters=new Set();
+function drawCourseChecklist(){
+ const watched=new Set(state[COURSE_WATCHED]??[]);
+ const firstUnwatched=COURSE_LESSONS.find(l=>!watched.has(l.videoId));
+ const panel=el('details');panel.className='course-checklist';panel.open=courseOpen;
+ panel.addEventListener('toggle',()=>{if(panel.isConnected)courseOpen=panel.open;});
+ const unlocked=visibleDeckCards(state,COURSE_DECK).length;
+ panel.append(el('summary','Course video checklist · '+watched.size+' / '+COURSE_LESSONS.length));
+ panel.append(el('p',unlocked+' cards unlocked of '+COURSE_DECK.cards.length+' prepared. Tick a watched lesson to unlock its prepared cards; unticking hides its cards without erasing reviews.'));
+ panel.append(el('small','Initial cards are original topic-based study aids, not complete video transcriptions. A lesson marked “Cards pending” has no prepared cards yet.'));
+ const track=el('progress');track.max=COURSE_LESSONS.length;track.value=watched.size;track.setAttribute('aria-label','Course videos watched');panel.append(track);
+ for(const chapter of COURSE_CHAPTERS){
+  const lessons=COURSE_LESSONS.filter(l=>l.chapter===chapter.number);
+  const section=el('details');section.className='course-chapter';
+  section.open=openChapters.has(chapter.number)||(!openChapters.size&&chapter.number===firstUnwatched?.chapter);
+  section.addEventListener('toggle',()=>{if(!section.isConnected)return;if(section.open)openChapters.add(chapter.number);else openChapters.delete(chapter.number);});
+  section.append(el('summary',chapter.number+'. '+chapter.title+' ('+lessons.filter(l=>watched.has(l.videoId)).length+'/'+lessons.length+')'));
+  for(const lesson of lessons){
+   const row=el('div');row.className='course-lesson';
+   const box=el('input');box.type='checkbox';box.checked=watched.has(lesson.videoId);box.setAttribute('aria-label','Mark video '+lesson.index+' watched: '+lesson.title);
+   box.onchange=()=>{
+    const checked=box.checked;
+    showing=false;imageShowing=false;dailyShowing=null;editPin=null;
+    openChapters.add(chapter.number);courseOpen=true;
+    transaction(s=>setCourseWatched(s,lesson.videoId,checked),checked?'Video marked watched; prepared cards are unlocked.':'Video marked unwatched; review history retained.');
+   };
+   const description=el('div');description.className='course-lesson-description';
+   const title=el('label',lesson.index+'. '+lesson.title);title.append(box);title.className='course-lesson-label';
+   const links=el('div');
+   const a=el('a','Open video');a.href='https://www.youtube.com/watch?v='+lesson.videoId;a.target='_blank';a.rel='noopener noreferrer';links.append(a);
+   if(lesson.alternateVideoId){const alt=el('a','English alternative');alt.href='https://www.youtube.com/watch?v='+lesson.alternateVideoId;alt.target='_blank';alt.rel='noopener noreferrer';links.append(alt);}
+   const count=courseCardCount(lesson.videoId);
+   description.append(title,el('small',count?count+' cards prepared':'Cards pending'),links);
+   if(lesson.note)description.append(el('small',lesson.note));
+   row.append(description);section.append(row);
+  }
+  panel.append(section);
+ }
+ return panel;
+}
 let browseDeck=null;
 function cardPictures(deck,card,back,lazy=false){
  const image=cardEdit(deck,card)[back?'backImage':'frontImage'];
@@ -239,6 +285,7 @@ function cardPictures(deck,card,back,lazy=false){
  }
  if(!IMAGE_DECKS.includes(deck))return [];
  if(deck===BIOLOGY)return biologyImages(card,back,lazy);
+ if(deck===COURSE_DECK)return back?[studyImage('biology-foundation/'+card.id+'.svg',card.alt,lazy)]:[];
  if(deck===BRAIN)return [studyImage('brain-anatomy/'+card.id+'/'+(back?'back':'front')+'.webp',back?card.name:'Brain anatomy question',lazy)];
  return [studyImage('world-maps/'+card.id+'.webp','World map with one country highlighted in blue.',lazy)];
 }
@@ -264,8 +311,8 @@ function openCardPreview(deck,card,title,answer){
   if(!IMAGE_DECKS.includes(deck)){
    content.append(displayedCardSide(card,answer),...cardPictures(deck,card,answer));
   }else{
-   content.append(el('h2',answer||deck===BIOLOGY?title:deck===BRAIN?'Which structure is highlighted?':'Which country is highlighted?'));
-   if(deck===BIOLOGY&&!answer)content.append(el('p',biologyQuestion(card)));
+   content.append(el('h2',answer||isBiology(deck)?title:deck===BRAIN?'Which structure is highlighted?':'Which country is highlighted?'));
+   if(isBiology(deck)&&!answer)content.append(el('p',biologyQuestion(card)));
    content.append(...cardPictures(deck,card,answer));
    if(answer)content.append(answerNotes(deck,card));
   }
@@ -298,18 +345,20 @@ function drawCardBrowser(){
  decks.className='card-decks row';
  q.type='search';q.value=filter;
  list.className='browse-grid';
- section.append(decks,label('Find cards in this deck',q),list);
+ const courseSlot=el('div');
+ section.append(decks,courseSlot,label('Find cards in this deck',q),list);
  view.append(section);
  function render(){
   const choices=state.decks.map(name=>({key:name,label:name,cards:state.cards.filter(c=>c.deck===name)}));
   const vocab=choices.findIndex(d=>d.key==='English Vocabulary');
-  choices.splice(vocab<0?choices.length:vocab+1,0,...IMAGE_DECKS.map(deck=>({key:deck,label:deck.label,cards:deck.cards})));
+  choices.splice(vocab<0?choices.length:vocab+1,0,...IMAGE_DECKS.map(deck=>({key:deck,label:deck.label,cards:visibleDeckCards(state,deck)})));
   if(!choices.some(d=>d.key===browseDeck))browseDeck=choices[vocab]?.key??choices.find(d=>d.cards.length)?.key??choices[0].key;
   decks.replaceChildren(...choices.map(d=>{
    const tab=button(d.label+' ('+d.cards.length+')',()=>{browseDeck=d.key;filter='';q.value='';render();},d.key===browseDeck);
    tab.setAttribute('aria-pressed',String(d.key===browseDeck));return tab;
   }));
   const deck=choices.find(d=>d.key===browseDeck);
+  courseSlot.replaceChildren(...(deck.key===COURSE_DECK?[drawCourseChecklist()]:[]));
   const builtIn=IMAGE_DECKS.includes(deck.key);
   const query=filter.trim().toLowerCase();
   const tiles=[];
@@ -325,7 +374,7 @@ function drawCardBrowser(){
     part.setAttribute('aria-label',side+' of '+title);
     part.append(el('small',side));
     part.append(...cardPictures(deck.key,card,answer,true).map(frame=>frame.firstElementChild));
-    if(!builtIn||deck.key===BIOLOGY||answer)part.append(el('span',!builtIn&&answer?'Show answer':title));
+    if(!builtIn||isBiology(deck.key)||answer)part.append(el('span',!builtIn&&answer?'Show answer':title));
     tile.append(part);
    }
    tiles.push(tile);
@@ -480,7 +529,7 @@ function editStudyCard(deck,card,mixed){
   form.append(label(name,input));
  }
  if(deck){
-  field('title',deck===BIOLOGY?'Term':'Answer',original.title??card.term??card.name,'input',true);
+  field('title',isBiology(deck)?'Term':'Answer',original.title??card.term??card.name,'input',true);
   field('definition','Explanation',original.definition??card.definition);
   const examples=original.examples??card.examples??[];
   field('example1','Example 1',examples[0]);
@@ -584,7 +633,7 @@ function drawLaterCards(){
  };
  if(!state.laterCards||!Object.keys(state.laterCards).some(key=>savedForLater(state,key)))return;
  for(const card of state.cards)if(savedForLater(state,cardEditKey(null,card)))add(null,card,plain(card.front));
- for(const deck of IMAGE_DECKS)for(const card of deck.cards)add(deck,card,cardEdit(deck,card).title??card.name??card.term);
+ for(const deck of IMAGE_DECKS)for(const card of visibleDeckCards(state,deck))add(deck,card,cardEdit(deck,card).title??card.name??card.term);
  if(!deferred.length)return;
  const details=el('details');
  details.append(el('summary','Saved for later ('+deferred.length+')'));
@@ -628,7 +677,7 @@ function drawPonyStickers(){
 function renderView(){view.replaceChildren();view.classList.remove('world-map-study'); for(const b of document.querySelectorAll('[data-view]')){if(b.dataset.view===route)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');}if(!state)return;
  if(route==='study'){
   if(selected!==DAILY)drawLaterCards();
-  if(IMAGE_DECKS.includes(selected)){view.append(studyDeckPicker());drawImageDeck(selected);return;}
+  if(IMAGE_DECKS.includes(selected)){view.append(studyDeckPicker());drawImageDeck(selected);if(selected===COURSE_DECK)view.append(drawCourseChecklist());return;}
   if(selected!==DAILY){heading('Study');view.append(studyDeckPicker());}
   const daily=selected===DAILY?drawDailyControls():null;
   if(daily&&!daily.next){view.append(daily.controls);heading('Study');view.append(studyDeckPicker());return;}

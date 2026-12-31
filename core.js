@@ -1,6 +1,8 @@
 import {savedForLater,countOtherCard,uncountOtherCard,restoreLaterCards} from './later-study.js';
 import {readCardEdits} from './card-edit.js';
 import {BIOLOGY_CARDS} from './biology-data.js';
+import {COURSE_CARDS} from './biology-course-data.js';
+import {restoreCourseWatched} from './biology-course.js';
 import { createEmptyCard, fsrs, Rating } from 'ts-fsrs';
 import Papa from 'papaparse';
 export const GRADES = [Rating.Again, Rating.Hard, Rating.Good, Rating.Easy];
@@ -125,6 +127,8 @@ export function parseBackup(raw,clean) {
  const geography=restoreGeography(s.geography),geographyTrial=restoreGeography(s.geographyTrial),geographyPhotos=restoreGeography(s.geographyPhotos);
  const brainAnatomy=restoreGeography(s.brainAnatomy,id=>/^(0[1-9]|1[0-7])$/.test(id),1);
  const biologySociety=restoreGeography(s.biologySociety,id=>BIOLOGY_CARDS.some(c=>c.id===id),1);
+ const biologyFoundation=restoreGeography(s.biologyFoundation,id=>COURSE_CARDS.some(c=>c.id===id),1);
+ const biologyFoundationWatched=Array.isArray(s.biologyFoundationWatched)?restoreCourseWatched(s.biologyFoundationWatched):null;
  const ids=new Set();
  const cards=s.cards.map(c=>{
   if(!record(c)||typeof c.id!=='string'||!c.id||ids.has(c.id)||typeof c.front!=='string'||typeof c.back!=='string'||!s.decks.includes(c.deck)||c.type!=='basic'||!Array.isArray(c.tags)||c.tags.some(t=>typeof t!=='string')||!scheduleOK(c.schedule)) throw Error('Invalid card in backup.');
@@ -138,7 +142,7 @@ export function parseBackup(raw,clean) {
  const laterCards=restoreLaterCards(s.laterCards);
  const dailyStudy=restoreDaily(s.dailyStudy), cardEdits=readCardEdits(s.cardEdits);
  const repoSeen=Array.isArray(s.repoSeen)?[...new Set(s.repoSeen.filter(x=>typeof x==='string' && /^[0-9a-f]{64}$/.test(x)))]:[];
-  return {schema:1,cards,decks:[...new Set(s.decks)],reviews,...(geography?{geography}:{}),...(geographyTrial?{geographyTrial}:{}),...(geographyPhotos?{geographyPhotos}:{}),...(brainAnatomy?{brainAnatomy}:{}),...(biologySociety?{biologySociety}:{}),...(repoSeen.length?{repoSeen}:{}),...(/^concept_map_v\d+$/.test(s.conceptMapRevision??'')?{conceptMapRevision:s.conceptMapRevision}:{}),...(dailyStudy?{dailyStudy}:{}),...(Object.keys(laterCards).length?{laterCards}:{}),...(Object.keys(cardEdits).length?{cardEdits}:{})};
+  return {schema:1,cards,decks:[...new Set(s.decks)],reviews,...(geography?{geography}:{}),...(geographyTrial?{geographyTrial}:{}),...(geographyPhotos?{geographyPhotos}:{}),...(brainAnatomy?{brainAnatomy}:{}),...(biologySociety?{biologySociety}:{}),...(biologyFoundation?{biologyFoundation}:{}),...(biologyFoundationWatched?{biologyFoundationWatched}:{}),...(repoSeen.length?{repoSeen}:{}),...(/^concept_map_v\d+$/.test(s.conceptMapRevision??'')?{conceptMapRevision:s.conceptMapRevision}:{}),...(dailyStudy?{dailyStudy}:{}),...(Object.keys(laterCards).length?{laterCards}:{}),...(Object.keys(cardEdits).length?{cardEdits}:{})};
 }
-export const backup = (s) => JSON.stringify({format:'recall-rebuild',version:1,state:{schema:s.schema,cards:s.cards,decks:s.decks,reviews:s.reviews,...(s.geography?{geography:{unlocked:s.geography.unlocked,entries:s.geography.entries}}:{}),...(s.geographyTrial?{geographyTrial:{unlocked:s.geographyTrial.unlocked,entries:s.geographyTrial.entries}}:{}),...(s.geographyPhotos?{geographyPhotos:{unlocked:s.geographyPhotos.unlocked,entries:s.geographyPhotos.entries}}:{}),...(s.brainAnatomy?{brainAnatomy:{unlocked:1,entries:s.brainAnatomy.entries}}:{}),...(s.biologySociety?{biologySociety:{unlocked:1,entries:s.biologySociety.entries}}:{}),...(s.cardEdits?{cardEdits:s.cardEdits}:{}),...(s.laterCards?{laterCards:s.laterCards}:{}),...(s.dailyStudy?{dailyStudy:s.dailyStudy}:{}),...(s.repoSeen?.length?{repoSeen:s.repoSeen}:{}),...(s.conceptMapRevision?{conceptMapRevision:s.conceptMapRevision}:{})}},null,2);
+export const backup = (s) => JSON.stringify({format:'recall-rebuild',version:1,state:{schema:s.schema,cards:s.cards,decks:s.decks,reviews:s.reviews,...(s.geography?{geography:{unlocked:s.geography.unlocked,entries:s.geography.entries}}:{}),...(s.geographyTrial?{geographyTrial:{unlocked:s.geographyTrial.unlocked,entries:s.geographyTrial.entries}}:{}),...(s.geographyPhotos?{geographyPhotos:{unlocked:s.geographyPhotos.unlocked,entries:s.geographyPhotos.entries}}:{}),...(s.brainAnatomy?{brainAnatomy:{unlocked:1,entries:s.brainAnatomy.entries}}:{}),...(s.biologySociety?{biologySociety:{unlocked:1,entries:s.biologySociety.entries}}:{}),...(s.biologyFoundation?{biologyFoundation:{unlocked:1,entries:s.biologyFoundation.entries}}:{}),...(s.biologyFoundationWatched?{biologyFoundationWatched:restoreCourseWatched(s.biologyFoundationWatched)}:{}),...(s.cardEdits?{cardEdits:s.cardEdits}:{}),...(s.laterCards?{laterCards:s.laterCards}:{}),...(s.dailyStudy?{dailyStudy:s.dailyStudy}:{}),...(s.repoSeen?.length?{repoSeen:s.repoSeen}:{}),...(s.conceptMapRevision?{conceptMapRevision:s.conceptMapRevision}:{})}},null,2);
 export const exportCSV = (s) => Papa.unparse(s.cards.map(c=>[c.front,c.back,c.tags.join(' '),c.deck,c.type]),{quotes:true,header:false,escapeFormulae:true}).replace(/^/,'"Front","Back","Tags","Deck","Type"\r\n');

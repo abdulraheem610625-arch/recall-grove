@@ -6,7 +6,7 @@ export function validCardImage(value){
 export function readCardEdits(raw){
  if(!raw||typeof raw!=='object'||Array.isArray(raw))return {};
  return Object.fromEntries(Object.entries(raw).flatMap(([key,value])=>{
-  if(!/^(text|geographyPhotos|brainAnatomy|biologySociety):.+$/.test(key)||!value||typeof value!=='object')return [];
+  if(!/^(text|geographyPhotos|brainAnatomy|biologySociety|biologyFoundation):.+$/.test(key)||!value||typeof value!=='object')return [];
   const edit={};
   for(const field of ['title','definition'])if(typeof value[field]==='string')edit[field]=value[field];
   if(Array.isArray(value.examples)&&value.examples.length===2&&value.examples.every(x=>typeof x==='string'))edit.examples=value.examples;

@@ -46,7 +46,7 @@ export function uncountOtherCard(state,key,at){
 export function restoreLaterCards(raw){
  if(!raw||typeof raw!=='object'||Array.isArray(raw))return {};
  return Object.fromEntries(Object.entries(raw).flatMap(([key,value])=>{
-  if(!/^(text|geographyPhotos|brainAnatomy|biologySociety):.+$/.test(key))return [];
+  if(!/^(text|geographyPhotos|brainAnatomy|biologySociety|biologyFoundation):.+$/.test(key))return [];
   const entry=laterEntry(value);
   if(!Array.isArray(entry?.reviews)||!LATER_OPTIONS.some(option=>option.target===entry.target))return [];
   const seen=new Set();

@@ -158,3 +158,20 @@
 .pony-locked{opacity:.72}
 .pony-reward{width:100%;border-color:#bca3dc;font-weight:700;background:#f0e3ff;color:#4c3269}
 .card-preview .concept-map-diagram,.study-card .concept-map-diagram{max-height:60dvh;overflow:auto}.card-preview .concept-map-diagram img,.study-card .concept-map-diagram img{min-width:740px;width:100%;max-height:none;height:auto;object-fit:initial}
+
+/* Course checklist scopes eligibility to the watched video; schedules stay local. */
+.course-checklist{padding:.8rem;border:1px solid var(--border);border-radius:.8rem;background:var(--paper);margin:.8rem 0}
+.course-checklist summary{font-weight:700;cursor:pointer;line-height:1.4}
+.course-checklist p{font-size:.92rem}
+.course-checklist progress{width:100%;height:.8rem;margin:.6rem 0;accent-color:var(--green)}
+.course-chapter{padding:.55rem 0;border-top:1px solid var(--border)}
+.course-chapter summary{font-size:.94rem;overflow-wrap:anywhere}
+.course-lesson{padding:.55rem .1rem;border-bottom:1px solid var(--border)}
+.course-lesson-label{display:flex;flex-direction:row-reverse;gap:.7rem;justify-content:flex-end;align-items:flex-start;margin:0;font-weight:550;min-height:2rem;line-height:1.4}
+.course-lesson-description>small{display:block;margin:.15rem 0 .3rem 2rem}
+.course-checklist input[type=checkbox]{width:1.25rem;height:1.25rem;margin:0;flex:0 0 auto;accent-color:var(--green);padding:0}
+.course-lesson-description>div{display:flex;flex-wrap:wrap;gap:.7rem;margin-left:2rem;font-size:.82rem}
+.course-lesson-description a{color:var(--green);text-decoration:underline}
+@media(prefers-color-scheme:dark){.course-lesson-description a{color:var(--ink)}}
+/* Course diagrams can be read at full phone width without a nested scroll box. */
+#view > .course-study-card {height:auto;min-height:12rem;overflow:visible;overscroll-behavior:auto}
