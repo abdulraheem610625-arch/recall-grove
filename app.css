@@ -175,3 +175,11 @@
 @media(prefers-color-scheme:dark){.course-lesson-description a{color:var(--ink)}}
 /* Course diagrams can be read at full phone width without a nested scroll box. */
 #view > .course-study-card {height:auto;min-height:12rem;overflow:visible;overscroll-behavior:auto}
+
+/* Pronunciation controls exist only on supported study fronts. */
+.pronunciation-front{position:relative;padding-top:3.6rem}
+.pronunciation-controls{position:absolute;right:.55rem;top:.45rem;display:flex;align-items:center;gap:.3rem;z-index:1}
+.pronunciation-controls button{min-height:44px;min-width:44px;padding:.4rem .55rem;font-size:.76rem;line-height:1.1;border-radius:.7rem}
+.pronunciation-controls .pronounce-term{display:grid;place-items:center;padding:.4rem;color:var(--green)}
+.pronounce-term svg{display:block;width:1.2rem;height:1.2rem}
+.pronunciation-auto[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}

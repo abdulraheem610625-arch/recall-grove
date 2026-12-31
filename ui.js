@@ -14,10 +14,41 @@ import {COURSE_DECK,COURSE_WATCHED,visibleDeckCards,setCourseWatched,courseCardC
 import {studyImage,showFullImage} from './study-image.js';
 import {emptyGeography,photoProgress,nextCountry,nextCountryReview,saveCountryReview,undoCountryReview} from './country-study.js';
 import './app.css';
+import {eligibleForPronunciation,safeTerm,textCardTerm,createPronunciationController} from './pronunciation.js';
 import { enqueueNewCards, pushPublicCard } from './public-sync.js';
 const el=(tag,value)=>{const e=document.createElement(tag);if(value!=null)e.textContent=value;return e;};
 const view=document.querySelector('#view'), status=document.querySelector('#status');
 const announce=(s)=>{status.textContent=s;};
+const pronunciation=createPronunciationController({synth:window.speechSynthesis,Utterance:window.SpeechSynthesisUtterance,storage:{getItem:key=>window.localStorage.getItem(key),setItem:(key,value)=>window.localStorage.setItem(key,value)},onStatus:announce});
+let pronunciationFront=null;
+// A trusted gesture primes auto-play on Safari/iOS without reading an answer.
+for(const type of ['click','keydown'])document.addEventListener(type,event=>{if(event.isTrusted)pronunciation.arm();},{capture:true});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')pronunciation.stop();});
+function pronunciationControls(node,deck,card){
+ if(!pronunciation.supported||!eligibleForPronunciation(deck,card))return;
+ const term=deck?safeTerm(cardEdit(deck,card).title??card.term):textCardTerm(node);
+ if(!term)return;
+ pronunciationFront={key:(deck?.field??'text')+':'+card.id,term};
+ node.classList.add('pronunciation-front');
+ const controls=el('div');controls.className='pronunciation-controls';
+ const speaker=button('',()=>pronunciation.manual());
+ speaker.className='pronounce-term';speaker.title='Pronounce '+term;speaker.setAttribute('aria-label','Pronounce '+term);
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');
+ const path=document.createElementNS(svg.namespaceURI,'path');
+ path.setAttribute('d','M11 4 6 9H3v6h3l5 5V4ZM15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12');
+ path.setAttribute('fill','none');path.setAttribute('stroke','currentColor');path.setAttribute('stroke-width','1.8');path.setAttribute('stroke-linecap','round');path.setAttribute('stroke-linejoin','round');
+ svg.append(path);speaker.append(svg);
+ const auto=button('',()=>{pronunciation.toggle();refreshAuto();});
+ auto.className='pronunciation-auto';
+ function refreshAuto(){
+  auto.textContent=pronunciation.auto?'Auto on':'Auto off';
+  auto.setAttribute('aria-label','Auto speak');auto.setAttribute('aria-pressed',String(pronunciation.auto));
+  auto.title=pronunciation.auto&&!pronunciation.armed?'Tap the speaker once to enable speech for this session.':'Automatically pronounce the next front in supported decks.';
+ }
+ refreshAuto();controls.append(speaker,auto);node.prepend(controls);
+}
+
 function clean(html){return DOMPurify.sanitize(String(html),{ALLOWED_TAGS:['div','span','p','br','h1','h2','h3','small','strong','em','b','i','u','ol','ul','li','blockquote','code','pre','sub','sup'],ALLOWED_ATTR:['title'],ALLOW_DATA_ATTR:false});}
 function rich(content, node=el('div')){node.innerHTML=clean(content);return node;}
 function textHTML(raw){const d=el('div',raw.trim());return d.innerHTML.replace(/\r?\n/g,'<br>');}
@@ -164,6 +195,7 @@ function drawImageDeck(deck,mixed=null){
    card.append(el('h2',imageShowing?(edit.title??c.name):brain?'Which structure is highlighted?':'Which country is highlighted?'));
   }
   card.append(...maps);
+  if(!imageShowing&&biology)pronunciationControls(card,deck,c);
   if(!biology&&imageShowing){
    const notes=answerNotes(deck,c);
    if(notes.childElementCount)card.append(notes);
@@ -518,6 +550,7 @@ function answerNotes(deck,card){
 }
 
 function editStudyCard(deck,card,mixed){
+ pronunciation.stop();
  const original=cardEdit(deck,card);
  const dialog=el('dialog');dialog.className='card-preview study-editor';
  dialog.setAttribute('aria-label','Edit card');
@@ -602,6 +635,7 @@ function undoImageCard(s,deck){
 }
 function laterButton(deck,card){
  const control=button('Save for later',()=>{
+  pronunciation.stop();
   const dialog=el('dialog');
   dialog.className='card-preview';
   dialog.setAttribute('aria-label','Save for later');
@@ -643,7 +677,9 @@ function drawLaterCards(){
  view.append(details);
 }
 function draw(){
+ pronunciationFront=null;
  renderView();
+ pronunciation.show(pronunciationFront);
  if(route!=='study')return;
  const card=view.querySelector(':scope > :is(.study-card,.country-card,.biology-card)');
  if(card)while(view.firstElementChild!==card)view.append(view.firstElementChild);
@@ -685,7 +721,7 @@ function renderView(){view.replaceChildren();view.classList.remove('world-map-st
   const due=daily?[]:dueCards(state,new Date(),selected||null), c=daily?daily.next.card:editPin?.card??due[0];
   if(!daily)view.append(el('p',due.length+' due'));
   if(!c){view.append(el('p','No cards due in this deck.'));}else{
-   const a=displayedCardSide(c,showing,el('article'));a.className='study-card';a.append(...cardPictures(null,c,showing));view.append(a);
+   const a=displayedCardSide(c,showing,el('article'));a.className='study-card';a.append(...cardPictures(null,c,showing));if(!showing)pronunciationControls(a,null,c);view.append(a);
    if(!showing){const reveal=group(button('Show answer',()=>{showing=true;dailyShowing=daily?.next??null;draw();},true));reveal.classList.add('study-primary');view.append(reveal);}
    else{const options=choices(c);const ratings=group(...GRADES.map((grade,i)=>{
     const b=button(['Again','Hard','Good','Easy'][i],()=>transaction(s=>{
