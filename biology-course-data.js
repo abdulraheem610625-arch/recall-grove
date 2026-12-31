@@ -6292,5 +6292,755 @@ export const COURSE_CARDS = [
     "alt": "Skin cell becomes iPSC through reprogramming, then branches into distinct body cell types.",
     "tier": 1,
     "videoId": "evH0I7Coc54"
+  },
+  {
+    "id": "bfc-086-pcr",
+    "lesson": 86,
+    "index": 344,
+    "term": "Polymerase chain reaction",
+    "question": "What is PCR used for?",
+    "definition": "Polymerase chain reaction allows researchers to make many copies of a selected short DNA region. More copies make that region easier to detect and study. The rest of the genome is not copied by a typical targeted PCR test.",
+    "examples": [
+      "Researchers can make enough of a DNA region for sequence analysis.",
+      "Clinical laboratories can use validated PCR tests to detect particular genetic sequences."
+    ],
+    "alt": "One selected DNA segment becomes many identical copies while unrelated chromosome DNA remains outside the amplified region.",
+    "tier": 1,
+    "videoId": "a5jmdh9AnS4"
+  },
+  {
+    "id": "bfc-086-primer-target",
+    "lesson": 86,
+    "index": 345,
+    "term": "PCR target specificity",
+    "question": "What determines which DNA region PCR copies?",
+    "definition": "PCR uses short complementary DNA pieces called primers to define the boundaries of the region to be copied. They recognize sequences through base pairing, so the choice of target controls what the test measures.",
+    "examples": [
+      "A genetic test may focus on part of one gene.",
+      "A research assay may measure a chosen segment instead of the entire chromosome."
+    ],
+    "alt": "Highlighted DNA target between two primer markers and the copied selected segment underneath.",
+    "tier": 1,
+    "videoId": "a5jmdh9AnS4"
+  },
+  {
+    "id": "bfc-086-amplification",
+    "lesson": 86,
+    "index": 346,
+    "term": "DNA amplification",
+    "question": "Why does repeated copying produce so much DNA?",
+    "definition": "In ideal targeted copying, each copied molecule can become a template for further copies. That creates a doubling pattern during efficient early rounds. Real reactions eventually become less efficient, so actual copy counts vary.",
+    "examples": [
+      "A single starting DNA molecule can yield many copies after repeated copying.",
+      "Copies can be detected even when the original amount was small."
+    ],
+    "alt": "A three-branching generation diagram shows one DNA molecule, then two, then four copies.",
+    "tier": 1,
+    "videoId": "a5jmdh9AnS4"
+  },
+  {
+    "id": "bfc-087-gel",
+    "lesson": 87,
+    "index": 347,
+    "term": "Gel electrophoresis",
+    "question": "How can a gel separate DNA fragments?",
+    "definition": "An electric field moves negatively charged DNA through a porous gel. Smaller fragments generally pass more easily through the mesh and travel farther than larger ones. DNA fragments with similar lengths form bands.",
+    "examples": [
+      "A lab can compare DNA fragment lengths.",
+      "A DNA size standard can help estimate fragment size."
+    ],
+    "alt": "DNA fragments move from negative wells toward the positive end; smaller fragments pass farther through a mesh.",
+    "tier": 1,
+    "videoId": "ZDZUAleWX78"
+  },
+  {
+    "id": "bfc-087-dna-ladder",
+    "lesson": 87,
+    "index": 348,
+    "term": "DNA size ladder",
+    "question": "How is a DNA ladder used to compare fragment size?",
+    "definition": "A DNA size ladder contains fragments of known lengths. Its band pattern provides reference positions in the same gel. A sample band near a ladder band is approximately the same length, within the limits of the experiment.",
+    "examples": [
+      "A sample band near a 500-base-pair reference suggests a similar length.",
+      "A band farther from the wells usually represents a smaller fragment."
+    ],
+    "alt": "A gel has ladder bands identified with known illustrative lengths, plus a matching sample band.",
+    "tier": 1,
+    "videoId": "ZDZUAleWX78"
+  },
+  {
+    "id": "bfc-087-bands",
+    "lesson": 87,
+    "index": 349,
+    "term": "What gel bands mean",
+    "question": "Does a bright band identify an exact DNA sequence?",
+    "definition": "A DNA band contains many fragments with similar lengths. Brightness can reflect how much DNA is present, but a gel band alone generally does not reveal the exact order of the bases. Sequencing or a specific assay provides more information.",
+    "examples": [
+      "Two different DNA sequences may have the same length.",
+      "A brighter band can contain more stained DNA in a comparable measurement."
+    ],
+    "alt": "Two different colored-letter DNA fragments of equal length lead to bands at the same gel position.",
+    "tier": 1,
+    "videoId": "ZDZUAleWX78"
+  },
+  {
+    "id": "bfc-088-sequencing",
+    "lesson": 88,
+    "index": 350,
+    "term": "DNA sequencing",
+    "question": "What information does sequencing reveal?",
+    "definition": "DNA sequencing measures the order of nucleotide bases in a DNA molecule. The result is represented with letters A, C, G and T. Knowing the order helps researchers compare DNA regions and study genetic variation.",
+    "examples": [
+      "A scientist can compare two copies of a gene.",
+      "Genome researchers can identify sequence differences between samples."
+    ],
+    "alt": "DNA double strand is read into a row of colored A, T, G and C letters.",
+    "tier": 1,
+    "videoId": "ONGdehkB8jU"
+  },
+  {
+    "id": "bfc-088-reads",
+    "lesson": 88,
+    "index": 351,
+    "term": "Sequencing reads",
+    "question": "How can short sequencing reads help reconstruct longer DNA?",
+    "definition": "A sequencing read is a measured DNA sequence from all or part of a molecule. Many methods obtain overlapping reads from different fragments. Computer analysis compares overlaps to assemble or map the sequence.",
+    "examples": [
+      "Two overlapping reads can reveal a longer shared segment.",
+      "Many reads can be compared with a reference genome."
+    ],
+    "alt": "Overlapping short colored sequences align under one longer DNA sequence.",
+    "tier": 1,
+    "videoId": "ONGdehkB8jU"
+  },
+  {
+    "id": "bfc-088-variant",
+    "lesson": 88,
+    "index": 352,
+    "term": "Sequence variant",
+    "question": "How can sequencing identify a genetic variant?",
+    "definition": "A genetic variant is a difference in DNA sequence compared with another sequence or reference. It may involve one base or a larger region. Some variants affect traits or health, but many have little or no known effect.",
+    "examples": [
+      "One sequence may contain A where another contains G.",
+      "A small section may be missing or repeated in a different genome."
+    ],
+    "alt": "Reference and sample DNA sequences align with one A-to-G difference highlighted.",
+    "tier": 1,
+    "videoId": "ONGdehkB8jU"
+  },
+  {
+    "id": "bfc-089-engineering",
+    "lesson": 89,
+    "index": 353,
+    "term": "Genetic engineering",
+    "question": "What is genetic engineering?",
+    "definition": "Genetic engineering deliberately changes or introduces DNA to study how genes work or to change a characteristic. It is different from traditional breeding, which selects parents and passes on combinations of their existing inherited traits.",
+    "examples": [
+      "Researchers can study how a gene affects a plant trait.",
+      "Genetically engineered cells can produce some useful medicines."
+    ],
+    "alt": "A before and after DNA region depicts an intentional change, compared with a changed cellular product.",
+    "tier": 1,
+    "videoId": "CDw4WPng2iE"
+  },
+  {
+    "id": "bfc-089-gmo",
+    "lesson": 89,
+    "index": 354,
+    "term": "Genetically modified organism",
+    "question": "What does genetically modified organism (GMO) mean?",
+    "definition": "A GMO is an organism whose genome has been changed through genetic engineering. The term describes how a genetic change was made, not whether the organism is useful or risky. Each actual trait and use needs separate evaluation.",
+    "examples": [
+      "A research plant may carry a deliberately altered gene.",
+      "Modified cells can make a therapeutic protein in controlled manufacturing."
+    ],
+    "alt": "Two plants show an original gene and an altered gene region; a cultured cell makes a protein.",
+    "tier": 1,
+    "videoId": "CDw4WPng2iE"
+  },
+  {
+    "id": "bfc-089-breeding",
+    "lesson": 89,
+    "index": 355,
+    "term": "Selective breeding vs engineering",
+    "question": "How does selective breeding differ from genetic engineering?",
+    "definition": "Selective breeding changes a population over generations by choosing parents with desired inherited traits. Genetic engineering makes a deliberate molecular change to DNA. Both can influence traits, but their mechanisms and timescales differ.",
+    "examples": [
+      "People have selected larger fruits through generations of breeding.",
+      "Researchers may directly modify a gene to investigate its function."
+    ],
+    "alt": "Upper pathway shows selected plants producing offspring; lower pathway shows a molecular change in DNA.",
+    "tier": 1,
+    "videoId": "CDw4WPng2iE"
+  },
+  {
+    "id": "bfc-090-crispr",
+    "lesson": 90,
+    "index": 356,
+    "term": "CRISPR genome editing",
+    "question": "What is CRISPR genome editing?",
+    "definition": "CRISPR-based genome editing uses a molecular system adapted from microbial defenses to recognize selected DNA regions. Some CRISPR systems use a guide molecule to direct a DNA-modifying protein. The outcome depends on the editing system and cell response.",
+    "examples": [
+      "Researchers can investigate the role of a gene.",
+      "Some regulated therapies use genome editing to treat specific genetic conditions."
+    ],
+    "alt": "A guide RNA directs a stylized editing protein to a highlighted DNA region; a separate edited region shows a conceptual outcome.",
+    "tier": 1,
+    "videoId": "jAhjPd4uNFY"
+  },
+  {
+    "id": "bfc-090-guide",
+    "lesson": 90,
+    "index": 357,
+    "term": "Guide RNA",
+    "question": "What is the conceptual role of a guide RNA?",
+    "definition": "In many CRISPR systems, a guide RNA can recognize a matching DNA sequence through base pairing. The guide is part of a larger system that affects the selected site. A partial match elsewhere can sometimes lead to unintended effects.",
+    "examples": [
+      "A guide can direct a research system toward one DNA region.",
+      "A similar sequence elsewhere may also require evaluation."
+    ],
+    "alt": "A generic matching guide pairs with a highlighted site, contrasted against an imperfectly matched DNA site.",
+    "tier": 1,
+    "videoId": "jAhjPd4uNFY"
+  },
+  {
+    "id": "bfc-090-edit-risk",
+    "lesson": 90,
+    "index": 358,
+    "term": "Genome editing uncertainties",
+    "question": "Why must genome edits be carefully checked?",
+    "definition": "A genome modification may produce a different outcome than intended. Changes can occur at the selected site in unexpected ways, or sometimes at other sites. Researchers need to evaluate the actual edit and its effects rather than assuming a perfect result.",
+    "examples": [
+      "A research edit can create an unintended change at the intended location.",
+      "A similar DNA region may also be affected."
+    ],
+    "alt": "Original chromosome segments branch into intended modification and two possible unintended outcomes.",
+    "tier": 1,
+    "videoId": "jAhjPd4uNFY"
+  },
+  {
+    "id": "bfc-091-gene-therapy",
+    "lesson": 91,
+    "index": 359,
+    "term": "Gene therapy",
+    "question": "What is the main purpose of gene therapy?",
+    "definition": "Gene therapy is a medical approach that changes genetic material or gene activity in cells to help treat a disease. Some approaches add a working genetic instruction; others alter the activity or sequence of existing instructions. Benefits and risks depend on the specific treatment.",
+    "examples": [
+      "A therapy may address a disease-causing genetic change.",
+      "Researchers study engineered cells to treat some cancers."
+    ],
+    "alt": "Two cells: disease-associated genetic instruction and a conceptual therapeutic change affecting protein function.",
+    "tier": 1,
+    "videoId": "aIKUVkRQklI"
+  },
+  {
+    "id": "bfc-091-somatic",
+    "lesson": 91,
+    "index": 360,
+    "term": "Somatic and germline changes",
+    "question": "How is a change to body cells different from a change to reproductive cells?",
+    "definition": "Somatic changes occur in body cells and generally affect the treated person rather than future generations. Germline changes involve cells that can contribute inherited DNA and may be passed onward. Germline editing raises major scientific and ethical concerns.",
+    "examples": [
+      "A therapy may target a person’s blood cells.",
+      "A genetic change in reproductive cells could affect descendants."
+    ],
+    "alt": "A person with highlighted blood cells contrasted with an egg and sperm contributing DNA to an offspring.",
+    "tier": 1,
+    "videoId": "aIKUVkRQklI"
+  },
+  {
+    "id": "bfc-091-in-vivo",
+    "lesson": 91,
+    "index": 361,
+    "term": "In vivo vs ex vivo therapy",
+    "question": "Where are cells changed in these two gene therapy approaches?",
+    "definition": "In vivo therapy acts on cells inside the patient’s body. Ex vivo therapy changes selected cells outside the body before they are returned under medical supervision. These descriptions refer to location, not the effectiveness of a treatment.",
+    "examples": [
+      "An in vivo approach may act on tissue inside the body.",
+      "An ex vivo approach may modify collected cells in a specialist facility."
+    ],
+    "alt": "In vivo pathway highlights cells within a person; ex vivo pathway shows cells outside the person and returning.",
+    "tier": 1,
+    "videoId": "aIKUVkRQklI"
+  },
+  {
+    "id": "bfc-092-gwas",
+    "lesson": 92,
+    "index": 362,
+    "term": "Genome-wide association study",
+    "question": "What question does a GWAS try to answer?",
+    "definition": "A genome-wide association study compares genetic variants across many people to find variants statistically associated with a trait or condition. It identifies statistical patterns and candidate regions, which researchers can investigate further.",
+    "examples": [
+      "A study can look for variants associated with height.",
+      "Researchers can compare variants in people with and without a condition."
+    ],
+    "alt": "Two hypothetical participant groups have different frequencies of a highlighted variant on a genomic region.",
+    "tier": 1,
+    "videoId": "sOP8WacfBM8"
+  },
+  {
+    "id": "bfc-092-association",
+    "lesson": 92,
+    "index": 363,
+    "term": "Genetic association",
+    "question": "Why does a GWAS association not automatically prove causation?",
+    "definition": "A variant may be associated with a trait because it influences the trait, because it sits near a causal variant, or because other study factors contribute to the pattern. Additional research is needed to identify causes.",
+    "examples": [
+      "A DNA marker can be near the actual causal variant.",
+      "An association with height may involve many variants and environmental effects."
+    ],
+    "alt": "One marked DNA variant is associated with a trait, with an alternate nearby causal factor also possible.",
+    "tier": 1,
+    "videoId": "sOP8WacfBM8"
+  },
+  {
+    "id": "bfc-092-manhattan",
+    "lesson": 92,
+    "index": 364,
+    "term": "Reading a GWAS graph",
+    "question": "What does a tall peak in a GWAS graph mean?",
+    "definition": "GWAS results are often plotted as points across chromosomes. High points indicate stronger statistical evidence of association with the trait, not necessarily a large effect or a proven causal gene. Researchers investigate promising regions further.",
+    "examples": [
+      "A peak may highlight a chromosome region associated with height.",
+      "Follow-up work can examine nearby genes and variants."
+    ],
+    "alt": "A stylized Manhattan plot has points grouped by chromosome and one labeled high association peak.",
+    "tier": 1,
+    "videoId": "sOP8WacfBM8"
+  },
+  {
+    "id": "bfc-093-evolution",
+    "lesson": 93,
+    "index": 365,
+    "term": "Biological evolution",
+    "question": "What changes during biological evolution?",
+    "definition": "Evolution occurs when inherited characteristics become more or less common in a population across generations. Individual organisms develop during life, but their populations evolve as heritable variation changes over time.",
+    "examples": [
+      "The frequency of dark-colored beetles can increase over generations.",
+      "Changes in flowering time may spread in an inherited plant population."
+    ],
+    "alt": "Two generations of a beetle population show an increase in dark-purple individuals.",
+    "tier": 1,
+    "videoId": "fI7IV3x-dGI"
+  },
+  {
+    "id": "bfc-093-population-individual",
+    "lesson": 93,
+    "index": 366,
+    "term": "Population vs individual evolution",
+    "question": "Why does an individual not evolve during its lifetime?",
+    "definition": "An individual can grow, learn and respond to its surroundings. Evolution refers to a population’s inherited composition changing across generations. Acquired changes in a single individual are not automatically inherited evolutionary changes.",
+    "examples": [
+      "A person gains stronger muscles through exercise.",
+      "A plant population can evolve a different inherited flowering time."
+    ],
+    "alt": "One individual plant becomes larger; below, successive populations have different flower color proportions.",
+    "tier": 1,
+    "videoId": "fI7IV3x-dGI"
+  },
+  {
+    "id": "bfc-093-variation",
+    "lesson": 93,
+    "index": 367,
+    "term": "Heritable variation",
+    "question": "Why is inherited variation important to evolution?",
+    "definition": "Not all individuals in a population have the same inherited traits. Mutations and the reshuffling of existing genetic variants can create variation. When heritable differences affect reproduction or are passed unevenly by chance, their frequencies can change.",
+    "examples": [
+      "Some plants inherit different flower colors.",
+      "Beetles may inherit different body colors."
+    ],
+    "alt": "Three flowers and three beetles have inherited variations, represented by distinct colored allele markers.",
+    "tier": 1,
+    "videoId": "fI7IV3x-dGI"
+  },
+  {
+    "id": "bfc-094-fossils",
+    "lesson": 94,
+    "index": 368,
+    "term": "Fossil evidence",
+    "question": "How do fossils provide evidence for evolution?",
+    "definition": "Fossils are preserved traces or remains of past organisms. Comparing fossils from dated rock layers can show when characteristics appeared, changed or disappeared. The fossil record is incomplete, so multiple lines of evidence are valuable.",
+    "examples": [
+      "Fossil whales show changes associated with aquatic life.",
+      "Fossil human skeletons reveal changes in anatomy across time."
+    ],
+    "alt": "Rock layers of different ages contain fossil shapes, with a vertical older-to-younger timeline.",
+    "tier": 1,
+    "videoId": "lIEoO5KdPvg"
+  },
+  {
+    "id": "bfc-094-homology",
+    "lesson": 94,
+    "index": 369,
+    "term": "Homologous structures",
+    "question": "Why can similar anatomy indicate shared ancestry?",
+    "definition": "Homologous structures share an evolutionary origin even if they perform different jobs today. Their internal organization can reveal relationships inherited from a common ancestor. Similar functions alone do not prove homology.",
+    "examples": [
+      "The forelimbs of humans and whales contain corresponding bones.",
+      "Bat wings and human hands share a forelimb bone pattern."
+    ],
+    "alt": "Three stylized forelimbs show equivalent bones colored the same in a human arm, whale flipper and bat wing.",
+    "tier": 1,
+    "videoId": "lIEoO5KdPvg"
+  },
+  {
+    "id": "bfc-094-molecular",
+    "lesson": 94,
+    "index": 370,
+    "term": "Molecular evidence",
+    "question": "How can DNA comparisons help reveal evolutionary relationships?",
+    "definition": "Related organisms inherited some DNA sequences from common ancestors. Similarity in many corresponding genes, interpreted together with other evidence, can help reconstruct relationships. Separate gene histories may differ from the full species history.",
+    "examples": [
+      "Humans and other primates share many similar DNA sequences.",
+      "Molecular comparisons can help identify relationships among plant species."
+    ],
+    "alt": "Three simplified DNA sequences line up, with two more closely matching and one more divergent.",
+    "tier": 1,
+    "videoId": "lIEoO5KdPvg"
+  },
+  {
+    "id": "bfc-094-biogeography",
+    "lesson": 94,
+    "index": 371,
+    "term": "Biogeography",
+    "question": "How do organism distributions support evolutionary explanations?",
+    "definition": "Biogeography studies where organisms live and lived in the past. Related species on nearby islands or separated land areas can reflect common ancestry, colonization, isolation and local adaptation. Geography provides clues alongside fossils and DNA.",
+    "examples": [
+      "Island bird populations may resemble mainland relatives while differing in local traits.",
+      "Separated continents can contain groups with shared evolutionary origins."
+    ],
+    "alt": "Mainland bird with descendants on two islands, connected by branching arrows and differently shaped beaks.",
+    "tier": 1,
+    "videoId": "lIEoO5KdPvg"
+  },
+  {
+    "id": "bfc-095-natural-selection",
+    "lesson": 95,
+    "index": 372,
+    "term": "Natural selection",
+    "question": "How does natural selection change a population?",
+    "definition": "When inherited differences affect survival and reproduction, individuals with some variants may leave more offspring in a certain environment. Those variants can become more common over generations. Natural selection acts on existing variation without planning a future outcome.",
+    "examples": [
+      "A cryptic insect may avoid detection by predators.",
+      "Plants with water-conserving traits may reproduce more in dry conditions."
+    ],
+    "alt": "Beetles of two colors on matching bark show more purple survivors and a later generation with more purple beetles.",
+    "tier": 1,
+    "videoId": "7VM9YxmULuo"
+  },
+  {
+    "id": "bfc-095-fitness",
+    "lesson": 95,
+    "index": 373,
+    "term": "Evolutionary fitness",
+    "question": "What does fitness mean in evolution?",
+    "definition": "Evolutionary fitness describes how successfully an individual’s inherited variants contribute to later generations, relative to others in the same environment. Strength or size alone does not necessarily mean higher fitness.",
+    "examples": [
+      "A small bird that raises many surviving offspring can have high fitness.",
+      "A larger animal with fewer surviving offspring may contribute fewer inherited variants."
+    ],
+    "alt": "Two birds with different body sizes and different numbers of surviving offspring, demonstrating reproductive contribution.",
+    "tier": 1,
+    "videoId": "7VM9YxmULuo"
+  },
+  {
+    "id": "bfc-095-adaptation",
+    "lesson": 95,
+    "index": 374,
+    "term": "Adaptation",
+    "question": "Why is an adaptation useful only in a particular environment?",
+    "definition": "An adaptation is an inherited feature that was favored because it helped reproduction in a given environment. A feature that is beneficial under one set of conditions may be less helpful or costly under another.",
+    "examples": [
+      "White coloration can camouflage an animal in snow.",
+      "A thick waxy leaf can help reduce water loss in dry habitats."
+    ],
+    "alt": "A light-colored animal is hidden against snowy ground but visible on dark ground.",
+    "tier": 1,
+    "videoId": "7VM9YxmULuo"
+  },
+  {
+    "id": "bfc-095-selection-misconception",
+    "lesson": 95,
+    "index": 375,
+    "term": "Selection is not intentional",
+    "question": "Do organisms evolve a feature because they need it?",
+    "definition": "Natural selection has no goal or planning. Inherited variants arise and exist before selection acts. Depending on the environment, variants can differ in their reproductive outcomes. Useful variants may spread, while others may disappear.",
+    "examples": [
+      "Different beak shapes exist before a drought changes food availability.",
+      "Some drought-tolerant variants may already be present before dry conditions."
+    ],
+    "alt": "Three birds with different beaks start together; hard seeds favor a pre-existing thick-beak variant that contributes more offspring.",
+    "tier": 1,
+    "videoId": "7VM9YxmULuo"
+  },
+  {
+    "id": "bfc-096-drift",
+    "lesson": 96,
+    "index": 376,
+    "term": "Genetic drift",
+    "question": "What causes genetic drift?",
+    "definition": "Genetic drift is a chance change in genetic variant frequencies across generations. It can happen when only some individuals reproduce even if the variants have no meaningful advantage. Random effects are particularly strong in small populations.",
+    "examples": [
+      "A small insect population may lose a rare color variant by chance.",
+      "Random differences in which plants produce offspring can change allele frequencies."
+    ],
+    "alt": "A mixed population passes through random reproductive sampling, producing a largely purple group despite no trait advantage.",
+    "tier": 1,
+    "videoId": "W0TM4LQmoZY"
+  },
+  {
+    "id": "bfc-096-bottleneck",
+    "lesson": 96,
+    "index": 377,
+    "term": "Population bottleneck",
+    "question": "Why can a population bottleneck reduce genetic diversity?",
+    "definition": "A bottleneck occurs when a population suddenly becomes much smaller. If the survivors carry only part of the original genetic variation, the population may recover in size while remaining less genetically diverse. The change can be largely due to chance.",
+    "examples": [
+      "A severe natural disaster may leave a small random group of survivors.",
+      "A formerly large isolated animal population can recover from very few founders."
+    ],
+    "alt": "A broad mixed-color population passes through a narrow bottleneck and expands from only a few survivors.",
+    "tier": 1,
+    "videoId": "W0TM4LQmoZY"
+  },
+  {
+    "id": "bfc-096-founder",
+    "lesson": 96,
+    "index": 378,
+    "term": "Founder effect",
+    "question": "What is the founder effect?",
+    "definition": "The founder effect occurs when a small subset of individuals starts a new population. By chance, that subset may have different allele frequencies from the source group. The new population can therefore differ genetically from the original group.",
+    "examples": [
+      "A few birds colonize a new island.",
+      "Seeds from a handful of plants start a new population in a distant location."
+    ],
+    "alt": "Mainland mixed beetle population sends three purple-heavy individuals to an island, which begins with a different color ratio.",
+    "tier": 1,
+    "videoId": "W0TM4LQmoZY"
+  },
+  {
+    "id": "bfc-097-gene-flow",
+    "lesson": 97,
+    "index": 379,
+    "term": "Gene flow",
+    "question": "How does migration change genetic frequencies between populations?",
+    "definition": "Gene flow is the movement of inherited genetic variants between populations. It can occur when individuals move and reproduce or when gametes such as pollen travel between populations. It often makes populations more genetically similar.",
+    "examples": [
+      "Pollen from one plant population fertilizes plants in another.",
+      "Migrating animals reproduce in a new population."
+    ],
+    "alt": "Two plant groups exchange pollen; later offspring combine color variants from both groups.",
+    "tier": 1,
+    "videoId": "MT2Njyn2Mx0"
+  },
+  {
+    "id": "bfc-097-migration-not-flow",
+    "lesson": 97,
+    "index": 380,
+    "term": "Migration and gene flow",
+    "question": "Is migration always the same as gene flow?",
+    "definition": "Migration moves individuals between places. Gene flow happens only when their inherited variants enter the receiving population, usually through successful reproduction. Moving but leaving no descendants does not by itself transfer alleles.",
+    "examples": [
+      "An animal can visit another habitat without breeding there.",
+      "A migrant that breeds can introduce variants into a new population."
+    ],
+    "alt": "A traveling beetle visits a group without reproduction, contrasted with a migrant contributing to new offspring.",
+    "tier": 1,
+    "videoId": "MT2Njyn2Mx0"
+  },
+  {
+    "id": "bfc-097-contrast-drift",
+    "lesson": 97,
+    "index": 381,
+    "term": "Gene flow vs genetic drift",
+    "question": "How is gene flow different from genetic drift?",
+    "definition": "Gene flow changes a population by bringing genetic variants from elsewhere or sending them out. Genetic drift changes variant frequencies through chance sampling from the population itself. Both can operate in the same generation.",
+    "examples": [
+      "An immigrant’s offspring can introduce a new allele.",
+      "Chance offspring counts can remove a rare allele from a small isolated group."
+    ],
+    "alt": "Gene flow arrow imports a variant from an external group; random sampling inside a separate group demonstrates drift.",
+    "tier": 1,
+    "videoId": "MT2Njyn2Mx0"
+  },
+  {
+    "id": "bfc-098-hardy-weinberg",
+    "lesson": 98,
+    "index": 382,
+    "term": "Hardy-Weinberg equilibrium",
+    "question": "What does Hardy-Weinberg equilibrium describe?",
+    "definition": "The Hardy-Weinberg model predicts that allele and genotype frequencies remain stable from generation to generation if certain assumptions hold. The model serves as a comparison baseline. Real populations often depart from its ideal conditions.",
+    "examples": [
+      "Researchers can compare observed genotypes with expected proportions.",
+      "An ideal large population with random mating and no allele-changing influences can remain stable."
+    ],
+    "alt": "Two simulated generations show identical genotype fractions and allele proportions.",
+    "tier": 1,
+    "videoId": "7S4WMwesMts"
+  },
+  {
+    "id": "bfc-098-hw-assumptions",
+    "lesson": 98,
+    "index": 383,
+    "term": "Hardy-Weinberg assumptions",
+    "question": "What conditions keep the Hardy-Weinberg baseline stable?",
+    "definition": "The ideal model assumes a very large population, random mating with respect to the gene, and no selection, migration or mutation changing the alleles. In real populations these conditions may not hold, so deviations can suggest processes worth studying.",
+    "examples": [
+      "A small population can change through drift.",
+      "A population may receive new alleles through migration."
+    ],
+    "alt": "Five crossed-out forces that break equilibrium, surrounding a stable group of allele markers.",
+    "tier": 1,
+    "videoId": "7S4WMwesMts"
+  },
+  {
+    "id": "bfc-098-hw-formula",
+    "lesson": 98,
+    "index": 384,
+    "term": "Hardy-Weinberg proportions",
+    "question": "How are allele frequencies related to expected genotypes?",
+    "definition": "For a gene with two alleles A and a, let p be the frequency of A and q the frequency of a. Then p + q = 1. Under Hardy-Weinberg assumptions, expected genotype frequencies are p² for AA, 2pq for Aa and q² for aa.",
+    "examples": [
+      "If p = 0.5 and q = 0.5, expected AA is 25%.",
+      "With the same values, Aa is 50% and aa is 25%."
+    ],
+    "alt": "Punnett square illustrating p=q=0.5, with four equal cells giving one AA, two Aa and one aa.",
+    "tier": 1,
+    "videoId": "7S4WMwesMts"
+  },
+  {
+    "id": "bfc-099-speciation",
+    "lesson": 99,
+    "index": 385,
+    "term": "Speciation",
+    "question": "What is speciation?",
+    "definition": "Speciation is the evolutionary process by which populations form distinct species. Reduced gene flow and inherited differences can accumulate until groups no longer reproduce together regularly. The process can take different amounts of time.",
+    "examples": [
+      "Island populations can diverge from their mainland relatives.",
+      "Separate plant populations can evolve reproductive barriers."
+    ],
+    "alt": "One population branches into two groups separated by a barrier and later showing different inherited traits.",
+    "tier": 1,
+    "videoId": "udZUaNKXbJA"
+  },
+  {
+    "id": "bfc-099-isolation",
+    "lesson": 99,
+    "index": 386,
+    "term": "Reproductive isolation",
+    "question": "How can reproductive isolation reduce gene flow?",
+    "definition": "Reproductive isolation means differences prevent or reduce successful reproduction between populations. These barriers may occur before fertilization, such as different mating times, or afterward if hybrid offspring have low survival or fertility.",
+    "examples": [
+      "Two insect populations breed at different times of year.",
+      "Some hybrids are less fertile than their parent populations."
+    ],
+    "alt": "One panel contrasts spring versus autumn breeding; another panel shows viable parental crosses but reduced fertile offspring between groups.",
+    "tier": 1,
+    "videoId": "udZUaNKXbJA"
+  },
+  {
+    "id": "bfc-099-geography",
+    "lesson": 99,
+    "index": 387,
+    "term": "Allopatric and sympatric speciation",
+    "question": "Must populations be geographically separate to form new species?",
+    "definition": "Allopatric speciation involves a physical barrier reducing gene flow between populations. Sympatric speciation occurs without a physical barrier, when reproductive isolation develops within the same geographic area. Both require divergence over time.",
+    "examples": [
+      "A river may separate animal populations.",
+      "Plants can become reproductively isolated in the same location after chromosome number changes."
+    ],
+    "alt": "A river divides beetle populations in one panel; two plant types remain in the same habitat but do not interbreed in the other.",
+    "tier": 1,
+    "videoId": "udZUaNKXbJA"
+  },
+  {
+    "id": "bfc-100-endosymbiosis",
+    "lesson": 100,
+    "index": 388,
+    "term": "Endosymbiotic theory",
+    "question": "What does endosymbiotic theory explain?",
+    "definition": "Endosymbiotic theory explains the bacterial origin of mitochondria and chloroplasts. Ancestors of these organelles formed stable relationships inside host cells. Over evolutionary time they became integrated parts of eukaryotic cells.",
+    "examples": [
+      "Mitochondria trace their ancestry to bacteria.",
+      "Chloroplasts trace their ancestry to photosynthetic bacteria."
+    ],
+    "alt": "A host cell containing a bacterial partner becomes a cell with integrated mitochondria; a later plant lineage acquires chloroplasts.",
+    "tier": 1,
+    "videoId": "FGnS-Xk0ZqU"
+  },
+  {
+    "id": "bfc-100-evidence-organelles",
+    "lesson": 100,
+    "index": 389,
+    "term": "Evidence for endosymbiosis",
+    "question": "What evidence connects mitochondria and chloroplasts with bacteria?",
+    "definition": "These organelles retain their own genetic material, reproduce by dividing and contain gene-expression machinery with bacterial affinities. Their double membranes and genetic relationships provide further support for a symbiotic bacterial origin.",
+    "examples": [
+      "Mitochondria retain a small DNA genome.",
+      "Chloroplasts have their own DNA and bacterial-related ribosomes."
+    ],
+    "alt": "Mitochondrion and chloroplast show double boundaries and circles representing organelle DNA beside a bacterium.",
+    "tier": 1,
+    "videoId": "FGnS-Xk0ZqU"
+  },
+  {
+    "id": "bfc-100-gene-transfer",
+    "lesson": 100,
+    "index": 390,
+    "term": "Organelle dependence",
+    "question": "Why can mitochondria and chloroplasts not usually live independently?",
+    "definition": "During evolution many ancestral bacterial genes were lost or transferred into the host nuclear genome. Modern organelles depend on proteins supplied by the host as well as the genes they retain. They are integrated cellular components rather than independent bacteria.",
+    "examples": [
+      "Many mitochondrial proteins are encoded in nuclear DNA.",
+      "Many chloroplast proteins are made using nuclear instructions and imported."
+    ],
+    "alt": "A nucleus sends proteins toward organelles while each organelle retains a small DNA circle.",
+    "tier": 1,
+    "videoId": "FGnS-Xk0ZqU"
+  },
+  {
+    "id": "bfc-101-human-evolution",
+    "lesson": 101,
+    "index": 391,
+    "term": "Ongoing human evolution",
+    "question": "Can human populations still evolve today?",
+    "definition": "Yes. Humans have inherited variation, reproduction and populations just like other organisms. Natural selection, gene flow, drift and new variation can continue to change genetic frequencies. Modern living conditions can change which evolutionary influences matter.",
+    "examples": [
+      "Some populations have variants associated with adult lactose digestion.",
+      "High-altitude populations can differ in inherited responses to low oxygen."
+    ],
+    "alt": "A human population with color-coded inherited variants changes through generations with environment and migration symbols.",
+    "tier": 1,
+    "videoId": "NTeOhj6dxsU"
+  },
+  {
+    "id": "bfc-101-evolution-rate",
+    "lesson": 101,
+    "index": 392,
+    "term": "Evolutionary rate",
+    "question": "Is evolution necessarily moving faster or slower in all humans?",
+    "definition": "There is no single universal speed for every gene or trait. Rates can vary with generation time, population size, migration, environmental changes and selection. Culture and medicine can alter selective pressures, but do not stop all genetic change.",
+    "examples": [
+      "Dietary shifts have influenced selection on lactose digestion in some populations.",
+      "Migration can change local variant frequencies without the same pattern worldwide."
+    ],
+    "alt": "Two conceptual gene-frequency plots show different rates and directions, not real human data.",
+    "tier": 1,
+    "videoId": "NTeOhj6dxsU"
+  },
+  {
+    "id": "bfc-101-humans-common",
+    "lesson": 101,
+    "index": 393,
+    "term": "Human common ancestry",
+    "question": "Do humans descend from the chimpanzees living today?",
+    "definition": "No. Humans and living chimpanzees share ancestral populations that lived millions of years ago. Both lineages continued evolving after separation. Human evolution is a branching history with extinct and living relatives, not a ladder toward perfection.",
+    "examples": [
+      "Humans and chimpanzees share many inherited features.",
+      "The fossil record includes extinct human relatives rather than a single straight line."
+    ],
+    "alt": "A branching ancestral tree splits to a modern human and modern chimpanzee, with smaller extinct side branches.",
+    "tier": 1,
+    "videoId": "NTeOhj6dxsU"
   }
 ];
