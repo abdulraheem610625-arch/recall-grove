@@ -7042,5 +7042,710 @@ export const COURSE_CARDS = [
     "alt": "A branching ancestral tree splits to a modern human and modern chimpanzee, with smaller extinct side branches.",
     "tier": 1,
     "videoId": "NTeOhj6dxsU"
+  },
+  {
+    "id": "bfc-102-species",
+    "lesson": 102,
+    "index": 394,
+    "term": "Species",
+    "question": "What is a species in the biological species concept?",
+    "definition": "A biological species is a group of natural populations whose members can potentially reproduce together and produce fertile offspring, and are substantially reproductively isolated from other groups. This concept works best for sexually reproducing organisms.",
+    "examples": [
+      "Different dog breeds belong to the same species.",
+      "Reproductively isolated bird groups may qualify as different species."
+    ],
+    "alt": "Two different-looking birds within one breeding group produce offspring; an isolated group is separated by a barrier.",
+    "tier": 1,
+    "videoId": "L3dkJVExfdE"
+  },
+  {
+    "id": "bfc-102-species-limits",
+    "lesson": 102,
+    "index": 395,
+    "term": "Limits of the species concept",
+    "question": "Why cannot one species definition cover every organism?",
+    "definition": "The biological species concept depends on sexual reproduction. It is difficult to apply to asexual organisms, extinct species and some populations that exchange genes despite differences. Scientists also use DNA, anatomy, ecology and ancestry when identifying species.",
+    "examples": [
+      "Many bacteria reproduce asexually, so breeding tests are not useful for defining their species.",
+      "Extinct animals can be classified from fossil and other evidence."
+    ],
+    "alt": "A dividing bacterial cell, a fossil shell and a DNA sequence represent alternatives to breeding evidence.",
+    "tier": 1,
+    "videoId": "L3dkJVExfdE"
+  },
+  {
+    "id": "bfc-102-hybrid",
+    "lesson": 102,
+    "index": 396,
+    "term": "Hybrid offspring",
+    "question": "Why can two different species sometimes produce a hybrid?",
+    "definition": "A hybrid is offspring from parents belonging to genetically distinct groups. Closely related species can sometimes reproduce, but their hybrids may have reduced fertility or survival. Occasional hybridization does not always erase species boundaries.",
+    "examples": [
+      "A horse and donkey can produce a mule, which is usually infertile.",
+      "Closely related plant species can sometimes form hybrids."
+    ],
+    "alt": "Two related parent groups converge to a hybrid; a red line indicates possible reduced fertility.",
+    "tier": 1,
+    "videoId": "L3dkJVExfdE"
+  },
+  {
+    "id": "bfc-102-identification",
+    "lesson": 102,
+    "index": 397,
+    "term": "Species identification",
+    "question": "Why is appearance alone not enough to identify a species?",
+    "definition": "Different species can look very similar, while members of one species can look quite different. Taxonomists combine physical features, genetic information and other evidence to identify organisms accurately.",
+    "examples": [
+      "Some closely related butterflies differ mainly in subtle wing patterns.",
+      "Male and female birds of one species can have very different plumage."
+    ],
+    "alt": "Two similar-looking animals differ genetically; two visibly different animals share a matching DNA label.",
+    "tier": 1,
+    "videoId": "L3dkJVExfdE"
+  },
+  {
+    "id": "bfc-103-taxonomy",
+    "lesson": 103,
+    "index": 398,
+    "term": "Taxonomy",
+    "question": "What is taxonomy?",
+    "definition": "Taxonomy is the science of naming, identifying and classifying organisms. It organizes the diversity of life into groups so scientists can communicate about organisms and compare their relationships.",
+    "examples": [
+      "A taxonomist identifies and names a newly recognized insect.",
+      "Museum collections group organisms by scientifically recognized classifications."
+    ],
+    "alt": "Biological specimens in organized groups, with labels representing the taxonomic catalog.",
+    "tier": 1,
+    "videoId": "DVouQRAKxYo"
+  },
+  {
+    "id": "bfc-103-ranks",
+    "lesson": 103,
+    "index": 399,
+    "term": "Taxonomic ranks",
+    "question": "What is the order of the standard classification ranks?",
+    "definition": "From broad to narrow, the commonly taught ranks are domain, kingdom, phylum, class, order, family, genus and species. Each narrower rank describes a more specific grouping within the larger groups.",
+    "examples": [
+      "Humans belong to domain Eukarya and kingdom Animalia.",
+      "The human genus is Homo and the species is Homo sapiens."
+    ],
+    "alt": "Eight narrowing bands from Domain to Species show the hierarchy from broad to specific.",
+    "tier": 1,
+    "videoId": "DVouQRAKxYo"
+  },
+  {
+    "id": "bfc-103-binomial",
+    "lesson": 103,
+    "index": 400,
+    "term": "Binomial nomenclature",
+    "question": "How is a scientific species name written?",
+    "definition": "A scientific species name usually has two words: the genus followed by the specific epithet. The genus starts with a capital letter, the epithet is lowercase, and both are normally italicized in print. Together they form the species name.",
+    "examples": [
+      "Homo sapiens names the modern human species.",
+      "Panthera leo names the lion."
+    ],
+    "alt": "Two biological icons paired with italicized scientific names and labeled genus and specific epithet.",
+    "tier": 1,
+    "videoId": "DVouQRAKxYo"
+  },
+  {
+    "id": "bfc-103-domains",
+    "lesson": 103,
+    "index": 401,
+    "term": "Three domains of life",
+    "question": "What are the three commonly taught domains of cellular life?",
+    "definition": "The three-domain classification groups cellular life into Bacteria, Archaea and Eukarya. Bacteria and archaea have no membrane-bound nucleus, while eukaryotic cells usually contain a nucleus and other membrane-bound compartments.",
+    "examples": [
+      "Many soil microbes belong to Bacteria.",
+      "Animals and plants belong to Eukarya."
+    ],
+    "alt": "A three-branched domain classification displays bacterial and archaeal cells and a nucleus-containing eukaryotic cell.",
+    "tier": 1,
+    "videoId": "DVouQRAKxYo"
+  },
+  {
+    "id": "bfc-104-tree",
+    "lesson": 104,
+    "index": 402,
+    "term": "Phylogenetic tree",
+    "question": "What does a phylogenetic tree represent?",
+    "definition": "A phylogenetic tree is a scientific hypothesis about evolutionary relationships. Branches represent lineages, and branch points represent shared ancestors or ancestral populations. The tree summarizes relationships inferred from evidence.",
+    "examples": [
+      "A tree can show relationships between living primate species.",
+      "A tree can compare related plant lineages."
+    ],
+    "alt": "A branching tree marks two related tips and an earlier common ancestor.",
+    "tier": 1,
+    "videoId": "cIQobFHFwcM"
+  },
+  {
+    "id": "bfc-104-node",
+    "lesson": 104,
+    "index": 403,
+    "term": "Branch point and common ancestor",
+    "question": "What does a node on an evolutionary tree show?",
+    "definition": "A node is a point where lineages meet when traced into the past. It represents a common ancestral population. Two tips that meet at a more recent node are more closely related on that tree than tips meeting at an older node.",
+    "examples": [
+      "Two closely related species can share a more recent ancestor.",
+      "A more distant species connects through an older branch point."
+    ],
+    "alt": "A tree with A, B and C shows B and C sharing a more recent highlighted node.",
+    "tier": 1,
+    "videoId": "cIQobFHFwcM"
+  },
+  {
+    "id": "bfc-104-tips",
+    "lesson": 104,
+    "index": 404,
+    "term": "Reading tree tips",
+    "question": "Does the position of tips across the page determine relatedness?",
+    "definition": "No. The order of tips across a page can often be rearranged by rotating a branch around its node without changing the relationship. Relatedness depends on shared branch points, not the distance between tip labels on the page.",
+    "examples": [
+      "Swapping two sister tips leaves their shared ancestor unchanged.",
+      "Two adjacent tip labels may have different evolutionary relationships than they appear."
+    ],
+    "alt": "Two differently arranged trees have the same topology: B and C form a pair on each.",
+    "tier": 1,
+    "videoId": "cIQobFHFwcM"
+  },
+  {
+    "id": "bfc-104-tree-evidence",
+    "lesson": 104,
+    "index": 405,
+    "term": "Evidence used in trees",
+    "question": "What evidence helps scientists build evolutionary trees?",
+    "definition": "Researchers compare inherited features and DNA or protein sequences across organisms. They use these comparisons to infer relationships, often alongside fossils. New evidence can lead to a revised tree.",
+    "examples": [
+      "Corresponding limb bones provide anatomical evidence.",
+      "Similar DNA sequences can support a common ancestry."
+    ],
+    "alt": "A fossil, a DNA sequence and animal structures converge onto an inferred branching evolutionary tree.",
+    "tier": 1,
+    "videoId": "cIQobFHFwcM"
+  },
+  {
+    "id": "bfc-105-dichotomous",
+    "lesson": 105,
+    "index": 406,
+    "term": "Dichotomous key",
+    "question": "What is a dichotomous identification key?",
+    "definition": "A dichotomous key helps identify an organism by asking a series of paired, mutually exclusive questions about observable features. Each choice directs the observer to another pair or to an identification.",
+    "examples": [
+      "An insect key might ask whether wings are present.",
+      "A leaf key might distinguish smooth and toothed leaf edges."
+    ],
+    "alt": "A branching key asks about legs, then jointed legs or wings, leading to illustrated organisms.",
+    "tier": 1,
+    "videoId": "wpKulkADzBk"
+  },
+  {
+    "id": "bfc-105-observation",
+    "lesson": 105,
+    "index": 407,
+    "term": "Using visible features",
+    "question": "What makes a good feature for an identification key?",
+    "definition": "A useful feature is clear, observable and distinguishes groups reliably. Choices should be unambiguous where possible, such as number of legs or a specific structure, rather than subjective impressions such as whether an animal looks pretty.",
+    "examples": [
+      "Six versus eight legs can distinguish adult insects and spiders.",
+      "A leaf may have smooth or toothed edges."
+    ],
+    "alt": "Two leaf shapes have clearly different edge patterns, contrasted with subjective color interpretation.",
+    "tier": 1,
+    "videoId": "wpKulkADzBk"
+  },
+  {
+    "id": "bfc-105-key-limits",
+    "lesson": 105,
+    "index": 408,
+    "term": "Limits of identification keys",
+    "question": "Why might a dichotomous key give the wrong answer?",
+    "definition": "A key works only for the organisms and features it covers. A specimen may be damaged, immature, unusual or ambiguous, and someone may choose the wrong branch. Additional evidence and updated references can improve confidence.",
+    "examples": [
+      "A broken insect leg can make counting legs misleading.",
+      "A juvenile plant may not have adult flowers needed by a key."
+    ],
+    "alt": "Damaged insect and immature plant show missing key features; question marks indicate uncertainty, not an invented identification.",
+    "tier": 1,
+    "videoId": "wpKulkADzBk"
+  },
+  {
+    "id": "bfc-106-porifera",
+    "lesson": 106,
+    "index": 409,
+    "term": "Porifera (sponges)",
+    "question": "What feature defines a sponge’s body structure?",
+    "definition": "Sponges are aquatic animals with bodies containing pores and channels through which water flows. They lack true organs like those of many other animals and often feed by filtering tiny particles from the passing water.",
+    "examples": [
+      "Sea sponges attach to rocks and filter seawater.",
+      "Glass sponges have skeletons built from silica structures."
+    ],
+    "alt": "A porous sponge with blue arrows showing water entering side pores and exiting larger top openings.",
+    "tier": 1,
+    "videoId": "3y1dTsyfNQ4"
+  },
+  {
+    "id": "bfc-106-cnidaria",
+    "lesson": 106,
+    "index": 410,
+    "term": "Cnidaria (stinging animals)",
+    "question": "What makes cnidarians different from other animals?",
+    "definition": "Cnidarians have specialized stinging cells, called cnidocytes, that help catch prey or defend them. Many show radial symmetry and have tentacles surrounding a mouth. Some live as attached polyps and others swim as medusae.",
+    "examples": [
+      "Jellyfish are medusa forms of cnidarians.",
+      "Corals and sea anemones are polyp forms."
+    ],
+    "alt": "A jellyfish and an attached polyp with tentacles and highlighted stinging cell markers.",
+    "tier": 1,
+    "videoId": "3y1dTsyfNQ4"
+  },
+  {
+    "id": "bfc-106-platyhelminthes",
+    "lesson": 106,
+    "index": 411,
+    "term": "Platyhelminthes (flatworms)",
+    "question": "How is a flatworm shaped and organized?",
+    "definition": "Flatworms are bilaterally symmetrical animals with flattened bodies. Many have relatively simple internal organization and lack a true body cavity. The group includes free-living and parasitic species.",
+    "examples": [
+      "Planarians are free-living flatworms.",
+      "Tapeworms are parasitic flatworms."
+    ],
+    "alt": "A broad flattened planarian is shown from above and in a thin side profile.",
+    "tier": 1,
+    "videoId": "3y1dTsyfNQ4"
+  },
+  {
+    "id": "bfc-106-nematoda",
+    "lesson": 106,
+    "index": 412,
+    "term": "Nematoda (roundworms)",
+    "question": "How are roundworms different from flatworms?",
+    "definition": "Nematodes have unsegmented, cylindrical bodies, often tapered at both ends. They possess a fluid-filled body cavity and a complete digestive tract in typical forms. Many are free-living; others are parasites.",
+    "examples": [
+      "Soil nematodes are common free-living roundworms.",
+      "Some roundworm species are parasitic."
+    ],
+    "alt": "Roundworm is shown as a tapered tube and circular body cross-section, contrasted against flatworm cross-section.",
+    "tier": 1,
+    "videoId": "3y1dTsyfNQ4"
+  },
+  {
+    "id": "bfc-106-annelida",
+    "lesson": 106,
+    "index": 413,
+    "term": "Annelida (segmented worms)",
+    "question": "What is a visible feature of annelids?",
+    "definition": "Annelids are segmented worms. Their bodies consist of repeated segments, and many have a true body cavity. Segmentation allows different body regions to coordinate movement and other functions.",
+    "examples": [
+      "Earthworms are segmented annelids.",
+      "Bristleworms are marine annelids."
+    ],
+    "alt": "A curved earthworm has repeated segment boundaries highlighted, with an enlarged group of segments.",
+    "tier": 1,
+    "videoId": "3y1dTsyfNQ4"
+  },
+  {
+    "id": "bfc-106-mollusca",
+    "lesson": 106,
+    "index": 414,
+    "term": "Mollusca (mollusks)",
+    "question": "What body features are common across mollusks?",
+    "definition": "Mollusks are soft-bodied animals. Many have a muscular foot, a mantle that can secrete a shell, and a mass of internal organs. Shells are present in many but not all species; structures may be strongly modified in different groups.",
+    "examples": [
+      "A snail moves with a muscular foot beneath its shell.",
+      "An octopus is a mollusk with a highly modified foot forming arms."
+    ],
+    "alt": "A snail labeled shell and foot is contrasted with an octopus whose flexible arms derive from the foot.",
+    "tier": 1,
+    "videoId": "3y1dTsyfNQ4"
+  },
+  {
+    "id": "bfc-106-arthropoda",
+    "lesson": 106,
+    "index": 415,
+    "term": "Arthropoda (jointed legs)",
+    "question": "What are the key features of arthropods?",
+    "definition": "Arthropods have jointed appendages, a segmented body and an external skeleton. Many groups shed the old external skeleton as they grow. The group includes insects, spiders, crustaceans and many other animals.",
+    "examples": [
+      "A beetle has six jointed legs and an exoskeleton.",
+      "A crab has jointed walking legs and a hard outer covering."
+    ],
+    "alt": "A beetle and crab display jointed limbs and protective body coverings, with visible joint markers.",
+    "tier": 1,
+    "videoId": "3y1dTsyfNQ4"
+  },
+  {
+    "id": "bfc-106-echinoderms",
+    "lesson": 106,
+    "index": 416,
+    "term": "Echinodermata",
+    "question": "What features distinguish echinoderms?",
+    "definition": "Echinoderms are marine animals that typically have an internal skeleton, a water vascular system and adult five-part radial body organization. Many use tube feet for movement, feeding or attachment. Their larvae have bilateral organization.",
+    "examples": [
+      "Sea stars use tube feet for movement and feeding.",
+      "Sea urchins have a spiny skeleton."
+    ],
+    "alt": "A five-armed sea star and a round sea urchin with spines; the sea star shows repeated radial symmetry.",
+    "tier": 1,
+    "videoId": "3y1dTsyfNQ4"
+  },
+  {
+    "id": "bfc-106-chordata",
+    "lesson": 106,
+    "index": 417,
+    "term": "Chordata",
+    "question": "What characteristics define chordates?",
+    "definition": "Chordates have, at some stage of life, a flexible supporting notochord, a dorsal hollow nerve cord, pharyngeal slits or related structures, and a tail extending beyond the anus. Vertebrates are a major subgroup, but not all chordates have backbones.",
+    "examples": [
+      "Fish and mammals are vertebrate chordates.",
+      "Tunicates have chordate characteristics during their larval stage."
+    ],
+    "alt": "A generic chordate body shows a dorsal nerve cord, notochord and tail, then contrasts fish and tunicate larva.",
+    "tier": 1,
+    "videoId": "3y1dTsyfNQ4"
+  },
+  {
+    "id": "bfc-107-bacteria",
+    "lesson": 107,
+    "index": 418,
+    "term": "Bacteria",
+    "question": "What basic structure do bacterial cells have?",
+    "definition": "Bacteria are microscopic, single-celled prokaryotes. They have DNA, ribosomes and a plasma membrane, but no membrane-bound nucleus. Many also have a cell wall, and some have additional structures such as a flagellum.",
+    "examples": [
+      "Some bacteria live in soil and help recycle nutrients.",
+      "Some bacteria help ferment foods such as yogurt."
+    ],
+    "alt": "A rod-shaped bacterium is labeled with DNA region, ribosomes, wall and membrane, and flagellum.",
+    "tier": 1,
+    "videoId": "ORB866QSGv8"
+  },
+  {
+    "id": "bfc-107-shapes",
+    "lesson": 107,
+    "index": 419,
+    "term": "Bacterial shapes",
+    "question": "What are three common bacterial cell shapes?",
+    "definition": "Bacteria often have spherical, rod-like or curved and spiral shapes. These forms can help describe bacteria, but shape alone cannot determine species, biological function or disease-causing ability.",
+    "examples": [
+      "Spherical bacteria are called cocci.",
+      "Rod-shaped bacteria are described as bacilli."
+    ],
+    "alt": "Spherical cocci, short rod-shaped bacilli and spiral cells are shown in separate groups.",
+    "tier": 1,
+    "videoId": "ORB866QSGv8"
+  },
+  {
+    "id": "bfc-107-binary-fission",
+    "lesson": 107,
+    "index": 420,
+    "term": "Binary fission",
+    "question": "How do many bacteria reproduce?",
+    "definition": "Many bacteria reproduce asexually by growing, copying their genetic material and dividing into two daughter cells. The process is called binary fission. Descendants are generally genetically similar unless changes such as mutation occur.",
+    "examples": [
+      "A single bacterial cell can produce two daughter cells.",
+      "Many bacteria reproduce by binary fission when conditions support growth."
+    ],
+    "alt": "One bacterial cell copies DNA, develops a division boundary and becomes two cells.",
+    "tier": 1,
+    "videoId": "ORB866QSGv8"
+  },
+  {
+    "id": "bfc-107-bacterial-roles",
+    "lesson": 107,
+    "index": 421,
+    "term": "Bacterial roles",
+    "question": "Are all bacteria harmful to humans?",
+    "definition": "No. Bacteria perform many essential ecological and biological functions. Some live harmlessly or beneficially in and around us, while others can cause disease. Effects depend on the specific organism, its surroundings and the host.",
+    "examples": [
+      "Helpful gut bacteria contribute to digestion and metabolism.",
+      "Soil bacteria recycle nutrients from organic matter."
+    ],
+    "alt": "A bacterial cell is surrounded by gut, soil and food fermentation icons; a fourth warning marker indicates some cause disease.",
+    "tier": 1,
+    "videoId": "ORB866QSGv8"
+  },
+  {
+    "id": "bfc-108-archaea",
+    "lesson": 108,
+    "index": 422,
+    "term": "Archaea",
+    "question": "What are archaea?",
+    "definition": "Archaea form a major group of single-celled organisms without a membrane-bound nucleus. Although they can resemble bacteria under a microscope, their genetic history and several biochemical traits differ. Many live in ordinary environments as well as extreme ones.",
+    "examples": [
+      "Some archaea live in oceans and soils.",
+      "Some methane-producing archaea live in oxygen-poor environments."
+    ],
+    "alt": "Archaeal and bacterial cell silhouettes have DNA but different colored membranes, emphasizing separate lineages.",
+    "tier": 1,
+    "videoId": "VGcT1-XaWgk"
+  },
+  {
+    "id": "bfc-108-extremophiles",
+    "lesson": 108,
+    "index": 423,
+    "term": "Extremophiles",
+    "question": "Are all archaea extremophiles?",
+    "definition": "No. Some archaea tolerate very hot, highly salty or other unusual conditions, and are called extremophiles. But many archaea inhabit ordinary environments, including seawater and soils. The name Archaea does not mean they all live in extremes.",
+    "examples": [
+      "Some archaea live in salt lakes.",
+      "Many other archaea live in regular marine environments."
+    ],
+    "alt": "Three habitat scenes show steaming hot spring, salty lake and ordinary ocean water containing archaea.",
+    "tier": 1,
+    "videoId": "VGcT1-XaWgk"
+  },
+  {
+    "id": "bfc-108-archaea-bacteria",
+    "lesson": 108,
+    "index": 424,
+    "term": "Archaea vs bacteria",
+    "question": "Why are archaea not simply a type of bacterium?",
+    "definition": "Both groups contain cells that lack nuclei, but their membrane chemistry, some cellular machinery and evolutionary relationships are different. Modern classification distinguishes them as separate major groups.",
+    "examples": [
+      "Archaea generally have membranes with characteristic ether-linked lipids.",
+      "Bacteria generally have different membrane lipid linkages and many have peptidoglycan-containing walls."
+    ],
+    "alt": "Bacterial and archaeal membranes are magnified to show distinct schematic lipid structures and wall layer.",
+    "tier": 1,
+    "videoId": "VGcT1-XaWgk"
+  },
+  {
+    "id": "bfc-109-protists",
+    "lesson": 109,
+    "index": 425,
+    "term": "Protists",
+    "question": "What does the term protist describe?",
+    "definition": "Protists are a diverse collection of eukaryotic organisms that are not classified as animals, plants or fungi in the usual teaching framework. Many are single-celled, but some form large or multicellular structures. They do not form one simple evolutionary group.",
+    "examples": [
+      "Amoebas are protists that often move using cell extensions.",
+      "Many algae such as kelp and some microscopic algae are commonly grouped with protists."
+    ],
+    "alt": "An amoeba, a microscopic flagellate-like alga and a kelp-like algal form illustrate protist diversity.",
+    "tier": 1,
+    "videoId": "zK7Ckmxxqds"
+  },
+  {
+    "id": "bfc-109-protist-movement",
+    "lesson": 109,
+    "index": 426,
+    "term": "Movement in protists",
+    "question": "How do some single-celled protists move?",
+    "definition": "Different protists use different structures for movement. Amoebas extend pseudopods, some swim with one or more flagella, and ciliates use many tiny beating cilia. Not every protist moves in the same way.",
+    "examples": [
+      "Amoebas extend changing parts of their cell body.",
+      "Paramecia move through water using cilia."
+    ],
+    "alt": "Amoeba with a cell extension, flagellated cell with a long filament, and ciliate with small hair-like structures.",
+    "tier": 1,
+    "videoId": "zK7Ckmxxqds"
+  },
+  {
+    "id": "bfc-109-fungi",
+    "lesson": 109,
+    "index": 427,
+    "term": "Fungi",
+    "question": "How do fungi obtain nutrients?",
+    "definition": "Fungi are eukaryotes that absorb nutrients from their surroundings. Many release enzymes to break down material outside their body and then absorb the smaller products. Fungi generally have cell walls containing chitin rather than the plant cell-wall polymer cellulose.",
+    "examples": [
+      "Mushrooms help break down organic matter.",
+      "Yeasts use available sugars as food sources."
+    ],
+    "alt": "A fungus with branching threads releases enzymes toward organic matter and absorbs nutrients back.",
+    "tier": 1,
+    "videoId": "zK7Ckmxxqds"
+  },
+  {
+    "id": "bfc-109-yeast-hyphae",
+    "lesson": 109,
+    "index": 428,
+    "term": "Yeast, hyphae and mycelium",
+    "question": "How do unicellular and filamentous fungi differ in appearance?",
+    "definition": "Yeast forms are mainly single cells. Many filamentous fungi have long tube-like threads called hyphae. A branching network of hyphae is called a mycelium. Some fungal organisms can change growth form depending on conditions.",
+    "examples": [
+      "Baker’s yeast can grow as individual cells.",
+      "A mushroom-producing fungus grows a network of hyphae in its substrate."
+    ],
+    "alt": "Budding yeast cell on one side and branching hyphae forming a mycelium network on the other.",
+    "tier": 1,
+    "videoId": "zK7Ckmxxqds"
+  },
+  {
+    "id": "bfc-110-virus",
+    "lesson": 110,
+    "index": 429,
+    "term": "Virus",
+    "question": "What is a virus?",
+    "definition": "A virus is a tiny infectious particle containing genetic material, either DNA or RNA, enclosed in a protein shell. Some have a lipid envelope. Viruses lack many cellular structures and cannot make new virus particles without a suitable host cell.",
+    "examples": [
+      "Plant viruses can affect plant cells.",
+      "Bacteriophages are viruses that infect bacteria."
+    ],
+    "alt": "An enveloped virus is labeled with genetic material, protein capsid and outer envelope.",
+    "tier": 1,
+    "videoId": "8FqlTslU22s"
+  },
+  {
+    "id": "bfc-110-virus-cell",
+    "lesson": 110,
+    "index": 430,
+    "term": "Viruses vs cells",
+    "question": "Why are viruses usually not considered living cells?",
+    "definition": "Viruses contain genetic information and can evolve, but they do not contain a complete cellular system for metabolism or independent reproduction. They rely on host cells to make new particles. They are biologically important even though they are not cells.",
+    "examples": [
+      "A bacterium can often grow and divide independently.",
+      "A virus requires a suitable host cell for reproduction."
+    ],
+    "alt": "A bacterial cell with DNA and ribosomes is compared with a small virus particle containing a genome and shell.",
+    "tier": 1,
+    "videoId": "8FqlTslU22s"
+  },
+  {
+    "id": "bfc-110-host",
+    "lesson": 110,
+    "index": 431,
+    "term": "Viral host dependence",
+    "question": "Why does a virus need a host?",
+    "definition": "Viruses depend on living cells for much of the machinery that produces proteins and copies genetic material. A susceptible host provides a cellular environment that allows certain viruses to reproduce. Outside suitable hosts, virus particles cannot independently multiply.",
+    "examples": [
+      "Plant viruses depend on plant cells.",
+      "Viruses that infect bacteria depend on susceptible bacterial cells."
+    ],
+    "alt": "A virus particle outside a cell is contrasted with a suitable host cell containing cellular machinery and virus particles.",
+    "tier": 1,
+    "videoId": "8FqlTslU22s"
+  },
+  {
+    "id": "bfc-110-specificity",
+    "lesson": 110,
+    "index": 432,
+    "term": "Virus host specificity",
+    "question": "Why do viruses infect particular hosts or tissues?",
+    "definition": "The ability of a virus to infect a cell depends in part on compatible cell surface structures and internal conditions. Many viruses therefore infect particular host organisms or tissue types, although their host ranges differ.",
+    "examples": [
+      "Bacteriophages infect susceptible bacteria.",
+      "Some plant viruses affect particular kinds of plants."
+    ],
+    "alt": "A virus fits a matching conceptual receptor on one cell but not a mismatched cell surface.",
+    "tier": 1,
+    "videoId": "8FqlTslU22s"
+  },
+  {
+    "id": "bfc-111-antibiotic",
+    "lesson": 111,
+    "index": 433,
+    "term": "Antibiotic",
+    "question": "What does an antibiotic do?",
+    "definition": "An antibiotic is a medicine that kills bacteria or stops their growth. Different antibiotics act on different bacterial features. They do not treat viral infections, and unnecessary use can cause side effects and promote resistance.",
+    "examples": [
+      "Some antibiotics are used by clinicians for specific bacterial infections.",
+      "Antibiotics do not treat the common cold, which is viral."
+    ],
+    "alt": "A bacteria icon is marked as a possible antibiotic target; a virus icon is marked not targeted by antibiotics.",
+    "tier": 1,
+    "videoId": "uVUf_pt7Sh0"
+  },
+  {
+    "id": "bfc-111-antiviral",
+    "lesson": 111,
+    "index": 434,
+    "term": "Antiviral medicine",
+    "question": "How are antiviral medicines different from antibiotics?",
+    "definition": "Antiviral medicines target some processes used by particular viruses and can reduce viral reproduction or its effects. They are not the same as antibiotics, and not every antiviral works against every virus. Treatment depends on the specific condition and medicine.",
+    "examples": [
+      "Some approved medicines are used to treat certain influenza infections.",
+      "Some antiviral treatments are used to control chronic viral infections."
+    ],
+    "alt": "A virus conceptual process is inhibited by an antiviral stop marker, contrasted with unaffected bacterial cells.",
+    "tier": 1,
+    "videoId": "uVUf_pt7Sh0"
+  },
+  {
+    "id": "bfc-111-vaccines",
+    "lesson": 111,
+    "index": 435,
+    "term": "Vaccines",
+    "question": "How does vaccination prepare the immune system?",
+    "definition": "A vaccine exposes the immune system to selected antigens or genetic instructions that allow an antigen to be made. This can train immune responses and create immune memory, helping the body respond more effectively to a later encounter. Vaccines do not guarantee every infection is prevented.",
+    "examples": [
+      "A vaccine may train the immune response to a specific viral antigen.",
+      "Immune memory can help a response develop more quickly upon later exposure."
+    ],
+    "alt": "An antigen signal activates immune cells, followed by memory cells that respond to later exposure.",
+    "tier": 1,
+    "videoId": "uVUf_pt7Sh0"
+  },
+  {
+    "id": "bfc-111-treatment-prevention",
+    "lesson": 111,
+    "index": 436,
+    "term": "Treatment vs prevention",
+    "question": "How do antibiotics, antivirals and vaccines serve different roles?",
+    "definition": "Antibiotics act against susceptible bacteria. Antivirals act against certain viruses. Vaccines train the immune system and are usually used to reduce future disease risk, although some are used in special post-exposure settings. These tools are not interchangeable.",
+    "examples": [
+      "A bacterial infection may be treated with a suitable antibiotic.",
+      "Vaccination can reduce the risk of future disease."
+    ],
+    "alt": "A three-column visual shows antibiotic targeting a bacterium, antiviral targeting a virus, and vaccine training immune memory.",
+    "tier": 1,
+    "videoId": "uVUf_pt7Sh0"
+  },
+  {
+    "id": "bfc-112-resistance",
+    "lesson": 112,
+    "index": 437,
+    "term": "Antibiotic resistance",
+    "question": "What does antibiotic resistance mean?",
+    "definition": "Resistance means bacteria can survive or grow in the presence of an antibiotic that would otherwise be effective against susceptible bacteria. It is a property of the microorganisms, not the person’s body becoming used to the drug.",
+    "examples": [
+      "A formerly effective antibiotic may not work against a resistant bacterial isolate.",
+      "A person may carry both susceptible and resistant bacteria."
+    ],
+    "alt": "Susceptible bacteria are marked as inhibited while resistant bacteria remain; a label emphasizes that microbes, not people, become resistant.",
+    "tier": 1,
+    "videoId": "znnp-Ivj2ek"
+  },
+  {
+    "id": "bfc-112-selection-resistance",
+    "lesson": 112,
+    "index": 438,
+    "term": "Natural selection and resistance",
+    "question": "How can antibiotic use select resistant bacteria?",
+    "definition": "Bacterial populations may contain inherited differences affecting antibiotic susceptibility. When susceptible bacteria are inhibited, resistant ones can survive and leave descendants. Over generations, resistance can become more common. This is natural selection, not bacteria deciding to change.",
+    "examples": [
+      "A small resistant fraction may become more common after antibiotic exposure.",
+      "Avoidable antibiotic use can contribute to the spread of resistant populations."
+    ],
+    "alt": "A mixed group becomes mainly resistant-purple bacterial icons after susceptible-green bacteria are inhibited.",
+    "tier": 1,
+    "videoId": "znnp-Ivj2ek"
+  },
+  {
+    "id": "bfc-112-spread",
+    "lesson": 112,
+    "index": 439,
+    "term": "Resistance can spread",
+    "question": "How can resistance become more widespread?",
+    "definition": "Resistant bacteria can reproduce and pass inherited variants to their descendants. Resistance-related genetic information can sometimes move between bacteria as well. Resistant infections may also spread from place to place. Exact mechanisms differ among bacteria.",
+    "examples": [
+      "A resistant bacterial population can expand.",
+      "Resistant bacteria can spread between people or through contaminated environments."
+    ],
+    "alt": "Resistant bacterial icons branch into descendants and a separate arrow shows movement between communities.",
+    "tier": 1,
+    "videoId": "znnp-Ivj2ek"
+  },
+  {
+    "id": "bfc-112-prevention",
+    "lesson": 112,
+    "index": 440,
+    "term": "Preventing resistance",
+    "question": "Why is responsible antibiotic use important?",
+    "definition": "Unnecessary antibiotic exposure can promote resistance. Infection prevention, vaccination when recommended, appropriate clinical prescribing and using medicines exactly as a healthcare professional directs can help reduce avoidable exposure and transmission. Antibiotics should not be shared or saved for self-treatment.",
+    "examples": [
+      "Hand hygiene can reduce some infections and antibiotic need.",
+      "A healthcare professional can decide whether a specific infection requires antibiotics."
+    ],
+    "alt": "A shield over a bacterial group is supported by hygiene, professional care and vaccination icons.",
+    "tier": 1,
+    "videoId": "znnp-Ivj2ek"
   }
 ];
