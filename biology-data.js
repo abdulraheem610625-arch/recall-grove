@@ -1157,5 +1157,17 @@ export const BIOLOGY_CARDS = [
   ],
   "alt": "diagnosis: Health condition, medicine: Treatment, person: Improved function",
   "pronunciation": false
+ },
+ {
+  "id": "term-four-horsemen-of-chronic-disease",
+  "term": "Four Horsemen of Chronic Disease",
+  "question": "What are the four horsemen?",
+  "definition": "A term popularized by longevity physician Peter Attia for four broad groups of chronic diseases that can shorten life or reduce health in older age: cardiovascular disease (heart and blood vessel disease), cancer (uncontrolled growth of abnormal cells), neurodegenerative disease (progressive damage to nerve cells), and metabolic disease (problems with how the body handles energy, such as type 2 diabetes). This is a framework for thinking about long-term health; the four groups can overlap.",
+  "examples": [
+   "A heart attack caused by a blocked coronary artery belongs to the cardiovascular group.",
+   "Alzheimer’s disease belongs to the neurodegenerative group, while type 2 diabetes belongs to the metabolic group."
+  ],
+  "alt": "Four panels show the heart and blocked artery, abnormal cancer cells, damaged brain neurons, and glucose and insulin resistance.",
+  "pronunciation": false
  }
 ];
