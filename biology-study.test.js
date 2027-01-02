@@ -7,11 +7,11 @@ import {emptyGeography,nextCountry,saveCountryReview,undoCountryReview} from './
 
 test('all 53 Biology & Society terms have distinct stable IDs, two examples, and answer illustrations',async()=>{
  const ids='amygdala hippocampus homozygous heterozygous diploid haploid monohybrid-cross dihybrid-cross prokaryotic-cells eukaryotic-cells transcription ribosomes amino-acid gregor-mendel zygosity anthropology estrus egalitarian dimorphism internal-fertilization clitoris vulva ovary ovulation ovum estrogen uterus infanticide copulation paternity lactating promiscuous fecundity-vs-fertility pathogen agrarian exogamy contraception epidemic pandemic demographics paganism anarchy kinship polyandry nuptiality matrilineal matriarchal matrilocality patrilocality coverture descent-in-kinship environmental-footprint epilepsy'.split(' ');
- assert.deepEqual(BIOLOGY_CARDS.map(c=>c.id),ids);
- assert.equal(new Set(BIOLOGY_CARDS.map(c=>c.term)).size,53);
+ assert.deepEqual(BIOLOGY_CARDS.slice(0,53).map(c=>c.id),ids);
+ assert.equal(new Set(BIOLOGY_CARDS.map(c=>c.term)).size,BIOLOGY_CARDS.length);
  assert.deepEqual(BIOLOGY_CARDS.filter(c=>c.anatomy).map(c=>c.id),['amygdala','hippocampus']);
  const folder=new URL('./public/biology-society/',import.meta.url);
- assert.deepEqual((await readdir(folder)).sort(),ids.map(id=>id+'.svg').sort());
+ assert.deepEqual((await readdir(folder)).sort(),BIOLOGY_CARDS.map(c=>c.id+'.svg').sort());
  for(const card of BIOLOGY_CARDS){
   assert.ok(card.definition.length>60&&card.alt);
   assert.equal(card.examples.length,2);

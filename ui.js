@@ -3,6 +3,7 @@ import {prepareCardImage} from './card-edit.js';
 import {dailyProgress,dailyQueue,studyOverview,recordDaily,undoDailyCount,cardsForMinutes,MAX_MINUTES,adjustMixTarget,awardDailySticker} from './daily-study.js';
 import DOMPurify from 'dompurify';
 import {photonDiagram} from './photon-diagrams.js';
+import {vocabularyDiagram} from './vocabulary-terminology.js';
 import {photonAnswer} from './photon-answers.js';
 import { blank,dueCards,choices,applyReview,undoReview,GRADES,importText,parseBackup,backup,exportCSV,readRepoCards,mergeRepoCards } from './core.js';
 import { load,save } from './storage.js';
@@ -308,7 +309,7 @@ let browseDeck=null;
 function cardPictures(deck,card,back,lazy=false){
  const image=cardEdit(deck,card)[back?'backImage':'frontImage'];
  if(image)return [studyImage(image,'Custom '+(back?'answer':'question')+' image',lazy)];
- const diagram=back&&photonDiagram(card.deck,plain(card.front));
+ const diagram=back&&(photonDiagram(card.deck,plain(card.front))||vocabularyDiagram(card.deck,rich(card.front).querySelector('[title="RG Vocabulary Term"]')?.textContent??plain(card.front)));
  if(diagram){
   const frame=studyImage(diagram,plain(card.front)+' — answer diagram',lazy);
   frame.classList.add('photon-diagram');

@@ -533,5 +533,629 @@ export const BIOLOGY_CARDS = [
    "Another person may have stiffening and jerking movements during a seizure. These examples describe possible experiences."
   ],
   "alt": "Epilepsy illustration showing Seizure experiences vary, Awareness changes, Movement changes, Sensory changes."
+ },
+ {
+  "id": "term-haemoglobin",
+  "term": "Haemoglobin",
+  "question": "What does it mean?",
+  "definition": "A protein inside red blood cells that contains iron and binds oxygen. It allows blood to carry oxygen from the lungs to tissues, where oxygen is released for energy production.",
+  "examples": [
+   "Haemoglobin picks up oxygen in the lungs.",
+   "During exercise, working muscles receive oxygen from haemoglobin."
+  ],
+  "alt": "lungs: Oxygen pickup, blood: Haemoglobin carries oxygen, muscle: Oxygen delivered",
+  "pronunciation": true
+ },
+ {
+  "id": "term-metabolic-health",
+  "term": "Metabolic health",
+  "question": "What does it mean?",
+  "definition": "How well the body regulates energy, blood glucose, blood fats and other metabolic processes. It includes the ability to use nutrients and respond to insulin effectively.",
+  "examples": [
+   "Healthy insulin signaling helps move glucose into cells.",
+   "Blood glucose and lipid measurements can provide information about metabolic health."
+  ],
+  "alt": "food: Nutrients, blood: Glucose regulation, cell: Energy use",
+  "pronunciation": false
+ },
+ {
+  "id": "term-viral-vs-bacterial-illness",
+  "term": "Viral vs bacterial illness",
+  "question": "What does it mean?",
+  "definition": "Viral illnesses are caused by viruses that reproduce using host cells, while bacterial illnesses are caused by bacteria. Treatments differ according to the pathogen; antibiotics act against susceptible bacteria, not viruses.",
+  "examples": [
+   "Influenza is a viral illness.",
+   "Strep throat is generally a bacterial infection."
+  ],
+  "alt": "virus: Virus needs host cell, bacteria: Bacterium can divide, medicine: Different treatments",
+  "pronunciation": false
+ },
+ {
+  "id": "term-homogeneous-vs-heterogeneous",
+  "term": "Homogeneous vs heterogeneous",
+  "question": "What does it mean?",
+  "definition": "Homogeneous means that parts of a material or group are fairly uniform, while heterogeneous means they contain noticeably different components. The distinction helps scientists describe mixtures, populations and samples.",
+  "examples": [
+   "Salt dissolved evenly in water is a homogeneous mixture.",
+   "A mixture of sand and water is heterogeneous."
+  ],
+  "alt": "mix: Uniform composition, mix2: Different components, microscope: Compare samples",
+  "pronunciation": true
+ },
+ {
+  "id": "term-menopause",
+  "term": "Menopause",
+  "question": "What does it mean?",
+  "definition": "The stage of life when menstrual periods permanently stop because ovarian reproductive function changes. It is usually identified after 12 months without a menstrual period when other causes are excluded.",
+  "examples": [
+   "A woman may experience hot flashes around menopause.",
+   "Menopause is associated with changes in ovarian hormone production."
+  ],
+  "alt": "ovary: Ovarian follicles decline, hormone: Hormone levels change, calendar: Periods stop",
+  "pronunciation": true
+ },
+ {
+  "id": "term-dementia",
+  "term": "Dementia",
+  "question": "What does it mean?",
+  "definition": "A group of conditions in which declining thinking, memory or other cognitive abilities interfere with daily life. Alzheimer's disease is one cause, but dementia can also result from other diseases affecting the brain.",
+  "examples": [
+   "A person with dementia may struggle to follow familiar instructions.",
+   "Vascular brain damage can cause dementia."
+  ],
+  "alt": "brain: Brain changes, memory: Memory difficulties, person: Daily activities affected",
+  "pronunciation": false
+ },
+ {
+  "id": "term-centenarian",
+  "term": "Centenarian",
+  "question": "What does it mean?",
+  "definition": "A person who is at least 100 years old. Researchers may study centenarians to understand variation in longevity and health throughout life.",
+  "examples": [
+   "A person celebrating their 100th birthday is a centenarian.",
+   "Scientists may compare health patterns among centenarians."
+  ],
+  "alt": "person: Adult, calendar: 100 years, person: Centenarian",
+  "pronunciation": true
+ },
+ {
+  "id": "term-why-are-mice-used-in-human-biological-research",
+  "term": "Why are mice used in human biological research?",
+  "question": "What does it mean?",
+  "definition": "Chimpanzees are evolutionarily closer to humans than mice are. Mice are widely used because they share many genes and organs with humans, reproduce quickly and can be studied under controlled conditions. Mouse findings must still be tested for relevance to humans.",
+  "examples": [
+   "Mice can help investigate how a gene affects metabolism.",
+   "Researchers use mouse models to study disease mechanisms before human studies."
+  ],
+  "alt": "human: Human, primate: Chimp closer relative, mouse: Practical model",
+  "pronunciation": false
+ },
+ {
+  "id": "term-normal-adult-blood-pressure",
+  "term": "Normal adult blood pressure",
+  "question": "What does it mean?",
+  "definition": "Blood pressure measures the force of blood against artery walls. Systolic pressure is the higher number during heart contraction and diastolic pressure is the lower number between beats. In common adult guidelines, normal is below 120 systolic and below 80 diastolic, in mm Hg; interpretation depends on repeated measurements and individual circumstances.",
+  "examples": [
+   "A reading of 116/76 is within the usual normal adult category.",
+   "Exercise can temporarily raise blood pressure."
+  ],
+  "alt": "heart: Contraction, artery: Pressure, gauge: 116 / 76 mm Hg",
+  "pronunciation": false
+ },
+ {
+  "id": "term-neurodegenerative-disease",
+  "term": "Neurodegenerative disease",
+  "question": "What does it mean?",
+  "definition": "A condition involving progressive deterioration of nerve cells or their function. This can affect movement, memory or other nervous system abilities depending on the areas involved.",
+  "examples": [
+   "Alzheimer's disease affects memory and cognition.",
+   "Parkinson's disease can affect movement."
+  ],
+  "alt": "neuron: Healthy neuron, neuron2: Progressive damage, brain: Function affected",
+  "pronunciation": true
+ },
+ {
+  "id": "term-cardiovascular-vs-cerebrovascular",
+  "term": "Cardiovascular vs cerebrovascular",
+  "question": "What does it mean?",
+  "definition": "Cardiovascular refers to the heart and blood vessels throughout the body. Cerebrovascular specifically refers to blood vessels supplying the brain. Both are concerned with blood flow and vascular health.",
+  "examples": [
+   "A heart attack involves the cardiovascular system.",
+   "A stroke may result from a cerebrovascular problem."
+  ],
+  "alt": "heart: Heart circulation, artery: Blood vessels, brain: Brain circulation",
+  "pronunciation": false
+ },
+ {
+  "id": "term-metabolic-dysfunction",
+  "term": "Metabolic dysfunction",
+  "question": "What does it mean?",
+  "definition": "A disturbance in normal metabolic processes such as blood glucose regulation, fat handling or energy production. The term describes a problem rather than one single disease.",
+  "examples": [
+   "Insulin resistance can cause impaired glucose regulation.",
+   "Abnormal lipid metabolism can affect blood fat levels."
+  ],
+  "alt": "food: Nutrients, cell: Energy processing, blood: Poor regulation",
+  "pronunciation": false
+ },
+ {
+  "id": "term-mendelian-randomization-mr",
+  "term": "Mendelian randomization (MR)",
+  "question": "What does it mean?",
+  "definition": "A research method that uses genetic variants associated with an exposure to investigate whether that exposure may causally affect an outcome. Its conclusions depend on assumptions, including that the variants influence the outcome through the exposure of interest.",
+  "examples": [
+   "Researchers can study whether genetically influenced cholesterol relates to heart disease.",
+   "MR can investigate whether a risk factor has a causal role in a health outcome."
+  ],
+  "alt": "dna: Genetic variant, blood: Exposure, heart: Outcome",
+  "pronunciation": true
+ },
+ {
+  "id": "term-randomized-controlled-trial",
+  "term": "Randomized controlled trial",
+  "question": "What does it mean?",
+  "definition": "A study in which participants are assigned by chance to different groups, such as a treatment and a comparison group. Random assignment helps balance existing differences and makes it easier to examine the effects of the intervention.",
+  "examples": [
+   "A trial may compare a medication with a placebo.",
+   "Participants may be randomly assigned to two exercise programs."
+  ],
+  "alt": "group: Participants, random: Random assignment, group2: Compare outcomes",
+  "pronunciation": false
+ },
+ {
+  "id": "term-epidemiology",
+  "term": "Epidemiology",
+  "question": "What does it mean?",
+  "definition": "The study of the distribution and causes of health conditions in populations. It examines who is affected, where and when, and what factors may influence disease risk.",
+  "examples": [
+   "Researchers track flu cases in a city.",
+   "An epidemiologist studies whether smoking is associated with disease."
+  ],
+  "alt": "group: Population, graph: Measure disease, map: Patterns and risk",
+  "pronunciation": true
+ },
+ {
+  "id": "term-incidence",
+  "term": "Incidence",
+  "question": "What does it mean?",
+  "definition": "The occurrence of new cases of a disease or condition in a population over a specified period. It differs from prevalence, which includes existing cases.",
+  "examples": [
+   "Twenty new cases during a month contribute to incidence.",
+   "Researchers compare yearly incidence between age groups."
+  ],
+  "alt": "group: Population, calendar: Time period, graph: New cases",
+  "pronunciation": false
+ },
+ {
+  "id": "term-confounders",
+  "term": "Confounders",
+  "question": "What does it mean?",
+  "definition": "Factors related to both an exposure and an outcome that can distort the apparent relationship between them. Researchers try to account for confounding when studying cause and effect.",
+  "examples": [
+   "Age may confound a study comparing exercise and heart disease.",
+   "Smoking may confound a study comparing coffee consumption and lung disease."
+  ],
+  "alt": "factor: Confounder, exposure: Exposure, outcome: Outcome",
+  "pronunciation": false
+ },
+ {
+  "id": "term-stroke",
+  "term": "Stroke",
+  "question": "What does it mean?",
+  "definition": "A medical emergency that occurs when blood supply to part of the brain is interrupted or a blood vessel ruptures. Brain cells can be injured because they lack oxygen or are exposed to bleeding.",
+  "examples": [
+   "An ischemic stroke can result from a blocked artery.",
+   "A hemorrhagic stroke involves bleeding in or around the brain."
+  ],
+  "alt": "brain: Brain blood supply, artery: Blockage or rupture, brain2: Brain injury",
+  "pronunciation": false
+ },
+ {
+  "id": "term-osteoporosis",
+  "term": "Osteoporosis",
+  "question": "What does it mean?",
+  "definition": "A disease in which bones lose strength and become more likely to fracture. Bone structure and density can decline, making fractures more likely after relatively small injuries.",
+  "examples": [
+   "A person with osteoporosis may fracture a hip after a fall.",
+   "Vertebral fragility fractures can occur in osteoporosis."
+  ],
+  "alt": "bone: Dense bone, bone2: Porous bone, bone3: Fracture risk",
+  "pronunciation": true
+ },
+ {
+  "id": "term-hypertension",
+  "term": "Hypertension",
+  "question": "What does it mean?",
+  "definition": "Persistently elevated blood pressure. Over time, high pressure can strain blood vessels and contribute to damage in organs such as the heart, brain and kidneys. Diagnosis requires appropriate measurements and clinical interpretation.",
+  "examples": [
+   "A person may have hypertension without symptoms.",
+   "Long-term hypertension can increase stroke risk."
+  ],
+  "alt": "heart: Blood pumped, artery: Elevated pressure, kidney: Organ strain",
+  "pronunciation": true
+ },
+ {
+  "id": "term-coronary-arteries",
+  "term": "Coronary arteries",
+  "question": "What does it mean?",
+  "definition": "Blood vessels that supply oxygen-rich blood to the heart muscle itself. The heart needs its own continuous blood supply to keep contracting.",
+  "examples": [
+   "The left coronary artery supplies parts of the heart muscle.",
+   "A coronary artery blockage can cause a heart attack."
+  ],
+  "alt": "heart: Heart muscle, artery: Coronary blood supply, heart2: Blockage reduces oxygen",
+  "pronunciation": true
+ },
+ {
+  "id": "term-chemotherapy",
+  "term": "Chemotherapy",
+  "question": "What does it mean?",
+  "definition": "Treatment using medicines to damage or kill cancer cells, often by interfering with cell division. Some chemotherapy also affects healthy rapidly dividing cells, which can produce side effects.",
+  "examples": [
+   "Chemotherapy can be used to treat leukemia.",
+   "Some chemotherapy treatments can affect hair follicles."
+  ],
+  "alt": "cell: Cancer cells, medicine: Drug treatment, cell2: Cell division disrupted",
+  "pronunciation": true
+ },
+ {
+  "id": "term-uric-acid",
+  "term": "Uric Acid",
+  "question": "What does it mean?",
+  "definition": "A waste product that your body produces when it breaks down substances called purines. These substances are naturally found in cells and certain foods. Uric acid travels through blood, and the kidneys remove much of it through urine. Excess urate may form crystals in joints.",
+  "examples": [
+   "The kidneys remove uric acid from blood.",
+   "Urate crystals can accumulate in a joint and cause gout."
+  ],
+  "alt": "molecule: Purine breakdown, kidney: Uric acid removed, crystal: Excess urate crystals",
+  "pronunciation": true
+ },
+ {
+  "id": "term-ultrasound",
+  "term": "Ultrasound",
+  "question": "What does it mean?",
+  "definition": "A technique that uses high-frequency sound waves and their echoes to create images or measure movement inside the body. Different tissues reflect the waves differently.",
+  "examples": [
+   "Ultrasound can show a developing fetus.",
+   "Doppler ultrasound can measure blood flow."
+  ],
+  "alt": "probe: Sound pulses, organ: Internal tissue, screen: Echo image",
+  "pronunciation": true
+ },
+ {
+  "id": "term-medicine-vs-vs",
+  "term": "Medicine 1.0 vs 2.0 vs 3.0",
+  "question": "What does it mean?",
+  "definition": "An informal framework used by Peter Attia to describe medicine's evolution, rather than official medical categories. Medicine 1.0 refers to pre-scientific approaches, 2.0 to scientific diagnosis and treatment, and 3.0 to a proposed emphasis on prevention and personalized long-term risk management.",
+  "examples": [
+   "Antibiotic treatment illustrates modern scientific medicine.",
+   "Risk assessment and preventive care illustrate the proposed prevention-oriented approach."
+  ],
+  "alt": "history: Early practice, medicine: Scientific treatment, shield: Prevention emphasis",
+  "pronunciation": true
+ },
+ {
+  "id": "term-hepatitis-c",
+  "term": "Hepatitis C",
+  "question": "What does it mean?",
+  "definition": "An infection caused by the hepatitis C virus that primarily affects the liver. Some infections become chronic and can lead to liver damage; effective antiviral treatments are available.",
+  "examples": [
+   "Hepatitis C can be transmitted through infected blood.",
+   "Antiviral treatment can cure many hepatitis C infections."
+  ],
+  "alt": "virus: HCV, liver: Liver infection, medicine: Antiviral treatment",
+  "pronunciation": true
+ },
+ {
+  "id": "term-hiv",
+  "term": "HIV",
+  "question": "What does it mean?",
+  "definition": "Human immunodeficiency virus attacks immune cells, especially CD4 T cells. Without effective treatment it can weaken immune protection and progress to AIDS. Antiretroviral medicines can control the virus.",
+  "examples": [
+   "HIV can enter CD4 T cells.",
+   "Effective antiretroviral therapy suppresses viral replication."
+  ],
+  "alt": "virus: HIV, immune: CD4 T cell, medicine: Suppress replication",
+  "pronunciation": true
+ },
+ {
+  "id": "term-hormone-replacement-therapy",
+  "term": "Hormone replacement therapy",
+  "question": "What does it mean?",
+  "definition": "Treatment that supplies hormones to replace or supplement hormones that the body produces in reduced amounts. In menopause, hormone therapy may reduce some symptoms; benefits and risks depend on the person's situation.",
+  "examples": [
+   "Menopausal hormone therapy may relieve hot flashes.",
+   "A person with hormone deficiency may receive replacement therapy."
+  ],
+  "alt": "ovary: Reduced hormones, medicine: Replacement, person: Symptoms may improve",
+  "pronunciation": true
+ },
+ {
+  "id": "term-frailty",
+  "term": "Frailty",
+  "question": "What does it mean?",
+  "definition": "A health state involving reduced physiological reserve and greater vulnerability to stressors such as illness or injury. It is more than ordinary tiredness and can involve weakness, slow movement and reduced resilience.",
+  "examples": [
+   "A frail older person may recover slowly after an infection.",
+   "Reduced strength can contribute to difficulty performing daily activities."
+  ],
+  "alt": "person: Reduced reserve, stress: Illness or injury, person: Slower recovery",
+  "pronunciation": true
+ },
+ {
+  "id": "term-rapamycin",
+  "term": "Rapamycin",
+  "question": "What does it mean?",
+  "definition": "Rapamycin, also called sirolimus, is a medicine that inhibits mTORC1 signaling and affects immune activity and cell growth. It has approved medical uses and is studied in aging research, but that does not establish it as a proven human longevity treatment.",
+  "examples": [
+   "Sirolimus is used to help prevent transplant rejection.",
+   "Researchers study how rapamycin affects cell growth pathways."
+  ],
+  "alt": "medicine: Rapamycin, signal: mTORC1 inhibited, cell: Growth and recycling",
+  "pronunciation": true
+ },
+ {
+  "id": "term-flora-and-fauna",
+  "term": "Flora and fauna",
+  "question": "What does it mean?",
+  "definition": "Flora refers to plants and fauna refers to animals living in a particular region or environment. Together they describe important parts of a region's biodiversity.",
+  "examples": [
+   "A forest's flora includes its trees and grasses.",
+   "Its fauna includes birds, insects and mammals."
+  ],
+  "alt": "plant: Flora, animal: Fauna, map: Shared habitat",
+  "pronunciation": false
+ },
+ {
+  "id": "term-fungus-vs-bacteria",
+  "term": "Fungus vs bacteria",
+  "question": "What does it mean?",
+  "definition": "Fungi are eukaryotic organisms with cells containing nuclei, while bacteria are prokaryotic organisms without a membrane-bound nucleus. They differ in cell structure, reproduction and biology.",
+  "examples": [
+   "Yeast is a single-celled fungus.",
+   "Lactobacillus is a bacterium."
+  ],
+  "alt": "fungus: Fungal cell with nucleus, bacteria: Bacterial cell, microscope: Different cell structure",
+  "pronunciation": false
+ },
+ {
+  "id": "term-mtor",
+  "term": "mTOR",
+  "question": "What does it mean?",
+  "definition": "Mechanistic target of rapamycin is a protein kinase involved in sensing nutrients and growth signals. Its complexes help regulate growth, protein production and metabolism; mTORC1 can suppress autophagy when nutrients are abundant.",
+  "examples": [
+   "After nutrient intake, mTORC1 signaling can support protein synthesis.",
+   "Researchers examine mTORC1 regulation during nutrient shortage."
+  ],
+  "alt": "food: Nutrients, signal: mTORC1, cell: Growth and protein synthesis",
+  "pronunciation": true
+ },
+ {
+  "id": "term-conserved-in-biology",
+  "term": "Conserved in biology",
+  "question": "What does it mean?",
+  "definition": "A biological feature is conserved when it has remained relatively similar across species or throughout evolutionary history, often because it performs an important function.",
+  "examples": [
+   "Many organisms share similar ribosomal machinery.",
+   "Some genes involved in metabolism are conserved across species."
+  ],
+  "alt": "dna: Shared gene, animal: Different species, cell: Similar function",
+  "pronunciation": true
+ },
+ {
+  "id": "term-biogenesis",
+  "term": "Biogenesis",
+  "question": "What does it mean?",
+  "definition": "Biogenesis refers to the production of living material from existing living systems, or the formation of biological structures within cells. Context determines the specific meaning.",
+  "examples": [
+   "Cells create new mitochondria through mitochondrial biogenesis.",
+   "Ribosome biogenesis produces new ribosomes."
+  ],
+  "alt": "cell: Existing cell, process: Biological production, organelle: New structures",
+  "pronunciation": true
+ },
+ {
+  "id": "term-oxidation",
+  "term": "Oxidation",
+  "question": "What does it mean?",
+  "definition": "A chemical process in which a substance loses electrons. In biology, oxidation reactions often help extract energy from nutrients and take place alongside reduction reactions.",
+  "examples": [
+   "Glucose is oxidized during cellular respiration.",
+   "Iron oxidation contributes to rust formation."
+  ],
+  "alt": "molecule: Electron donor, electron: Electron transferred, molecule: Oxidized substance",
+  "pronunciation": true
+ },
+ {
+  "id": "term-genomic",
+  "term": "Genomic",
+  "question": "What does it mean?",
+  "definition": "Relating to the genome, which is the complete genetic information of an organism. Genomic studies examine DNA across the genome rather than only one specific gene.",
+  "examples": [
+   "Genomic sequencing can identify DNA variants.",
+   "Genomic research compares genetic information across populations."
+  ],
+  "alt": "dna: DNA, chromosome: Chromosomes, cell: Whole genome",
+  "pronunciation": true
+ },
+ {
+  "id": "term-oxidative-stress",
+  "term": "Oxidative stress",
+  "question": "What does it mean?",
+  "definition": "A condition in which reactive oxygen-containing molecules overwhelm the body's ability to control them, potentially damaging proteins, lipids and DNA. Reactive molecules also have normal signaling roles.",
+  "examples": [
+   "Excess reactive molecules may damage cell membranes.",
+   "Antioxidant systems help maintain cellular balance."
+  ],
+  "alt": "molecule: Reactive oxygen, shield: Antioxidant defenses, dna: Damage if imbalance",
+  "pronunciation": true
+ },
+ {
+  "id": "term-fat-cells",
+  "term": "Fat cells",
+  "question": "What does it mean?",
+  "definition": "Fat cells, or adipocytes, are specialized cells that store energy mainly as triglycerides and release signals that influence metabolism. They also provide insulation and cushioning.",
+  "examples": [
+   "Fat cells store energy after eating.",
+   "During energy shortage, they release fatty acids."
+  ],
+  "alt": "cell: Adipocyte, lipid: Stored fat, blood: Fatty acids released",
+  "pronunciation": false
+ },
+ {
+  "id": "term-mtor-vs-ampk",
+  "term": "mTOR vs AMPK",
+  "question": "What does it mean?",
+  "definition": "mTORC1 generally responds to abundant nutrients and supports growth, while AMPK responds to low cellular energy and promotes energy-saving and energy-producing processes. Their signaling can interact to influence autophagy.",
+  "examples": [
+   "Nutrient abundance can activate mTORC1.",
+   "Low energy can activate AMPK."
+  ],
+  "alt": "food: Abundant nutrients, signal: mTOR growth, energy: Low energy activates AMPK",
+  "pronunciation": true
+ },
+ {
+  "id": "term-catabolic",
+  "term": "Catabolic",
+  "question": "What does it mean?",
+  "definition": "Describing processes that break larger molecules into smaller ones, often releasing energy or making materials available for other reactions. Catabolism is one part of metabolism.",
+  "examples": [
+   "Glycogen breakdown is a catabolic process.",
+   "Breaking down fatty acids provides fuel for cells."
+  ],
+  "alt": "molecule: Large molecule, process: Breakdown, energy: Smaller products and energy",
+  "pronunciation": true
+ },
+ {
+  "id": "term-parkinson-s-disease",
+  "term": "Parkinson's disease",
+  "question": "What does it mean?",
+  "definition": "A progressive neurological condition commonly associated with loss of dopamine-producing neurons in particular brain regions. It can cause movement symptoms and non-movement symptoms.",
+  "examples": [
+   "A person may develop slow movement.",
+   "Resting tremor can occur in Parkinson's disease."
+  ],
+  "alt": "brain: Brain region, neuron: Dopamine neurons decline, person: Movement changes",
+  "pronunciation": true
+ },
+ {
+  "id": "term-pathology",
+  "term": "Pathology",
+  "question": "What does it mean?",
+  "definition": "The study of disease, including changes in cells, tissues and organs and how those changes relate to disease mechanisms. It also refers to the disease-related changes themselves.",
+  "examples": [
+   "A pathologist examines a tissue biopsy.",
+   "Pathology can help distinguish benign and malignant tissue changes."
+  ],
+  "alt": "microscope: Tissue sample, cell: Changes, diagnosis: Disease interpretation",
+  "pronunciation": true
+ },
+ {
+  "id": "term-impaired-autophagy",
+  "term": "Impaired autophagy",
+  "question": "What does it mean?",
+  "definition": "A disruption in the cellular processes that deliver material to degradative compartments such as lysosomes. Material may accumulate when clearance is inefficient, but the effects depend on the specific defect and context.",
+  "examples": [
+   "Damaged organelles may accumulate when recycling is impaired.",
+   "Some research examines autophagy defects in neurodegenerative conditions."
+  ],
+  "alt": "organelle: Damaged cargo, cell: Delivery disrupted, lysosome: Reduced recycling",
+  "pronunciation": true
+ },
+ {
+  "id": "term-osteoarthritis",
+  "term": "Osteoarthritis",
+  "question": "What does it mean?",
+  "definition": "A joint condition involving changes in cartilage, bone and other joint tissues. It can cause pain, stiffness and reduced function, particularly in weight-bearing joints.",
+  "examples": [
+   "Knee osteoarthritis may make stairs difficult.",
+   "Hip osteoarthritis can limit movement."
+  ],
+  "alt": "joint: Healthy joint, joint2: Cartilage changes, person: Pain and stiffness",
+  "pronunciation": true
+ },
+ {
+  "id": "term-immune-modulator",
+  "term": "Immune modulator",
+  "question": "What does it mean?",
+  "definition": "A substance that changes how the immune system responds. Some immune modulators suppress particular immune processes, while others activate or redirect them.",
+  "examples": [
+   "Certain medicines reduce inflammatory immune activity.",
+   "Some cancer immunotherapies modify immune responses against cancer."
+  ],
+  "alt": "medicine: Modulator, immune: Immune cells, signal: Altered response",
+  "pronunciation": true
+ },
+ {
+  "id": "term-metformin",
+  "term": "Metformin",
+  "question": "What does it mean?",
+  "definition": "A medication widely used to treat type 2 diabetes. It helps reduce liver glucose production and improve glucose regulation. It is also studied in aging research, but lifespan extension in humans is not established.",
+  "examples": [
+   "Metformin may be prescribed for type 2 diabetes.",
+   "Researchers investigate its effects on metabolic pathways."
+  ],
+  "alt": "medicine: Metformin, liver: Less glucose production, blood: Glucose regulation",
+  "pronunciation": true
+ },
+ {
+  "id": "term-geroprotective",
+  "term": "Geroprotective",
+  "question": "What does it mean?",
+  "definition": "Describing an intervention being investigated or used to reduce age-related biological decline or preserve health during aging. A proposed geroprotective effect needs supporting evidence and is not automatically proof of longer human lifespan.",
+  "examples": [
+   "Researchers investigate candidate compounds for geroprotective effects.",
+   "Exercise studies may measure outcomes related to healthier aging."
+  ],
+  "alt": "person: Aging, shield: Preserve function, graph: Measure evidence",
+  "pronunciation": true
+ },
+ {
+  "id": "term-growth-hormone",
+  "term": "Growth hormone",
+  "question": "What does it mean?",
+  "definition": "A hormone released by the pituitary gland that helps regulate growth and metabolism. It influences tissues partly through insulin-like growth factor 1 (IGF-1).",
+  "examples": [
+   "Growth hormone supports normal growth in childhood.",
+   "It affects protein and fat metabolism in adults."
+  ],
+  "alt": "brain: Pituitary, hormone: Growth hormone, bone: Growth and metabolism",
+  "pronunciation": false
+ },
+ {
+  "id": "term-immunosenescence",
+  "term": "Immunosenescence",
+  "question": "What does it mean?",
+  "definition": "Age-related changes in the immune system that can reduce its ability to respond to unfamiliar infections. Several immune functions change, including the production and diversity of immune cells.",
+  "examples": [
+   "Older adults may produce fewer new T cells.",
+   "Certain vaccines may produce a weaker response in older adults."
+  ],
+  "alt": "immune: Younger immune cells, thymus: Thymus activity declines, immune2: Altered immune response",
+  "pronunciation": true
+ },
+ {
+  "id": "term-exogenous",
+  "term": "Exogenous",
+  "question": "What does it mean?",
+  "definition": "Originating or coming from outside a system, organism or process, rather than being produced within it.",
+  "examples": [
+   "Exogenous insulin is supplied from outside the body.",
+   "An exogenous shock can affect an economy unexpectedly."
+  ],
+  "alt": "medicine: Outside source, cell: Enters body, signal: External input",
+  "pronunciation": true
+ },
+ {
+  "id": "term-therapy",
+  "term": "Therapy",
+  "question": "What does it mean?",
+  "definition": "A treatment or structured process intended to help someone improve a physical or mental health condition, recover function or manage symptoms.",
+  "examples": [
+   "Physical therapy helped her regain movement after an injury.",
+   "Psychological therapy can help a person manage anxiety."
+  ],
+  "alt": "diagnosis: Health condition, medicine: Treatment, person: Improved function",
+  "pronunciation": false
  }
 ];

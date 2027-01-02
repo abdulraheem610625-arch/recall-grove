@@ -1,0 +1,289 @@
+{
+  "vocabulary": [
+    "They know the drill",
+    "Malleable",
+    "Heretic",
+    "Paranoia",
+    "Verdict",
+    "Put someone on a pedestal",
+    "Trumpet",
+    "Intermittent",
+    "Buzzword",
+    "Arsenal",
+    "Ruffle someone's feathers",
+    "Idiosyncratic",
+    "Leverage",
+    "Commuting",
+    "Modalities",
+    "Scrutinize",
+    "Concurrent",
+    "Jolly",
+    "Salient",
+    "Entail",
+    "Prologue",
+    "Therapeutic",
+    "Virtually taboo",
+    "Ordeal",
+    "Fold",
+    "Conflate",
+    "I'm gassed",
+    "Sentient",
+    "Gasping",
+    "Intimacy",
+    "Cohesion",
+    "Retrospective",
+    "Puritanical",
+    "Discourse",
+    "Facade",
+    "Synchronous",
+    "Proportionate",
+    "Pun",
+    "Incriminate",
+    "Circumvent",
+    "Excruciating",
+    "Eulogy",
+    "Provocation",
+    "Saga",
+    "Plunged",
+    "Cascade",
+    "Genesis",
+    "Ailment",
+    "Daunting",
+    "Regimen",
+    "Complex",
+    "Analog",
+    "Regulatory framework",
+    "Scrutiny",
+    "Extrapolate",
+    "Susceptibility",
+    "Aerospace engineering",
+    "Aerodynamics",
+    "Sonar",
+    "Radar",
+    "Hyperbolic discounting",
+    "Outlier",
+    "Endpoint",
+    "Legitimate endpoint"
+  ],
+  "biology": [
+    {
+      "id": "term-haemoglobin",
+      "term": "Haemoglobin"
+    },
+    {
+      "id": "term-metabolic-health",
+      "term": "Metabolic health"
+    },
+    {
+      "id": "term-viral-vs-bacterial-illness",
+      "term": "Viral vs bacterial illness"
+    },
+    {
+      "id": "term-homogeneous-vs-heterogeneous",
+      "term": "Homogeneous vs heterogeneous"
+    },
+    {
+      "id": "term-menopause",
+      "term": "Menopause"
+    },
+    {
+      "id": "term-dementia",
+      "term": "Dementia"
+    },
+    {
+      "id": "term-centenarian",
+      "term": "Centenarian"
+    },
+    {
+      "id": "term-why-are-mice-used-in-human-biological-research",
+      "term": "Why are mice used in human biological research?"
+    },
+    {
+      "id": "term-normal-adult-blood-pressure",
+      "term": "Normal adult blood pressure"
+    },
+    {
+      "id": "term-neurodegenerative-disease",
+      "term": "Neurodegenerative disease"
+    },
+    {
+      "id": "term-cardiovascular-vs-cerebrovascular",
+      "term": "Cardiovascular vs cerebrovascular"
+    },
+    {
+      "id": "term-metabolic-dysfunction",
+      "term": "Metabolic dysfunction"
+    },
+    {
+      "id": "term-mendelian-randomization-mr",
+      "term": "Mendelian randomization (MR)"
+    },
+    {
+      "id": "term-randomized-controlled-trial",
+      "term": "Randomized controlled trial"
+    },
+    {
+      "id": "term-epidemiology",
+      "term": "Epidemiology"
+    },
+    {
+      "id": "term-incidence",
+      "term": "Incidence"
+    },
+    {
+      "id": "term-confounders",
+      "term": "Confounders"
+    },
+    {
+      "id": "term-stroke",
+      "term": "Stroke"
+    },
+    {
+      "id": "term-osteoporosis",
+      "term": "Osteoporosis"
+    },
+    {
+      "id": "term-hypertension",
+      "term": "Hypertension"
+    },
+    {
+      "id": "term-coronary-arteries",
+      "term": "Coronary arteries"
+    },
+    {
+      "id": "term-chemotherapy",
+      "term": "Chemotherapy"
+    },
+    {
+      "id": "term-uric-acid",
+      "term": "Uric Acid"
+    },
+    {
+      "id": "term-ultrasound",
+      "term": "Ultrasound"
+    },
+    {
+      "id": "term-medicine-vs-vs",
+      "term": "Medicine 1.0 vs 2.0 vs 3.0"
+    },
+    {
+      "id": "term-hepatitis-c",
+      "term": "Hepatitis C"
+    },
+    {
+      "id": "term-hiv",
+      "term": "HIV"
+    },
+    {
+      "id": "term-hormone-replacement-therapy",
+      "term": "Hormone replacement therapy"
+    },
+    {
+      "id": "term-frailty",
+      "term": "Frailty"
+    },
+    {
+      "id": "term-rapamycin",
+      "term": "Rapamycin"
+    },
+    {
+      "id": "term-flora-and-fauna",
+      "term": "Flora and fauna"
+    },
+    {
+      "id": "term-fungus-vs-bacteria",
+      "term": "Fungus vs bacteria"
+    },
+    {
+      "id": "term-mtor",
+      "term": "mTOR"
+    },
+    {
+      "id": "term-conserved-in-biology",
+      "term": "Conserved in biology"
+    },
+    {
+      "id": "term-biogenesis",
+      "term": "Biogenesis"
+    },
+    {
+      "id": "term-oxidation",
+      "term": "Oxidation"
+    },
+    {
+      "id": "term-genomic",
+      "term": "Genomic"
+    },
+    {
+      "id": "term-oxidative-stress",
+      "term": "Oxidative stress"
+    },
+    {
+      "id": "term-fat-cells",
+      "term": "Fat cells"
+    },
+    {
+      "id": "term-mtor-vs-ampk",
+      "term": "mTOR vs AMPK"
+    },
+    {
+      "id": "term-catabolic",
+      "term": "Catabolic"
+    },
+    {
+      "id": "term-parkinson-s-disease",
+      "term": "Parkinson's disease"
+    },
+    {
+      "id": "term-pathology",
+      "term": "Pathology"
+    },
+    {
+      "id": "term-impaired-autophagy",
+      "term": "Impaired autophagy"
+    },
+    {
+      "id": "term-osteoarthritis",
+      "term": "Osteoarthritis"
+    },
+    {
+      "id": "term-immune-modulator",
+      "term": "Immune modulator"
+    },
+    {
+      "id": "term-metformin",
+      "term": "Metformin"
+    },
+    {
+      "id": "term-geroprotective",
+      "term": "Geroprotective"
+    },
+    {
+      "id": "term-growth-hormone",
+      "term": "Growth hormone"
+    },
+    {
+      "id": "term-immunosenescence",
+      "term": "Immunosenescence"
+    },
+    {
+      "id": "term-exogenous",
+      "term": "Exogenous"
+    },
+    {
+      "id": "term-therapy",
+      "term": "Therapy"
+    }
+  ],
+  "technical": [
+    "Aerospace engineering",
+    "Aerodynamics",
+    "Sonar",
+    "Radar",
+    "Hyperbolic discounting",
+    "Outlier",
+    "Endpoint",
+    "Legitimate endpoint"
+  ],
+  "skipped": []
+}

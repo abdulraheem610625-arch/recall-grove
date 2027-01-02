@@ -3,6 +3,8 @@ const PREF='recall-grove:auto-pronunciation';
 const eligibleTextDeck=name=>name==='English Vocabulary'||name?.startsWith('English Vocabulary::');
 const eligibleImageField=field=>field==='biologySociety'||field==='biologyFoundation';
 export function eligibleForPronunciation(deck,card){
+ if(card?.pronunciation===false)return false;
+ if(card?.tags?.includes("rg_vocab_approved_jan")&&!card.tags.includes("pronounce"))return false;
  return deck ? eligibleImageField(deck.field) : eligibleTextDeck(card?.deck);
 }
 export function safeTerm(value){
